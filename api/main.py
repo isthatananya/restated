@@ -17,7 +17,7 @@ from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src"))
-from restated import xbrl
+from restated import xbrl, product_store
 
 DATA = ROOT/"web/public/data"
 project = run_path(str(ROOT/"scripts/80_export_static.py"))["project"]
@@ -122,7 +122,8 @@ def resolve(q):
 @app.post("/ask")
 def ask(q:Question):
     c,line,known=resolve(q)
-    return dict(ticker=c["meta"]["ticker"],concept=line[0],unit=line[1],start=line[2],end=line[3],
+    value,store=product_store.read(c["meta"]["ticker"],line,c["filings"],str(q.known_at or date.today()))
+    return dict(observation=value,store=store,ticker=c["meta"]["ticker"],concept=line[0],unit=line[1],start=line[2],end=line[3],
                 history=[dict(c["filings"][i],value=value) for i,value in known])
 
 

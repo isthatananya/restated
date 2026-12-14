@@ -2,9 +2,11 @@
 
 ## Where we are (Dec 15 IST)
 
-W6 completed 188 questions on 47 firms. Correct counts were 27 for sparse retrieval and 187 with structured graph lookup. Graph and gold share a source. Published the task design, matched controls, numeric grading audit and clustered intervals. Production search reached DELL on Modal. Next is W10.
+W10 adds optional HydraDBStore reads for the product API, with checked SQLite fallback and backend reporting. Local history and simulated outage passed. No HydraDB URI or token is configured, so remote reads remain unverified. Public site uses saved comparisons only. W14 is next.
 
 ## Codex session
+
+- W10 adds optional HydraDBStore reads for the product API, with checked SQLite fallback and backend reporting. Local history and simulated outage passed. No HydraDB URI or token is configured, so remote reads remain unverified. Public site uses saved comparisons only. W14 is next.
 
 - W6 completed 188 questions on 47 firms. Correct counts were 27 for sparse retrieval and 187 with structured graph lookup. Graph and gold share a source. Published the task design, matched controls, numeric grading audit and clustered intervals. Production search reached DELL on Modal. Next is W10.
 

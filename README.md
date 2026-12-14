@@ -4,7 +4,7 @@
 
 [Open Restated](https://restated-filings.vercel.app) | [Trace JNJ sales](https://restated-filings.vercel.app/c/JNJ?demo=sales) | [Market radar](https://restated-filings.vercel.app/radar) | [Proof](https://restated-filings.vercel.app/proof)
 
-Built on HydraDB SelfGraph for the Prove It hackathon. Restated matches fiscal periods and units in SEC companyfacts. It groups changes by the later filing. The browser reconstructs each statement at the selected filing date from exported versions. The default storage for the build is SQLite.
+Built on HydraDB SelfGraph for the Prove It hackathon. Restated matches fiscal periods and units in SEC companyfacts. It groups changes by the later filing. The browser reconstructs each statement at the selected filing date from exported versions. The default storage for the build is SQLite. Live point-in-time queries choose HydraDBStore when HYDRADB_URI and server credentials are configured. Set HYDRADB_TOKEN and optionally HYDRADB_DATABASE on the backend only. The service falls back to SQLiteStore and returns the actual store with each observation. The current deployment uses SQLite.
 
 ## Run the product
 

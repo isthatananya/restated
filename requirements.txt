@@ -9,3 +9,4 @@ scikit-learn>=1.5
 tiktoken>=0.8
 fastapi>=0.115
 modal>=1.2
+neo4j>=5.28

@@ -1,4 +1,6 @@
+import os
 import unittest
+from unittest.mock import patch
 from fastapi.testclient import TestClient
 from api import main
 
@@ -21,3 +23,10 @@ class TestPublicApi(unittest.TestCase):
         data = self.http.post("/ask",json=dict(ticker="JNJ",question="FY2022 sales",known_at="2023-12-31"))
         self.assertEqual(data.json()["history"][0]["value"],94_943_000_000)
         self.assertEqual(len(data.json()["history"]),1)
+
+    def test_unreachable_remote_falls_back(self):
+        with patch.dict(os.environ, HYDRADB_URI="test"), patch.object(main.product_store,"HydraDBStore",side_effect=ConnectionError()) as remote:
+            data=self.http.post("/ask",json=dict(ticker="JNJ",question="FY2022 sales",known_at="2024-02-16")).json()
+        remote.assert_called_once()
+        self.assertEqual(data["store"],"SQLiteStore")
+        self.assertEqual(data["observation"]["value"],79_990_000_000)
