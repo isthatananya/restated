@@ -2,9 +2,11 @@
 
 ## Where we are (Dec 15 IST)
 
-W14 produced 50 downloadable 1200 by 630 cards with SEC accession references. Home shares JNJ FY2022. No social posts. Next is the cited memo workflow.
+W12 generated 50 deterministic forensic memos. Every displayed value is checked against a point-in-time graph read and an SEC accession. The export audit matched 240 amounts and found zero uncited. W11 is next.
 
 ## Codex session
+
+- W12 generated 50 deterministic forensic memos. Every displayed value is checked against a point-in-time graph read and an SEC accession. The export audit matched 240 amounts and found zero uncited. W11 is next.
 
 - W14 produced 50 downloadable 1200 by 630 cards with SEC accession references. Home shares JNJ FY2022. No social posts. Next is the cited memo workflow.
 

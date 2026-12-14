@@ -1,5 +1,6 @@
 "use client"
 import {useEffect,useState} from "react"
+import Memo from "./memo"
 import Ask from "./ask"
 import Link from "next/link"
 import {ArrowUpRight,ChevronDown,ArrowDownWideNarrow,Clock3} from "lucide-react"
@@ -47,7 +48,7 @@ function RecordView({c}:{c:Company}){
  <h1>{m.name}</h1><p className="summary"><b>{m.events} revision events</b> · {m.core} core figures changed</p>
  {m.ticker==="XOM"&&<p>Includes Exxon Mobil Corp and ExxonMobil Holdings. Revisions are calculated within each issuer separately.</p>}
  <div className="badges">{causes.map(key=><span key={key}>{available.filter(e=>(e.cause?.label||"Pending")===key).length} {describe(key)}</span>)}</div>
- <div className="tabs">{["Revision events","Time machine"].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</div>
+ <div className="tabs">{["Revision events","Time machine",...(index.some(v=>v.ticker===m.ticker)?["Memo"]:[])].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</div>
  {tab==="Revision events"?<>
  <div className="controls"><label><input type="checkbox" checked={all} onChange={()=>{setAll(!all);choose("")}}/> Show all revisions</label>
  <select aria-label="Filter by cause" value={filter} onChange={e=>choose(e.target.value)}><option value="">All causes</option>{causes.map(key=><option key={key} value={key}>{describe(key)} ({available.filter(e=>(e.cause?.label||"Pending")===key).length})</option>)}</select>
@@ -66,7 +67,7 @@ function RecordView({c}:{c:Company}){
  {rows.map(r=><tr key={r.i}><td>{r.tag.core?<button onClick={()=>jump(r.i,r.prev)}><Clock3 size={13}/>{r.tag.label}</button>:r.tag.label}<sub>{r.review}</sub></td>
  <td>{r.line[2]&&r.line[2]+" → "}{r.line[3]}</td><td><a href={c.filings[r.prev].url} target="_blank" rel="noreferrer">{fmt(r.before,r.line[1])} ↗</a><sub>{c.filings[r.prev].date}</sub></td>
  <td>{fmt(r.after,r.line[1])}</td><td>{r.pct===null?"N/A":r.pct.toFixed(2)+"%"}</td></tr>)}
- </tbody></table></div></div></details>)}</>:core.length?<Machine {...{c,core,line,day,jump,setDay}}/>:<p>No core statements available.</p>}
+ </tbody></table></div></div></details>)}</>:tab==="Memo"?<Memo c={c}/>:core.length?<Machine {...{c,core,line,day,jump,setDay}}/>:<p>No core statements available.</p>}
  <Ask c={c} day={day}/>
  </>
 }
