@@ -1,0 +1,57 @@
+{
+  "n_items": 16,
+  "n_questions": 32,
+  "by_config": {
+    "baseline/best_effort/as_originally_reported": {
+      "incorrect": 10,
+      "correct": 4,
+      "refused": 2
+    },
+    "baseline/best_effort/current": {
+      "incorrect": 6,
+      "refused": 3,
+      "correct": 4,
+      "other_version": 3
+    },
+    "baseline/strict/as_originally_reported": {
+      "refused": 11,
+      "correct": 5
+    },
+    "baseline/strict/current": {
+      "refused": 10,
+      "other_version": 3,
+      "correct": 3
+    },
+    "restated/best_effort/as_originally_reported": {
+      "correct": 13,
+      "incorrect": 2,
+      "refused": 1
+    },
+    "restated/best_effort/current": {
+      "correct": 10,
+      "incorrect": 2,
+      "other_version": 2,
+      "refused": 2
+    },
+    "restated/strict/as_originally_reported": {
+      "correct": 13,
+      "incorrect": 1,
+      "refused": 2
+    },
+    "restated/strict/current": {
+      "correct": 10,
+      "incorrect": 1,
+      "other_version": 2,
+      "refused": 3
+    }
+  },
+  "llm": {
+    "model": "openai/gpt-4o-mini",
+    "calls": 160,
+    "cache_hits": 0,
+    "spent_usd_this_run": 0.0874,
+    "spent_usd_total": 1.3084,
+    "stop_at_usd": 10.0,
+    "cap_usd": 10.0
+  }
+}

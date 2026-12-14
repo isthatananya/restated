@@ -1,0 +1,11 @@
+Item: Adobe "Debt and capital lease obligations" I 2016-12-02
+Originally reported: 1902068.0 (ADOBE_2016_10K p61); restated: 1892200.0 (ADOBE_2017_10K p57)
+graph.diff(since=<known_at before ADOBE_2017_10K>, until=<known_at after ADOBE_2017_10K>, entity=companymetric:adobe-debt-and-capital-lease-obligations-i)
+
+2026-12-14 13:58:51.298842  relation_added     relation:de38c16063b16d1d2c1666b4  event_time=2017-12-01 value=1881421 doc=ADOBE_2017_10K p57
+2026-12-14 13:58:51.298842  relation_added     relation:f9fa3068841107a8211ce693  event_time=2016-12-02 value=1892200 doc=ADOBE_2017_10K p57
+2026-12-14 13:58:51.298842  relation_retired   relation:458baa6e1489cc6867010837  event_time=2016-12-02 value=1902068 doc=ADOBE_2016_10K p61
+2026-12-14 13:58:51.298842  relation_retired   relation:f9fa3068841107a8211ce693  event_time=2016-12-02 value=1892200 doc=ADOBE_2017_10K p57
+
+neighbors(as_of=2016-12-02, known_at = after original filing): [(1902068, 'ADOBE_2016_10K')]
+neighbors(as_of=2016-12-02, current): [(1892200, 'ADOBE_2017_10K')]
