@@ -1,0 +1,24 @@
+{
+  "pages": 3,
+  "page_errors": 0,
+  "error_examples": [],
+  "facts": 178,
+  "raw_rows": 178,
+  "dropped_non_numeric": 0,
+  "drop_rate_pct": 0.0,
+  "mapped_pct": 48.3,
+  "by_period_type": {
+    "FY": 144,
+    "I": 34
+  },
+  "docs_with_facts": 1,
+  "llm": {
+    "model": "openai/gpt-4o-mini",
+    "calls": 3,
+    "cache_hits": 0,
+    "spent_usd_this_run": 0.0037,
+    "spent_usd_total": 0.0037,
+    "stop_at_usd": 6.0,
+    "cap_usd": 10.0
+  }
+}

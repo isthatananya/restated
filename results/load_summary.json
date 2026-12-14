@@ -1,0 +1,15 @@
+{
+  "filings_loaded": 1,
+  "facts_in": 178,
+  "facts_loaded": 169,
+  "vocab_keyed": 89,
+  "label_dupes_dropped": 9,
+  "vocab_conflicts_resolved": 9,
+  "warnings": {
+    "relation_superseded": 160
+  },
+  "load_seconds": 1.5,
+  "namespaces": [
+    "namespace='default' entities=299 relations=228"
+  ]
+}
