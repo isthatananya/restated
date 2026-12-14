@@ -6,7 +6,7 @@ from pathlib import Path
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from restated import xbrl, feed as rules
+from restated import events, xbrl, feed as rules
 
 st.set_page_config(page_title="Restated | Filing history", layout="wide")
 st.markdown("""<style>
@@ -39,19 +39,18 @@ metrics = company["metrics"]
 if not metrics:
     st.warning("No eligible filings found.")
     st.stop()
-changes = xbrl.changes(company)
-rules.flag_overlaps(metrics, changes)
+history = events.events(company)
+counts = events.counts(history)
 st.title(company["name"])
-material_count = sum(map(rules.material, changes))
-st.caption(f"{material_count:,} material changes · {len(changes):,} total revisions")
-st.caption("Across all filings, including notes. A revision alone does not establish an error.")
-machine, feed = st.tabs(["Time machine", "Changes"])
+noun = "event" if counts["events"] == 1 else "events"
+st.caption(f"{counts['events']} revision {noun} \u00b7 {counts['core']} core figures changed")
+feed, machine = st.tabs(["Revision events", "Time machine"])
 with machine:
     core = {k: m for k, m in metrics.items() if m["concept"] in rules.LINES}
     if not core:
         core = metrics
     periods = sorted({(m["end"], m["start"] or "") for m in core.values()}, reverse=True)
-    focus = rules.opening(changes)
+    focus = events.opening(history)
     example = (focus["end"], focus["start"] or "") if focus else periods[0]
     default = periods.index(example)
     period = st.selectbox("Fiscal period", periods, index=default, key=f"period-{ticker}", format_func=lambda p: f"{p[1]} to {p[0]}" if p[1] else p[0])
@@ -79,40 +78,27 @@ with machine:
             amount.markdown(f":red[{display}]" if later else display, help=hint)
             source.caption(row["form"] + " · " + row["filed"])
 with feed:
-    material = st.checkbox("Material changes only", True)
-    st.caption("USD only · More than 0.5% and $1 million in either direction. Clear the filter for other units and zero bases.")
     left, right = st.columns(2)
-    group = left.selectbox("Statement", ["All", *rules.STATEMENTS, "Other"])
-    kind = right.selectbox("Period type", ["All", "Annual", "Quarter", "Six or nine months", "Instant", "Other duration"])
-    rows, flagged = [], []
-    for m in changes:
-        if material and not rules.material(m):
-            continue
-        if group != "All" and group != rules.section(m["concept"]):
-            continue
-        if kind != "All" and kind != rules.period_type(m):
-            continue
-        a, b = m["original"], m["latest"]
-        target = flagged if rules.needs_review(m) else rows
-        target.append({"Figure": m["label"], "Period end": m["end"], "Change %": m["percent"],
-                     "Original": a["val"], "Latest revision": b["val"], "Unit": m["unit"],
-                     "Review": rules.review(m), "Period start": m["start"],
-                     "First filed": a["form"] + " " + a["filed"], "Original filing": m["original_url"],
-                     "Revised": b["form"] + " " + b["filed"], "Later filing": m["latest_url"],
-                     "Concept": m["concept"]})
-    st.caption(f"{len(rows) + len(flagged):,} matching figures · Ranked by absolute percentage change")
-    def table(items):
-        st.dataframe(items, hide_index=True, column_config={
-            "Figure": st.column_config.TextColumn(width="large"),
-            "Change %": st.column_config.NumberColumn(format="%.2f%%"),
-            "Original filing": st.column_config.LinkColumn(display_text="EDGAR"),
-            "Later filing": st.column_config.LinkColumn(display_text="EDGAR"),
-        })
-    if rows:
-        table(rows)
-    if flagged:
-        with st.expander(f"{len(flagged)} additional figures need review"):
-            st.caption("Exact sign flips, scale shifts and repeated quarterly values may reflect tagging differences.")
-            table(flagged)
-    if not rows and not flagged:
-        st.info("No revisions match these filters.")
+    show_all = left.checkbox("Show all revisions")
+    largest = right.checkbox("Largest first")
+    visible = events.visible(history, show_all)
+    if largest:
+        visible.sort(key=lambda e: abs(e["peak"]["delta"]) if e["peak"] else 0, reverse=True)
+    if not show_all:
+        st.caption("Core USD figures above both 0.5% and $1 million. A revision alone does not establish an error.")
+    if not visible:
+        st.info("No matching events. Show all revisions to include notes and smaller changes.")
+    for event in visible:
+        peak, pct = event["peak"], event["pct"]
+        delta = f' | {peak["label"]} {peak["delta"]:+,.0f} USD' if peak else ""
+        with st.expander(f'{event["filed"]} {event["form"]} | {len(event["rows"])} revised{delta}'):
+            st.caption(", ".join(event["statements"]))
+            if pct:
+                st.text(f'Largest percentage move: {pct["label"]} {pct["percent"]:+.2f}%')
+            st.link_button("Later filing on EDGAR", event["url"], key=event["accn"])
+            st.dataframe([{"Figure": r["label"], "Start": r["start"], "End": r["end"],
+                           "Unit": r["unit"], "Previous": r["original"]["val"],
+                           "Revised": r["latest"]["val"], "Change %": r["percent"],
+                           "Review": rules.review(r), "Prior filing": events.edgar(company["cik"], r["original"]["accn"])}
+                          for r in event["rows"]], hide_index=True, key="rows-" + event["accn"],
+                         column_config={"Prior filing": st.column_config.LinkColumn(display_text="EDGAR")})

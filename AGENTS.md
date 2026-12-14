@@ -1,0 +1,30 @@
+# Restated
+
+Restated shows which financial figures changed, when investors could first see each version and what the filing says about it. Build the product on HydraDB SelfGraph. Keep FinanceBench as fixed evidence. This plan supersedes PRD.md.
+
+## Delivery
+
+- Public repo is isthatananya/restated on main. Preserve pushed history. Commit and push each workstream immediately with author and committer isthatananya only. Use short plain messages, lightweight tags and no attribution trailers or agent credits in commits, tags or PRs.
+- Update STATUS.md under Where we are and record decisions each time. Check tracked files for secrets, PDFs, SQLite and caches before pushing. Never commit private data, tokens or .env. Only publish the requested derived static datasets, benchmarks and assets.
+- December 15, 2026 IST. At 07:00 test main and production, revert broken features with git revert, then rebuild and check deployment. Deployable and pushed by 07:30 for the 09:00 deadline. Use job handles or done files.
+- Do not rerun FinanceBench or change its numbers. Keep all limitations including the nonsignificant gate result. Do not tune on scored items. Audit samples and report uncertainty. Do not invent results, causes or URLs.
+- Read SEC_USER_AGENT from the environment. Cache SEC responses and stay below ten requests per second. Keep provider secrets server side. Use the configured OpenAI-compatible router, openai/gpt-4o-mini at temperature zero, cache calls and ask before exceeding $10 total. Ask before unrelated publication, posting or deleting outside this repo.
+- No em dashes or plus signs as prose connectors. Use dark surfaces, one red accent, generous spacing, mono section labels and sans headings. No synthetic controls in production. Keep Streamlit under app/ for compatibility only.
+
+## Order and acceptance
+
+1. W1, w1-ingest (already pushed). Done when JNJ histories demonstrate the Kenvue recast. Cache companyfacts and ticker lookup. Group by company, namespace, concept, unit, start and end. Use 10-K, 10-Q and amendments. SelfGraph 955879a, exact resolver, supersede in filing order. Map filed dates to write clocks for known_at and use period end for as_of. Cold build target about 30 seconds.
+2. W2, w2-feed. Done when JNJ, AAPL and AMZN show expandable revision events grouped by later accession. Show date, form, count, statements, largest absolute percentage and dollar movements and both EDGAR sources. Compare consecutive versions. Default to core USD changes above both 0.5% and $1M. Use a fixed set of about 40 statement concepts. Header counts events and distinct core figures. Show all revisions reveals footnotes. Newest first with largest-first toggle, core rows first. Radar shows core / all.
+3. W3, w3-timemachine. Done when the Next.js company page opens on the largest core change in the biggest event at its original filing. Filing timeline and slider select the last version known by that date. Red cells explain the next change. Income order is revenue, cost of revenue, gross profit, operating income, net income and EPS. Include balance sheet and cash flow. Verify JNJ FY2022 across the February 2024 annual filing.
+4. W4, w4-causes. Done when cached EDGAR primary documents support one classification per revision event, with overrides only for documented exceptions. Show a short exact quote, confidence, badges, counts and filters. Use error_correction, discontinued_ops, accounting_change, reclassification or other/unclear. Verify Kenvue and hand-check 20 events.
+5. W5, w5-compare. Done when Ask shows side-by-side vector retrieval and graph answers using the same model, prompts and filing corpus. Cite both versions and precompute six demos including three changed numbers and JNJ FY2022 sales.
+6. W7, v3-product. Done when web/ builds with Next.js 15 App Router, TypeScript and Tailwind and runs on Vercel. scripts/80_export_static.py runs W1, W2 and W4 for 50 cross-sector large caps including JNJ AAPL AMZN ADBE MSFT GOOGL META NVDA JPM XOM. Export web/public/data/index.json and per-ticker JSON with metadata, timelines, events, causes, links and full core version histories under 50 MB total. Routes /, /c/[ticker], /radar, /proof and /method. Original landing with headline numbers, ASCII comparisons, ticker search, JNJ card and HydraDB SelfGraph diagram. Proof includes FinanceBench, slice, RestateBench and limitations. Method includes Adobe graph.diff. After static works, add optional api/ FastAPI on Modal with /ask, /compare and /ticker/{t}. Handle missing or unavailable NEXT_PUBLIC_API_URL. Document exact Vercel steps and verify production.
+7. W6, w6-bench. Done when bench/restatebench.jsonl and datasheet cover 30 to 50 companies with original/current questions and equal unchanged controls. Grade both arms within 0.5% or stated rounding. Publish correct, incorrect, refused and other-version rates with bootstrap 95% intervals, split and audit details in README and Proof.
+8. W10, w10-hydra. Done when product queries use HydraDBStore with tested SQLite fallback and transparent backend reporting. Landing and README explain HydraDB.
+9. W14, w14-cards. Done when reusable PNG generation covers every company, includes sources and produces the JNJ landing card and X-ready files. Do not post.
+10. W12, w12-memo. Done when a forensic memo agent uses graph tools, cites every figure, reports zero uncited figures and blocks unsupported output.
+11. W11, w11-warning. Done when point-in-time NT 10-K, NT 10-Q, 10-K/A, Item 9A material weakness and 8-K Item 4.01 signals are backtested against later error corrections with lift and a CI. Report insufficient data honestly.
+12. W13, w13-auditors. Done when PCAOB Form AP joins to filings and neutral firm-level error-correction rates include denominators, join coverage and limitations. No accusations.
+13. W15, w15-mcp. Done when the FastAPI point-in-time endpoint powers tested MCP tools get_figure, what_changed and explain_change.
+
+Keep README focused on the web app, reproduction and evidence. Write SUBMISSION.md with a three-sentence pitch, verified headline numbers, live link and 90-second demo script.

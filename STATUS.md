@@ -2,11 +2,16 @@
 
 ## Where we are (Dec 15 IST)
 
-W1 pushed at a603116 (w1-ingest). W2 feed checked on JNJ, AAPL and AMZN.
-FinanceBench unchanged. Cold build exceeds the target. Next is W3 timeline work.
-Cause labels and filtering depend on W4.
+W1 tagged w1-ingest. W2 groups consecutive revisions by accession. Next is W3 in Next.js.
+FinanceBench unchanged. See AGENTS.md for the updated delivery plan.
 
 ## Codex session
+
+- W2 update supersedes the earlier raw counts. Default event counts and distinct
+  core figure counts are JNJ 14 / 77, AAPL 11 / 56 and AMZN 21 / 88 across
+  41 core tags. Show all revisions includes footnotes and smaller moves.
+  Per-event ranking uses the largest absolute USD movement. W3 will consume
+  the same counts and transitions for the static radar and company pages.
 
 - Install requirements.txt and run streamlit run app/Home.py. SEC_USER_AGENT enables live data.
   Synthetic data is confined to tests.
