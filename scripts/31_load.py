@@ -31,12 +31,17 @@ def main() -> None:
         p.unlink()
     filings = json.load(open(DATA / "filings.json"))
     by_doc = defaultdict(list)
+    known_at, stats, warns = {}, Counter(), Counter()
     for f in map(json.loads, open(DATA / "facts.jsonl")):
+        # A filing cannot report a period that ends after it was filed (maturity schedules etc.).
+        if f["fiscal_period_end"] > filings[f["doc_name"]]["filing_date"]:
+            stats["dropped_future_period"] += 1
+            continue
         by_doc[f["doc_name"]].append(f)
     order = sorted(by_doc, key=lambda d: (filings[d]["filing_date"], d))[:limit]
-    known_at, stats, warns = {}, Counter(), Counter()
     t0 = time.time()
-    with SyncSelfGraph(store=SQLiteStore(str(db)), schema=SCHEMA, contradiction="supersede") as g:
+    with SyncSelfGraph(store=SQLiteStore(str(db)), schema=SCHEMA, contradiction="supersede",
+                       resolver="exact") as g:  # deterministic ids; default fuzzy resolver merged 207 entities
         for doc in order:
             keyed, st = assign_keys(by_doc[doc])
             stats["facts_in"] += len(by_doc[doc])

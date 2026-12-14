@@ -1,23 +1,25 @@
 {
-  "pages": 3,
+  "pages": 514,
   "page_errors": 0,
   "error_examples": [],
-  "facts": 178,
-  "raw_rows": 178,
-  "dropped_non_numeric": 0,
-  "drop_rate_pct": 0.0,
-  "mapped_pct": 48.3,
+  "facts": 21447,
+  "raw_rows": 21629,
+  "dropped_non_numeric": 182,
+  "drop_rate_pct": 0.84,
+  "mapped_pct": 49.1,
   "by_period_type": {
-    "FY": 144,
-    "I": 34
+    "FY": 11120,
+    "I": 7192,
+    "Q": 1966,
+    "YTD": 1169
   },
-  "docs_with_facts": 1,
+  "docs_with_facts": 78,
   "llm": {
     "model": "openai/gpt-4o-mini",
-    "calls": 3,
-    "cache_hits": 0,
-    "spent_usd_this_run": 0.0037,
-    "spent_usd_total": 0.0037,
+    "calls": 511,
+    "cache_hits": 3,
+    "spent_usd_this_run": 0.4811,
+    "spent_usd_total": 0.4848,
     "stop_at_usd": 6.0,
     "cap_usd": 10.0
   }

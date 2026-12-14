@@ -72,6 +72,40 @@ class VectorIndex:
         return [{**self.chunks[i], "score": float(s)} for s, i in zip(scores[0], idx[0]) if i >= 0]
 
 
+class ApiVectorIndex(VectorIndex):
+    """Same shared index, embeddings from text-embedding-3-small via the router (CPU fallback was too slow)."""
+
+    def __init__(self, llm, model: str, price_per_m: float, index_dir: Path):
+        self.llm, self.emb_model, self.price = llm, model, price_per_m
+        self.dir = index_dir
+        self.chunks, self.index = [], None
+
+    def _embed(self, texts: list[str]) -> np.ndarray:
+        from concurrent.futures import ThreadPoolExecutor
+        batches = [texts[i:i + 128] for i in range(0, len(texts), 128)]
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            out = list(ex.map(lambda b: self.llm.embed(b, self.emb_model, self.price, tag="baseline_embed"), batches))
+        e = np.array([v for b in out for v in b], dtype="float32")
+        return e / np.linalg.norm(e, axis=1, keepdims=True)
+
+    def build(self, chunks: list[dict], batch_size: int = 128) -> None:
+        import faiss
+        self.chunks = chunks
+        emb = self._embed([c["text"] for c in chunks])
+        self.dir.mkdir(parents=True, exist_ok=True)
+        np.save(self.dir / "emb.npy", emb)
+        with open(self.dir / "chunks.jsonl", "w") as f:
+            for c in chunks:
+                f.write(json.dumps(c) + "\n")
+        self.index = faiss.IndexFlatIP(emb.shape[1])
+        self.index.add(emb)
+
+    def search(self, query: str, k: int) -> list[dict]:
+        q = self._embed([query])
+        scores, idx = self.index.search(q, k)
+        return [{**self.chunks[i], "score": float(s)} for s, i in zip(scores[0], idx[0]) if i >= 0]
+
+
 def format_context(hits: list[dict], max_tokens: int) -> str:
     parts, used = [], 0
     for h in hits:

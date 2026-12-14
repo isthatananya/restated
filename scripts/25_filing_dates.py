@@ -1,6 +1,6 @@
 """Filing date per doc from SEC EDGAR submissions; fall back to period_end + 60 days (logged as approximate).
 
-The doc's period end is the latest fiscal_period_end among its extracted statement facts.
+The doc's period end is the latest fiscal_period_end carrying >= 10 extracted facts.
 Match: 10-K/10-Q whose reportDate is within 10 days of that period end; 8-K (earnings) is the first
 8-K with reportDate in (period_end, period_end + 75d]. Writes data/filings.json.
 """
@@ -49,9 +49,11 @@ def submissions(cik: int) -> list[dict]:
 def main() -> None:
     qdocs = {json.loads(line)["doc_name"] for line in open(DATA / "questions.jsonl")}
     info = {d["doc_name"]: d for d in map(json.loads, open(DATA / "doc_info.jsonl")) if d["doc_name"] in qdocs}
-    pend = defaultdict(str)
+    # Period end = latest date carrying >= 10 facts (a few far-future dates come from maturity tables).
+    counts = defaultdict(lambda: defaultdict(int))
     for f in map(json.loads, open(DATA / "facts.jsonl")):
-        pend[f["doc_name"]] = max(pend[f["doc_name"]], f["fiscal_period_end"])
+        counts[f["doc_name"]][f["fiscal_period_end"]] += 1
+    pend = {d: max((p for p, n in c.items() if n >= 10), default=max(c)) for d, c in counts.items()}
     tick = requests.get("https://www.sec.gov/files/company_tickers.json", headers=UA, timeout=30).json()
     cik_of = {v["ticker"]: int(v["cik_str"]) for v in tick.values()}
     cache: dict[int, list[dict]] = {}

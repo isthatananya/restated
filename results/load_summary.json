@@ -1,15 +1,18 @@
 {
-  "filings_loaded": 1,
-  "facts_in": 178,
-  "facts_loaded": 169,
-  "vocab_keyed": 89,
-  "label_dupes_dropped": 9,
-  "vocab_conflicts_resolved": 9,
+  "filings_loaded": 78,
+  "dropped_future_period": 10,
+  "facts_in": 21437,
+  "facts_loaded": 17148,
+  "vocab_keyed": 6561,
+  "label_dupes_dropped": 4289,
+  "vocab_conflicts_resolved": 2162,
   "warnings": {
-    "relation_superseded": 160
+    "relation_superseded": 16317,
+    "rows_folded": 79,
+    "contradiction_out_of_order": 1263
   },
-  "load_seconds": 1.5,
+  "load_seconds": 559.1,
   "namespaces": [
-    "namespace='default' entities=299 relations=228"
+    "namespace='default' entities=23282 relations=13366"
   ]
 }

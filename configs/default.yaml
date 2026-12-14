@@ -29,7 +29,9 @@ chunk:
   overlap: 64
 
 baseline:
-  embedding_model: "BAAI/bge-small-en-v1.5"
+  embedding_model: "BAAI/bge-small-en-v1.5"       # PRD default, CPU (slow on this machine, ~5 chunks/s)
+  api_embedding_model: "openai/text-embedding-3-small"  # workaround arm, same router, metered in ledger
+  api_embedding_price_per_m: 0.02
   top_k: 8
   max_context_tokens: 6000
 

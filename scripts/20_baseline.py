@@ -1,5 +1,7 @@
 """Vector RAG baseline on all 150 FinanceBench questions: retrieve, answer, grade.
 
+Usage: 20_baseline.py [bge|api]  (bge = BAAI/bge-small-en-v1.5 on CPU; api = text-embedding-3-small via router)
+
 Writes results/baseline.jsonl (one row per question) and results/baseline_summary.json.
 """
 
@@ -15,10 +17,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from restated.baseline import VectorIndex, chunk_pages, format_context  # noqa: E402
+from restated.baseline import ApiVectorIndex, VectorIndex, chunk_pages, format_context  # noqa: E402
 from restated.grade import grade  # noqa: E402
 from restated.llm import CFG, LLMClient  # noqa: E402
 from restated.prompts import answer_messages  # noqa: E402
+from restated.results_io import write_results  # noqa: E402
 
 DATA = ROOT / "data"
 RES = ROOT / "results"
@@ -41,7 +44,13 @@ def summarize(rows: list[dict]) -> dict:
 
 def main() -> None:
     bcfg = CFG["baseline"]
-    idx = VectorIndex(bcfg["embedding_model"], DATA / "vector_index")
+    emb = sys.argv[1] if len(sys.argv) > 1 else "bge"
+    llm = LLMClient()
+    if emb == "api":
+        idx = ApiVectorIndex(llm, bcfg["api_embedding_model"], bcfg["api_embedding_price_per_m"],
+                             DATA / "vector_index_api")
+    else:
+        idx = VectorIndex(bcfg["embedding_model"], DATA / "vector_index")
     if not idx.load():
         pages = [json.loads(line) for line in open(DATA / "pages.jsonl")]
         chunks = chunk_pages(pages, CFG["chunk"]["tokens"], CFG["chunk"]["overlap"])
@@ -57,8 +66,6 @@ def main() -> None:
         t = time.time()
         hits = idx.search(q["question"], bcfg["top_k"])
         retrieved[q["financebench_id"]] = (hits, time.time() - t)
-
-    llm = LLMClient()
 
     def run(q: dict) -> dict:
         hits, t_ret = retrieved[q["financebench_id"]]
@@ -81,14 +88,13 @@ def main() -> None:
     with ThreadPoolExecutor(max_workers=8) as ex:
         rows = list(ex.map(run, qs))
     RES.mkdir(exist_ok=True)
-    with open(RES / "baseline.jsonl", "w") as f:
-        for r in rows:
-            f.write(json.dumps(r) + "\n")
+    write_results(f"baseline_{emb}.jsonl", rows)
     s = summarize(rows)
     s["right_doc_in_topk_pct"] = round(100 * sum(r["retrieved_right_doc"] for r in rows) / len(rows), 1)
     s["grade_method"] = dict(Counter(r["method"] for r in rows))
+    s["embeddings"] = emb
     s["llm"] = llm.summary()
-    with open(RES / "baseline_summary.json", "w") as f:
+    with open(RES / f"baseline_{emb}_summary.json", "w") as f:
         json.dump(s, f, indent=2)
     print(json.dumps(s, indent=2))
 

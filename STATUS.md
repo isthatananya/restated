@@ -13,7 +13,42 @@ Source of truth for what's done, with numbers. Newest at the top.
   - `known_at="2022-02-11"` (a real past calendar date) returns nothing: known_at reads created_at
     (write time) and cannot be backdated.
   - `check_answerable` -> answerable; `graph.diff(t_a, t_b).timeline()` shows the retirement.
-- Extraction: statement pages only, gpt-4o-mini, compact JSON rows. Pilot 3 pages: 178 facts, $0.0037.
+- Extraction (`scripts/30_extract.py`): 514 statement pages, 0 page errors, 21,447 facts
+  (21,629 raw rows, 182 non-numeric dropped = 0.84%), 49% mapped to the 42-metric vocabulary by the LLM,
+  78 of 84 docs have facts (the other 6 have no flagged statement page: earnings releases / 8-Ks). Cost $0.48.
+  Period types: FY 11,120 / I (balance sheet) 7,192 / Q 1,966 / YTD 1,169.
+- Filing dates (`scripts/25_filing_dates.py`): SEC EDGAR submissions API, 83/84 matched (form + reportDate
+  within 10 days of the doc's period end; 8-K = first 8-K after period end). Two cross-checks: 3M_2018_10K and
+  ULTABEAUTY_2023_10K EDGAR accessions equal the accessions in FinanceBench's own doc links.
+  1 approximate (MICROSOFT_2023_10K before the period-end fix; rerun pending in the table below).
+  Doc period end = latest date carrying >= 10 facts (a raw max picked 2028 from a debt maturity table).
+- Load (`scripts/31_load.py`, SQLiteStore `data/graph.sqlite`): 78 filings in filing-date order.
+  - Facts dated after their filing's date are dropped (maturity schedules).
+  - Every row is stored under its printed line item; rows mapped to the vocabulary also get the vocabulary key.
+    When several rows in a filing map to one metric+period, the vocabulary key goes to the label with the best
+    word overlap with the metric name/synonyms (pilot bug: SG&A had taken "OperatingExpenses" from "Total
+    operating expenses").
+  - Deterministic remap of OTHER rows whose label starts with a multi-word synonym (e.g. "Purchases of
+    property, plant and equipment" -> CapEx; the LLM left it OTHER), with a guard list (noncontrolling,
+    attributable, proceeds, change, ...).
+  - First full load: 17,148 facts, 453 s. Warnings: relation_superseded 16,413 (expected: newer periods retire
+    older ones at a max_count endpoint), contradiction_out_of_order 1,341 (expected: prior-year comparatives
+    written after a newer period are stored as history, still readable with as_of), entity_merged 207
+    (NOT wanted: the default resolver merged entities on alias matches). Reloaded with `resolver="exact"`.
+  - Final load (exact resolver): 78 filings, 17,148 facts (10 future-dated dropped, 4,289 same-label-same-period
+    duplicates dropped, 6,561 carry a vocabulary key), 23,282 entities / 13,366 current relations, 559 s, 0 merges.
+    `data/known_at_map.json` holds the doc -> known_at map.
+- **Spot-check, 10 random facts** (seed 7, `scripts/32_spotcheck.py`, `results/spotcheck_facts.jsonl`; I read
+  each against the page text):
+  - The extracted number is printed on the cited page: **10/10**. Period/column assignment correct where I could
+    verify from the snippet (Walmart D&A FY2019 10,678; Adobe ST investments 2021-12-03 1,954; Amazon deferred
+    taxes FY2017 (29); Block other current assets; JPM long-term secured funding FY2022 17,197).
+  - Graph read-back (printed-label key, `as_of`=period end, `known_at`=that filing) equals the fact: **7/10**.
+    The 3 misses are labels printed more than once on one page (JPM segment tables "Total loans", Pfizer
+    noncontrolling interests); first occurrence wins, so the graph holds a different row's value.
+  - Vocabulary mapping wrong in **2/10**: JPM "Asset management fees" -> Revenue, Amcor "Raw materials and
+    supplies" -> InventoryNet (components mapped to totals). Expect vocabulary-level errors of this kind
+    on segment and note-like pages. Not fixed tonight.
 
 ### Phase 2 -- parse + vector baseline (in progress)
 - Parse (`scripts/10_parse.py`, PyMuPDF): 84 docs, 12,013 pages, 514 flagged statement pages, 8 s.
@@ -47,6 +82,16 @@ Source of truth for what's done, with numbers. Newest at the top.
    labels Restated gets). Embeddings are of the raw chunk text only. Stronger, fairer baseline.
 7. **Embeddings stay on bge-small CPU (torch)** per PRD even though this machine does ~5 chunks/s
    (26,146 chunks, ~1.5 to 2.5 h). ONNX (fastembed) was slower (3/s) and was removed (it downgraded huggingface-hub).
+9. **Second baseline arm with API embeddings** (`20_baseline.py api`, `openai/text-embedding-3-small` via the
+   same router, ~$0.27, metered in the ledger). Reason: bge-small on CPU slowed to 45 s per batch under load
+   (ETA past 22:00). Same shared index, chunking, top-k, context budget, answer prompt and grader; only the
+   embedding model differs. The bge-small run keeps going and will be reported too (PRD-faithful arm).
+   Stronger embeddings can only help the baseline, so this does not flatter Restated.
+10. **resolver="exact"** for the graph load (deterministic ids, no alias-based merging).
+11. **Per-question results**: full rows with FinanceBench question/gold text go to `data/results_full/`
+    (gitignored, CC BY-NC); `results/*.jsonl` keep `financebench_id`, predictions, buckets, retrieval info.
+12. **Extraction mapping fixes are rule-based** (remap by synonym prefix, best-label vocabulary key), decided
+    from the 3M pilot spot-check, not from scored questions.
 8. **Grader**: refusal regex on the final line -> numeric fast path (1% or gold rounding, unit rescale)
    -> otherwise LLM grader (same model, temp 0). Same grader for both arms.
 

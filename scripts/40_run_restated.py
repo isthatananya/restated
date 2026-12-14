@@ -23,6 +23,7 @@ from restated.answer import answer  # noqa: E402
 from restated.grade import grade  # noqa: E402
 from restated.llm import CFG, LLMClient  # noqa: E402
 from restated.qparse import parse_question  # noqa: E402
+from restated.results_io import write_results  # noqa: E402
 
 DATA = ROOT / "data"
 RES = ROOT / "results"
@@ -54,9 +55,7 @@ def main() -> None:
             rows.append({"financebench_id": q["financebench_id"], "question_type": q["question_type"],
                          "question": q["question"], "gold": q["answer"], **out, **gr})
     name = f"restated_smoke{args.smoke}.jsonl" if args.smoke else "restated.jsonl"
-    with open(RES / name, "w") as f:
-        for r in rows:
-            f.write(json.dumps(r, default=str) + "\n")
+    write_results(name, rows)
     c = Counter(r["bucket"] for r in rows)
     print(json.dumps({"n": len(rows), "threshold_placeholder": thr, "buckets": dict(c),
                       "gate_refusals": sum(r["refused_by_gate"] for r in rows),

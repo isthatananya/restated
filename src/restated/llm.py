@@ -154,6 +154,28 @@ class LLMClient:
                        "in": usage.prompt_tokens, "out": usage.completion_tokens}, f)
         return text
 
+    def embed(self, texts: list[str], model: str, price_per_m: float, tag: str = "embed") -> list[list[float]]:
+        """Embeddings through the same router, metered in the same ledger (no disk cache: callers store vectors)."""
+        est = self._cost(0, 0) + sum(len(t) for t in texts) / 3.5 / 1e6 * price_per_m
+        with self._lock:
+            if self.total_spent + est > self.stop_at:
+                raise BudgetExceeded(f"Stop: embedding batch would pass ${self.stop_at:.2f}")
+        for attempt in range(1, self.retries + 1):
+            try:
+                r = self.client.embeddings.create(model=model, input=texts)
+                break
+            except Exception:  # noqa: BLE001
+                if attempt == self.retries:
+                    raise
+                time.sleep(2 ** attempt)
+        cost = r.usage.prompt_tokens / 1e6 * price_per_m
+        with self._lock:
+            self.spent += cost
+            with open(self.ledger, "a") as f:
+                f.write(json.dumps({"t": round(time.time(), 1), "tag": tag, "in": r.usage.prompt_tokens,
+                                    "out": 0, "usd": cost}) + "\n")
+        return [d.embedding for d in sorted(r.data, key=lambda d: d.index)]
+
     def remaining_budget(self) -> float:
         return self.stop_at - self.total_spent
 
