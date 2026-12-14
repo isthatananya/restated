@@ -1,6 +1,24 @@
 # STATUS -- running log
 
-## Where we are (Dec 14, 22:20 IST) -- submit-ready
+## Where we are (Dec 15 IST)
+
+Local product preview on top of 9bdb167. FinanceBench unchanged. The XBRL importer,
+changes table and time machine work for JNJ. Cold build exceeds the target.
+Cause labels, live comparison, RestateBench and deployment are pending.
+
+## Codex session
+
+- Install requirements.txt and run streamlit run app/Home.py. SEC_USER_AGENT enables live data.
+  Without it the viewer uses clearly labeled fictional data.
+- JNJ FY2022, Jan 3 2022 through Jan 1 2023. SelfGraph reads show sales of $94.943B
+  on Feb 16 2023 and Dec 31 2023, then $79.990B on Feb 16 2024.
+  Use the 2024 filing to demonstrate the annual recast.
+- Observed 63.16 seconds for the first import and 0.14 seconds cached. 14,522 keys,
+  532 with multiple versions before filtering. These are candidates, not confirmed errors.
+- Three offline tests passed. Statement groups are partial. AAPL and AMZN review pending.
+  No benchmark or paid model calls. No release tags.
+
+## FinanceBench checkpoint (Dec 14, 22:20 IST)
 1. Done: all 8 session-2 tasks. Hybrid context, strict + best-effort for both arms, full 4-config run on 150, gate by 5-fold CV on the 130, bootstrap CIs, error taxonomy (30), grader audit (30), restatement slice (16 confirmed items, graph.diff printout), README, bge secondary row. Everything is pushed to github.com/isthatananya/restated.
 2. All 150, correct / incorrect / refused:
    - baseline strict 48/23/79
