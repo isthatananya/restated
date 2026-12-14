@@ -2,9 +2,11 @@
 
 ## Where we are (Dec 15 IST)
 
-W7 exported 50 companies and 843 core filing events in 14.86 MB. Production build and Chrome checks passed at widths 1280 and 390. Classified events precede unclear ones, largest dollar move first. JNJ opens on Kenvue. More SEC explanations are still being processed. W6 is next.
+W6 completed 188 questions on 47 firms. Correct counts were 27 for sparse retrieval and 187 with structured graph lookup. Graph and gold share a source. Published the task design, matched controls, numeric grading audit and clustered intervals. Production search reached DELL on Modal. Next is W10.
 
 ## Codex session
+
+- W6 completed 188 questions on 47 firms. Correct counts were 27 for sparse retrieval and 187 with structured graph lookup. Graph and gold share a source. Published the task design, matched controls, numeric grading audit and clustered intervals. Production search reached DELL on Modal. Next is W10.
 
 - W7 exported 50 companies and 843 core filing events in 14.86 MB. Production build and Chrome checks passed at widths 1280 and 390. Classified events precede unclear ones, largest dollar move first. JNJ opens on Kenvue. More SEC explanations are still being processed. W6 is next.
 

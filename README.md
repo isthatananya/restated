@@ -32,7 +32,16 @@ A change can come from accounting presentation, a corporate separation, tagging 
 
 ## RestateBench
 
-Evaluation pending. The following results are from the original PDF-based FinanceBench evaluation.
+A structured lookup diagnostic on 188 questions across 47 companies. Both arms receive the same GPT-4o-mini prompt and eight sparse TF-IDF passages over the same two primary filings. Restated additionally receives a graph fact addressed by the exact concept, period and requested version. **The graph and the answer key share XBRL as their source.** This tests version selection under favorable conditions. It does not test question parsing or generalize to open-ended financial analysis.
+
+| Outcome | Vector RAG | Restated |
+|---|---|---|
+| Correct | 27/188 (8.51 to 20.74%) | 187/188 (98.40 to 100%) |
+| Incorrect | 106/188 (48.40 to 64.36%) | 1/188 (0 to 1.60%) |
+| Refused | 55/188 (20.74 to 37.77%) | 0/188 (0 to 0%) |
+| Other version, included in incorrect | 9/94 (4.26 to 17.02%) | 0/94 (0 to 0%) |
+
+Parentheses give 95% company-cluster bootstrap intervals. Paired correct-rate difference 85.11 percentage points (78.72 to 90.96). The one graph-assisted miss was PepsiCo original long-term debt. Zero observed events give a degenerate bootstrap interval, not evidence of zero risk. See [questions, outputs and datasheet](bench/README.md). The separate PDF-based FinanceBench evaluation follows.
 
 ## Results at a glance
 

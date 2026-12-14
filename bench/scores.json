@@ -1,0 +1,77 @@
+{
+  "companies": 47,
+  "questions": 188,
+  "rag": {
+    "correct": {
+      "count": 27,
+      "total": 188,
+      "ci": [
+        8.51,
+        20.74
+      ]
+    },
+    "incorrect": {
+      "count": 106,
+      "total": 188,
+      "ci": [
+        48.4,
+        64.36
+      ]
+    },
+    "refused": {
+      "count": 55,
+      "total": 188,
+      "ci": [
+        20.74,
+        37.77
+      ]
+    },
+    "other_version": {
+      "count": 9,
+      "total": 94,
+      "ci": [
+        4.26,
+        17.02
+      ]
+    }
+  },
+  "restated": {
+    "correct": {
+      "count": 187,
+      "total": 188,
+      "ci": [
+        98.4,
+        100.0
+      ]
+    },
+    "incorrect": {
+      "count": 1,
+      "total": 188,
+      "ci": [
+        0.0,
+        1.6
+      ]
+    },
+    "refused": {
+      "count": 0,
+      "total": 188,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "other_version": {
+      "count": 0,
+      "total": 94,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "gain_pp": 85.11,
+  "gain_ci": [
+    78.72,
+    90.96
+  ]
+}

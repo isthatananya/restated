@@ -1,3 +1,4 @@
+import Benchmark from "../benchmark"
 export default function Proof(){return <article>
 <small>03 / Evidence</small><h1>Which version was right?</h1>
 <p>On FinanceBench’s 150 public questions, Restated answered 73 correctly under strict instructions. Vector retrieval answered 48. The paired gain was 16.7 percentage points, with a 95% bootstrap interval of 10.0 to 23.3 points.</p>
@@ -10,5 +11,5 @@ export default function Proof(){return <article>
 <table><thead><tr><th>Question</th><th>RAG</th><th>Restated</th></tr></thead><tbody><tr><td>Originally reported</td><td>4/16</td><td>13/16</td></tr><tr><td>Currently reported</td><td>4/16</td><td>10/16</td></tr></tbody></table>
 <p>This small hand-confirmed slice uses best-effort answers. Its results do not estimate revision frequency. The benchmark uses extracted PDF facts, while the live viewer uses SEC XBRL.</p>
 <h2>Filing explanations</h2><p>In a convenience sample of ten Apple and ten Amazon events with evidence, all 20 quotes supported the assigned category. Eighteen were reclassifications and two concerned accounting changes. This checks quote support only. It does not measure cause accuracy for individual figures or test the error-correction category.</p>
-<h2>RestateBench</h2><p>Evaluation pending. No scores are available yet.</p>
+<Benchmark/><br/>
 <a href="https://github.com/isthatananya/restated/blob/main/results/report.md">Read the full evaluation ↗</a></article>}
