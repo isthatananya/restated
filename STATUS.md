@@ -1,10 +1,49 @@
 # STATUS -- running log
 
+## Where we are (Dec 14, 20:40 IST)
+1. Done: Phase 1 (skeleton, llm.py with $6 stop / $10 cap / disk cache / ledger, 150 questions + 84 PDFs), Phase 2 (parse, baseline on all 150, graded), Phase 3 (21,447 facts extracted, 17,148 loaded into SelfGraph SQLite, 10-fact spot-check), Phase 4 smoke test on 20. Tags v0-baseline, v1-graph pushed to github.com/isthatananya/restated.
+2. Baseline (shared vector store, text-embedding-3-small, gpt-4o-mini, n=150): **32.7% correct / 14.7% incorrect / 52.7% refused**; right doc in top-8 for 95%.
+3. PRD-faithful bge-small CPU baseline: embedding still running (~45% at 20:34, ETA ~21:45). The pre-fix process writes `results/baseline.jsonl` (gitignored). Afterwards run `python scripts/20_baseline.py bge` (reuses the saved index) for the slim `baseline_bge*` files.
+4. selfgraph bitemporal design verified on a toy restatement: as_of picks the period, supersede retires restated values, known_at needs the chronological-load map (it cannot be backdated). `data/known_at_map.json` is built.
+5. Spot-check: number on cited page 10/10, graph read-back 7/10 (duplicate labels on one page), vocabulary mapping wrong 2/10.
+6. Smoke (20 dev items, untuned threshold): Restated 5/1/14 vs baseline 10/0/10 on the same items. Restated is behind: narrative questions have no passages, and qparse under-lists formula inputs.
+7. Spend: **$0.81 total** of the $6 stop (extraction $0.48, baseline $0.32 incl. $0.27 embeddings, smoke $0.006). Ledger: `results/spend_ledger.jsonl`.
+8. Blockers: bge-small on this CPU is slow (~5 chunks/s). `check_answerable` returns `partial` on every question (no gate signal) and costs ~5 s each. Restated has not been run on all 150 (waiting for you, as asked).
+9. Next 1: load page passages (`insert.text(source_id=doc#p, facts={})`) for narrative questions, and make qparse list every (metric, period) a formula needs (prior-year balances for averages, revenue for margins).
+10. Next 2: full Restated run on 150 + `50_gate_cv.py` (5-fold, stratified), report on all 150 AND on the 130 non-dev items. Next 3: 30-item manual grader audit, then the restatement slice.
+
 Source of truth for what's done, with numbers. Newest at the top.
 
 ## Phase log (Dec 14, IST)
 
-### Phase 3 -- facts, schema, SelfGraph load (in progress)
+### Phase 4 -- qparse, retrieval, gate: smoke test on 20 (NOT results)
+- 20 questions, seeded type-stratified sample (`40_run_restated.py --smoke 20`, seed 2026). Gate threshold
+  0.5 is an untuned placeholder. **These 20 items are now dev items**: I changed code after reading them
+  (below), so final results must be reported on all 150 and separately on the 130 untouched items.
+- Run 1: 3 correct / 2 incorrect / 15 refused (12 refused by the gate). p50 latency 41 s per question.
+  - 10/20 parsed as `narrative`: there are no passages in the graph yet (`insert.text` not loaded), so they are
+    refused. Some were really numeric (AES inventory turnover, PayPal working capital) and had all facts found.
+  - `check_answerable` returned `partial` for 20/20 (question words like "quick ratio", "fy2016" never match
+    an entity), so the verdict carries no signal for this gate; coverage of (metric, period) facts does.
+  - 2 refused with every needed fact found: Microsoft FY2016 COGS (fact 32,780 was correct and in context;
+    the facts line named neither the company nor "FY2016"), Netflix EBITDA margin (qparse omitted Revenue).
+  - 2 incorrect: Lockheed 2-yr revenue CAGR 0.45% rounded to 0.5% vs gold 0.4%; Walmart DPO missing
+    prior-year payables/inventory (qparse listed one period only).
+- Fixes after run 1 (logic/format, no thresholds): the gate uses fact coverage whenever the question has fact
+  needs (ignore the narrative label); fact lines now name the company and the fiscal-year label.
+- Run 2 (after fixes, same 20 dev items): **5 correct / 1 incorrect / 14 refused** (8 by the gate), p50 18 s.
+  Microsoft COGS and AES inventory turnover now correct. Of the 12 items that pass the gate, 6 are answered
+  (5 correct, 1 = Lockheed CAGR rounding); 6 are refused by the answer LLM: narrative needs text not in the facts
+  (AMD margin drivers, 3M segments, Pfizer events), missing needs (Netflix revenue, Walmart prior-year AP,
+  AmEx tax-rate inputs).
+- For orientation only: the vector baseline (API arm) on the same 20 items gets **10 correct / 0 incorrect /
+  10 refused**. Restated is currently behind on this sample. Main gaps: no passages for narrative questions,
+  qparse under-listing the (metric, period) pairs a formula needs. On the other 130 items the baseline gets
+  39 / 22 / 69.
+- Latency: graph reads ~0.02 s; `check_answerable` ~5 s on 23k entities; the rest is LLM calls plus CPU
+  contention from the bge-small embedding job (550% CPU).
+
+### Phase 3 -- facts, schema, SelfGraph load (done, tag v1-graph)
 - selfgraph probe (`scripts/05_selfgraph_probe.py`, toy restatement, 2 filings): verified
   - `as_of=<period end>` returns that period's value (FY2020=90, FY2021=105, FY2022=120).
   - `contradiction="supersede"` + `HAS_VALUE from.max_count=1` retires the FY2021 value from the older
@@ -17,10 +56,10 @@ Source of truth for what's done, with numbers. Newest at the top.
   (21,629 raw rows, 182 non-numeric dropped = 0.84%), 49% mapped to the 42-metric vocabulary by the LLM,
   78 of 84 docs have facts (the other 6 have no flagged statement page: earnings releases / 8-Ks). Cost $0.48.
   Period types: FY 11,120 / I (balance sheet) 7,192 / Q 1,966 / YTD 1,169.
-- Filing dates (`scripts/25_filing_dates.py`): SEC EDGAR submissions API, 83/84 matched (form + reportDate
+- Filing dates (`scripts/25_filing_dates.py`): SEC EDGAR submissions API, **84/84 matched** (final run) (form + reportDate
   within 10 days of the doc's period end; 8-K = first 8-K after period end). Two cross-checks: 3M_2018_10K and
   ULTABEAUTY_2023_10K EDGAR accessions equal the accessions in FinanceBench's own doc links.
-  1 approximate (MICROSOFT_2023_10K before the period-end fix; rerun pending in the table below).
+  (First run: 83/84; MICROSOFT_2023_10K missed until the period-end fix.)
   Doc period end = latest date carrying >= 10 facts (a raw max picked 2028 from a debt maturity table).
 - Load (`scripts/31_load.py`, SQLiteStore `data/graph.sqlite`): 78 filings in filing-date order.
   - Facts dated after their filing's date are dropped (maturity schedules).
@@ -50,7 +89,7 @@ Source of truth for what's done, with numbers. Newest at the top.
     supplies" -> InventoryNet (components mapped to totals). Expect vocabulary-level errors of this kind
     on segment and note-like pages. Not fixed tonight.
 
-### Phase 2 -- parse + vector baseline (done for the API-embedding arm; bge-small arm still embedding)
+### Phase 2 -- parse + vector baseline (done, tag v0-baseline; bge-small arm still embedding)
 
 **Vector RAG baseline, shared index over all 84 docs (26,146 chunks), top-8, gpt-4o-mini, temp 0, n=150**
 (`results/baseline_api_summary.json`, per-question `results/baseline_api.jsonl`)
@@ -114,5 +153,19 @@ Per type (API arm): metrics-generated 38% / 8% / 54% (correct / incorrect / refu
 8. **Grader**: refusal regex on the final line -> numeric fast path (1% or gold rounding, unit rescale)
    -> otherwise LLM grader (same model, temp 0). Same grader for both arms.
 
-## Spend
-- Running total: see `results/spend_ledger.jsonl` (sum of `usd`).
+13. **Smoke items became dev items**: I changed answer formatting and gate logic after reading the 20 smoke
+    outputs. To keep "never report a number tuned on the items it's scored on", final tables must also show
+    the 130 untouched items. The ids are in `results/restated_smoke20.jsonl`.
+14. **Did not run Restated on all 150** (as instructed) and did not touch the gate threshold (0.5 placeholder).
+15. **check_answerable kept in the pipeline** but carries no signal yet (always `partial`). The gate is effectively
+    fact coverage. Worth revisiting with explicit `terms=` (company + metric names) instead of the raw question.
+
+## Spend (after each phase)
+| After | Total |
+|---|---|
+| Phase 1 | $0.00 (smoke call was a cache hit) |
+| Phase 2 (baseline API arm incl. embeddings) | $0.80 incl. Phase 3 extraction, which ran concurrently |
+| Phase 3 (extraction $0.48) | (included above) |
+| Phase 4 smoke x2 | $0.806 |
+Source of truth: `results/spend_ledger.jsonl` (sum of `usd`; gpt-4o-mini at list price $0.15/$0.60 per M,
+embeddings $0.02 per M). The router also reports its own `usage.cost`, which could replace list prices later.

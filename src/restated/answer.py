@@ -76,7 +76,7 @@ def gate_score(verdict: str, got: dict) -> float:
     return len(got["found"]) / got["required"]
 
 
-def facts_context(found: list[dict]) -> str:
+def facts_context(found: list[dict], company: str) -> str:
     lines = []
     for f in found:
         p = f["props"]
@@ -84,10 +84,12 @@ def facts_context(found: list[dict]) -> str:
                 "shares": f"shares {p.get('scale', '')}"}.get(p.get("unit"), p.get("unit"))
         v = p["value"]
         printed = f"({abs(v):,})" if v < 0 else f"{v:,}"  # as printed: parentheses = negative / outflow
-        lines.append(f"[{p['doc_name']} p.{p['page']}] {f.get('metric')} = line item "
-                     f"\"{p.get('raw_label')}\" | period {p['period_type']} ending {p['fiscal_period_end']}: "
-                     f"{printed} ({unit})")
-    return "Facts from the filing graph:\n" + "\n".join(lines)
+        fy = f.get("fiscal_year")
+        label = f"FY{fy}" + (f" Q{f['quarter']}" if f.get("quarter") else "") if fy else ""
+        lines.append(f"[{p['doc_name']} p.{p['page']}] {company} | {f.get('metric')} | {label} "
+                     f"({p['period_type']} period ending {p['fiscal_period_end']}) | line item "
+                     f"\"{p.get('raw_label')}\": {printed} ({unit})")
+    return f"Facts for {company} from its SEC filings (via the filing graph):\n" + "\n".join(lines)
 
 
 def answer(llm, g, q: dict, parsed: dict, company_names: list[str], threshold: float) -> dict:
@@ -97,12 +99,14 @@ def answer(llm, g, q: dict, parsed: dict, company_names: list[str], threshold: f
         verdict = ca.verdict
     except Exception as e:  # noqa: BLE001
         verdict = f"error:{type(e).__name__}"
-    score = gate_score(verdict, got) if parsed.get("kind") != "narrative" else 0.0
+    # Fact coverage decides whenever the question needs statement facts, whatever qparse's kind label says.
+    # A question with no fact needs (pure narrative) scores 0 until passages are loaded into the graph.
+    score = gate_score(verdict, got) if parsed.get("needs") else 0.0
     base = {"parsed": parsed, "verdict": verdict, "gate_score": score,
             "found": [{k: v for k, v in f.items() if k != "props"} | {"value": f["props"]["value"],
                        "src": f"{f['props']['doc_name']}#p{f['props']['page']}"} for f in got["found"]],
             "missing": got["missing"]}
     if score < threshold:
         return {**base, "prediction": f"{REFUSAL} Missing: {got['missing']}"[:600], "refused_by_gate": True}
-    pred = llm.chat(answer_messages(q["question"], facts_context(got["found"])), tag="restated_answer")
+    pred = llm.chat(answer_messages(q["question"], facts_context(got["found"], parsed["company"])), tag="restated_answer")
     return {**base, "prediction": pred, "refused_by_gate": False}
