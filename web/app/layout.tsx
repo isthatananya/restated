@@ -2,6 +2,7 @@ import Link from "next/link"
 import "@fontsource-variable/inter/index.css"
 import "@fontsource/ibm-plex-mono/latin-400.css"
 import "./style.css"
+import "./landing.css"
 export const metadata={title:"Restated | The filing record",description:"See what companies reported then and what changed later."}
 export default function Layout({children}:{children:React.ReactNode}){
  return <html lang="en"><body><header><nav><Link className="brand" href="/"><i/>Restated</Link>

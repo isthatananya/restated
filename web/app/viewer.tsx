@@ -8,7 +8,13 @@ import {Company,revisions,at,fmt,money,period} from "./data"
 export default function Viewer({ticker}:{ticker:string}){
  const [company,set]=useState<Company>(),[error,fail]=useState(false)
  useEffect(()=>{const ctrl=new AbortController()
- fetch("/data/"+encodeURIComponent(ticker)+".json",{signal:ctrl.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(set).catch(()=>{if(!ctrl.signal.aborted)fail(true)})
+ fetch("/data/"+encodeURIComponent(ticker)+".json",{signal:ctrl.signal}).then(async r=>{
+  if(!r.ok&&process.env.NEXT_PUBLIC_API_URL&&/^[A-Z][A-Z0-9.-]{0,9}$/.test(ticker)){
+   r=await fetch(process.env.NEXT_PUBLIC_API_URL+"/ticker/"+ticker,{signal:AbortSignal.any([ctrl.signal,AbortSignal.timeout(65000)])})
+  }
+  if(!r.ok)throw Error()
+  return r.json()
+ }).then(set).catch(()=>{if(!ctrl.signal.aborted)fail(true)})
  return ()=>ctrl.abort()},[ticker])
  if(error)return <><h2>Company unavailable</h2><Link href="/radar">Browse the radar →</Link></>
  return company?<RecordView c={company}/>:<p>Loading {ticker} filings…</p>
@@ -22,6 +28,12 @@ function RecordView({c}:{c:Company}){
  const [filter,choose]=useState("")
  const available=revisions(c,all)
  const causes=Array.from(new Set(available.map(e=>e.cause?.label||"Pending")))
+ useEffect(()=>{
+  if(new URLSearchParams(window.location.search).get("demo")==="sales"&&m.ticker==="JNJ"){
+   const i=c.lines.findIndex(l=>c.tags[l[0]].label==="Revenue"&&l[2]==="2022-01-03"&&l[3]==="2023-01-01")
+   if(i>=0){setLine(i);setDay(c.lines[i][4][0][0]);setTab("Time machine")}
+  }
+ },[c,m.ticker])
  const list=available.filter(e=>!filter||(e.cause?.label||"Pending")===filter)
  const describe=(s:string)=>s.replaceAll("_"," ").replace("discontinued ops","discontinued operations")
 
@@ -29,6 +41,7 @@ function RecordView({c}:{c:Company}){
  function jump(i:number,d:number){setLine(i);setDay(d);setTab("Time machine")}
  return <><small><Link href="/radar">Radar</Link> / {m.ticker} / {m.sector}</small>
  <h1>{m.name}</h1><p className="summary"><b>{m.events} revision events</b> · {m.core} core figures changed</p>
+ {m.ticker==="XOM"&&<p>Includes Exxon Mobil Corp and ExxonMobil Holdings. Revisions are calculated within each issuer separately.</p>}
  <div className="badges">{causes.map(key=><span key={key}>{available.filter(e=>(e.cause?.label||"Pending")===key).length} {describe(key)}</span>)}</div>
  <div className="tabs">{["Revision events","Time machine"].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</div>
  {tab==="Revision events"?<>

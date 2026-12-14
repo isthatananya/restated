@@ -1,28 +1,38 @@
 # Restated
 
-**Vector RAG can't tell which filing's version of a number it found. Restated can.**
+**See what a company originally reported, what changed later and which filing explains it.**
 
-HydraDB "Prove It" hackathon entry. Built on [SelfGraph](https://github.com/hydra-db/selfgraph) (bitemporal graph,
-supersede, `as_of` / `known_at`). Industry: equity research / audit on SEC 10-K and 10-Q filings.
-Benchmark: FinanceBench open sample (150 questions, Patronus AI).
+[Open Restated](https://restated-filings.vercel.app) | [Trace JNJ sales](https://restated-filings.vercel.app/c/JNJ?demo=sales) | [Market radar](https://restated-filings.vercel.app/radar) | [Proof](https://restated-filings.vercel.app/proof)
 
-## Product
+Built on HydraDB SelfGraph for the Prove It hackathon. Restated matches fiscal periods and units in SEC companyfacts. It groups changes by the later filing. The browser reconstructs each statement at the selected filing date from exported versions. The default storage for the build is SQLite.
 
-Ask a filing question and get the figure, its page, and what the company said before it changed the number.
+## Run the product
 
-![Ask screen: answer, fact card with the originally reported value, cited page](docs/screen_ask.png)
+Use Node 22 or 24. No credentials or local FinanceBench files are needed.
 
-![Restatements screen: candidates with verified badge, both source pages side by side](docs/screen_restatements.png)
-
-```bash
-uv pip install -e ".[app]"                        # after the Reproduce steps below have built data/
-python scripts/60_restatement_slice.py mine       # candidate table for the second screen
-streamlit run app/streamlit_app.py                # from the repo root
+```sh
+cd web
+npm ci
+npm run dev
 ```
 
-Six demo questions are precomputed (`app/demo_answers.json`, regenerate with `python app/demos.py`). The app answers in
-best-effort mode without the abstain gate. "Verified" candidates were read by hand; the rest are mined automatically
-and include false positives.
+Open http://localhost:3000. For production run `npm run build` and `npm start`. On Vercel, import isthatananya/restated, set Root Directory to `web`, choose Next.js and deploy main. The linked production project is `restated-filings`. Set NEXT_PUBLIC_API_URL to the Modal service URL for optional live tickers. The default dataset and six saved JNJ comparisons work offline from that service.
+
+## Rebuild the product data
+
+Install requirements.txt in a Python 3.12 environment and set SEC_USER_AGENT locally. Run `python scripts/80_export_static.py` from the repo root. It refreshes the SEC cache daily and reuses cached explanations. Add `--classify` for metered local processing with OPENAI_BASE_URL and OPENAI_API_KEY. Set PYTHONPATH to src for `python scripts/82_demos.py`. These six examples compare sparse TF-IDF retrieval on two annual filings against the same passages with graph facts. Both arms use the same prompt and GPT-4o-mini. Saved outputs can contain mistakes.
+
+Deploy the optional lookup service with `python -m modal deploy api/modal_app.py` using a Modal secret named restated-sec containing only SEC_USER_AGENT. Companyfacts persists in a Modal volume. A single container limits callers to ten requests per IP per minute. Public comparisons are restricted to saved answers. No paid model key belongs on either host.
+
+## Reading the radar
+
+Core means 41 fixed XBRL concepts, with USD movement strictly above both 0.5% and $1 million. Each accession is one event. A figure that changes twice counts once in core figures and appears in both events. Show all revisions includes smaller moves, other units and footnotes. Earlier and later issuers of XOM are processed separately. The timeline reflects filings represented in SEC companyfacts.
+
+A change can come from accounting presentation, a corporate separation, tagging inconsistency or a correction. An event label is evidence about the filing, not a conclusion about every figure. Missing evidence stays pending or unclear. A convenience review of ten Apple and ten Amazon quotes found 20 of 20 supported the category (18 reclassifications, two accounting changes). This is a quote check, not a cause-accuracy estimate. See [review](results/event_evidence_audit.csv).
+
+## RestateBench
+
+Evaluation pending. The following results are from the original PDF-based FinanceBench evaluation.
 
 ## Results at a glance
 

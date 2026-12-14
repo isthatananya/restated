@@ -7,3 +7,5 @@ openai>=1.50
 pyyaml>=6
 scikit-learn>=1.5
 tiktoken>=0.8
+fastapi>=0.115
+modal>=1.2

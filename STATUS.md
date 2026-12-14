@@ -2,9 +2,11 @@
 
 ## Where we are (Dec 15 IST)
 
-W5 adds six saved JNJ pairs. Four cover changes. The same two annual documents, eight sparse TF-IDF passages, model and prompt are shared. Restated also receives SelfGraph reads. The unverified sales baseline confuses discontinued operations with total sales. Next is production packaging.
+W7 production checkpoint at https://restated-filings.vercel.app with 33 tickers. Vercel root web. Modal service is live with persistent SEC cache, 10 requests per minute per IP and saved comparisons only. Verified a DELL lookup, rate limiting, public routes and mobile JNJ sales flow. Full export and classification are running.
 
 ## Codex session
+
+- W7 production checkpoint at https://restated-filings.vercel.app with 33 tickers. Vercel root web. Modal service is live with persistent SEC cache, 10 requests per minute per IP and saved comparisons only. Verified a DELL lookup, rate limiting, public routes and mobile JNJ sales flow. Full export and classification are running.
 
 - W5 adds six saved JNJ pairs. Four cover changes. The same two annual documents, eight sparse TF-IDF passages, model and prompt are shared. Restated also receives SelfGraph reads. The unverified sales baseline confuses discontinued operations with total sales. Next is production packaging.
 

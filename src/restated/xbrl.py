@@ -107,7 +107,7 @@ def build(payload, path):
     return dict(cik=int(payload["cik"]), name=payload["entityName"], metrics=metrics, clocks=clocks)
 
 
-def load(ticker):
+def load(ticker, *, predecessor=False):
     ticker = ticker.strip().upper()
     if not re.fullmatch(r"[A-Z0-9.-]{1,12}", ticker):
         raise ValueError("Invalid ticker")
@@ -117,6 +117,10 @@ def load(ticker):
         cik = next((int(r["cik_str"]) for r in symbols.values() if r["ticker"] == ticker), None)
         if not cik:
             raise ValueError(f"Unknown SEC ticker {ticker}")
+        if predecessor:
+            if ticker != "XOM":
+                raise ValueError("No predecessor mapping")
+            cik = 34088
         filename = f"CIK{cik:010}.json"
         raw = fetch("https://data.sec.gov/api/xbrl/companyfacts/" + filename, CACHE / filename)
         key = f"v1-{cik}-" + hashlib.sha256(raw).hexdigest()[:16]

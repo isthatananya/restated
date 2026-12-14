@@ -64,16 +64,36 @@ SECTORS = {
 
 
 def project(ticker, company):
+    issuers = [company]
+    if ticker == "XOM" and company["cik"] == 2115436:
+        old = xbrl.load("XOM", predecessor=True)
+        issuers.insert(0, old)
+        # Never create revisions across issuer identities. The transition filing appears under both.
+        cutoff = max(old["clocks"])
+        filtered = {}
+        for k, m in company["metrics"].items():
+            versions = [v for v in m["versions"] if v["filed"] > cutoff]
+            if versions:
+                filtered["new:" + k] = dict(m, versions=versions)
+        company = dict(company, metrics={**old["metrics"], **filtered})
     history = events.events(company)
     focus = events.opening(history)
     metrics = company["metrics"]
     # Include filings with no change, too. Repeated facts are omitted from the graph.
-    src = xbrl.CACHE / f"CIK{company['cik']:010}.json"
-    raw = json.loads(src.read_bytes())["facts"]
-    stamps = {(r["filed"], r["accn"], r["form"]) for ns in ("us-gaap", "dei")
-              for info in raw.get(ns, {}).values() for rows in info["units"].values()
-              for r in rows if r["form"] in {"10-Q", "10-K", "10-Q/A", "10-K/A"}}
-    filings = [dict(date=d, form=f, accn=a, url=events.edgar(company["cik"], a)) for d, a, f in sorted(stamps)]
+    stamps = {}
+    for issuer in issuers:
+        src = xbrl.CACHE / f"CIK{issuer['cik']:010}.json"
+        raw = json.loads(src.read_bytes())["facts"]
+        for ns in ("us-gaap", "dei"):
+            for info in raw.get(ns, {}).values():
+                for rows in info["units"].values():
+                    for r in rows:
+                        if r["form"] in {"10-Q", "10-K", "10-Q/A", "10-K/A"}:
+                            stamps.setdefault((r["filed"], r["accn"], r["form"]),issuer["cik"])
+    filings = [dict(date=d, form=f, accn=a, url=events.edgar(cik, a))
+               for (d,a,f),cik in sorted(stamps.items())]
+    if not filings:
+        raise ValueError("No eligible SEC filings")
     ix = {f["accn"]: i for i, f in enumerate(filings)}
     tags, lines, ids = {}, [], {}
     for key, m in metrics.items():

@@ -1,1 +1,1 @@
-export {default} from "./radar/page"
+export {default} from "./landing"
