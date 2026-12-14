@@ -13,3 +13,6 @@ __pycache__/
 .cache/
 results/llm_cache/
 *_cache/
+# written by the pre-fix bge run (contains FinanceBench question text); slim version is baseline_bge.jsonl
+results/baseline.jsonl
+results/baseline_summary.json

@@ -50,7 +50,26 @@ Source of truth for what's done, with numbers. Newest at the top.
     supplies" -> InventoryNet (components mapped to totals). Expect vocabulary-level errors of this kind
     on segment and note-like pages. Not fixed tonight.
 
-### Phase 2 -- parse + vector baseline (in progress)
+### Phase 2 -- parse + vector baseline (done for the API-embedding arm; bge-small arm still embedding)
+
+**Vector RAG baseline, shared index over all 84 docs (26,146 chunks), top-8, gpt-4o-mini, temp 0, n=150**
+(`results/baseline_api_summary.json`, per-question `results/baseline_api.jsonl`)
+
+| System | Embeddings | Correct | Incorrect | Refused | $/q (answer) | p50 latency |
+|---|---|---|---|---|---|---|
+| Vector RAG (shared store) | text-embedding-3-small | 49 (32.7%) | 22 (14.7%) | 79 (52.7%) | $0.0046 | 3.3 s |
+| Vector RAG (shared store) | bge-small CPU (PRD) | pending (embedding ~25% done) | | | | |
+| GPT-4-Turbo shared store (paper, 2023, reference only) | | | 81% incorrect or refused | | | |
+
+Per type (API arm): metrics-generated 38% / 8% / 54% (correct / incorrect / refused); domain-relevant
+18% / 16% / 66%; novel-generated 42% / 20% / 38%.
+- Right doc among the top-8 chunks for 95.3% of questions, so most refusals are not doc-level retrieval misses:
+  the strict prompt ("if a needed number is not in the context, refuse") makes gpt-4o-mini refuse when the
+  exact line/period chunk is missing. Same prompt for both arms.
+- Grading: 97 rule-graded (79 refusals, all the exact refusal string; 18 numeric matches), 53 by the LLM grader.
+  I read 4 random refusals (genuine) and 3 random incorrects (genuine errors, e.g. MGM dividends "No" vs gold "Yes").
+  The 30-item manual grader audit (PRD 7.9) is NOT done yet.
+- No CIs yet (n=150; bootstrap CIs in the report step).
 - Parse (`scripts/10_parse.py`, PyMuPDF): 84 docs, 12,013 pages, 514 flagged statement pages, 8 s.
 - Page indexing: FinanceBench `evidence_page_num` is **0-indexed**. Evidence snippet found on
   page num+1 (our 1-indexed `page`) for 169/189 evidence items, on page num for 1, neither for 19
