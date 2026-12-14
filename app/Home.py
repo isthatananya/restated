@@ -2,12 +2,11 @@
 import os
 import sys
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from restated import xbrl
+from restated import xbrl, feed as rules
 
 st.set_page_config(page_title="Restated | Filing history", layout="wide")
 st.markdown("""<style>
@@ -15,40 +14,6 @@ st.markdown("""<style>
 h1 {letter-spacing:-.045em}
 .kicker {font:600 12px monospace;letter-spacing:.13em;color:#fa777b}
 </style>""", unsafe_allow_html=True)
-
-
-@st.cache_resource
-def sample():
-    folder = TemporaryDirectory()
-    db = Path(folder.name) / "sample.sqlite"
-    facts = {}
-    for tag, label, values in [
-        ("Revenues", "Revenue", [100, 86, 86]),
-        ("OperatingIncomeLoss", "Operating income", [24, 21, 22]),
-        ("Assets", "Total assets", [150, 150, 150]),
-        ("NetCashProvidedByUsedInOperatingActivities", "Operating cash flow", [18, 16, 16]),
-    ]:
-        rows = [dict(end="2022-12-31", val=v * 1000000, form="10-K", filed=f"{year}-02-15",
-                     accn=f"sample-{year}", fy=year-1, fp="FY") for year, v in enumerate(values, 2023)]
-        if tag != "Assets":
-            for row in rows:
-                row["start"] = "2022-01-01"
-        facts[tag] = dict(label=label, units={"USD": rows})
-    company = xbrl.build(dict(entityName="Example Industries", cik=0, facts={"us-gaap": facts}), db)
-    return dict(company, db=db), folder
-
-
-def section(tag):
-    if "CashProvidedByUsedIn" in tag or tag.startswith(("PaymentsTo", "ProceedsFrom")):
-        return "Cash flow"
-    if tag in {"Assets", "AssetsCurrent", "Liabilities", "LiabilitiesCurrent", "StockholdersEquity",
-               "CashAndCashEquivalentsAtCarryingValue", "LongTermDebt", "InventoryNet"}:
-        return "Balance sheet"
-    if tag in {"Revenues", "SalesRevenueNet", "RevenueFromContractWithCustomerExcludingAssessedTax",
-               "OperatingIncomeLoss", "GrossProfit", "NetIncomeLoss", "EarningsPerShareDiluted",
-               "EarningsPerShareBasic", "CostOfRevenue", "IncomeTaxExpenseBenefit"}:
-        return "Income statement"
-    return "Other"
 
 
 def number(value):
@@ -63,13 +28,10 @@ if "SEC_USER_AGENT" not in os.environ:
             os.environ["SEC_USER_AGENT"] = st.secrets["SEC_USER_AGENT"]
     except FileNotFoundError:
         pass
-demo = st.sidebar.toggle("Use synthetic example", value=not bool(os.getenv("SEC_USER_AGENT")))
-ticker = st.sidebar.text_input("SEC ticker", "JNJ", disabled=demo).strip().upper()
-if demo:
-    st.info("Synthetic example · All figures and filing dates are fictional.")
+ticker = st.sidebar.text_input("SEC ticker", "JNJ").strip().upper()
 try:
     with st.spinner("Reading filing history…"):
-        company = sample()[0] if demo else xbrl.load(ticker)
+        company = xbrl.load(ticker)
 except (ValueError, xbrl.requests.RequestException) as exc:
     st.error(str(exc))
     st.stop()
@@ -78,58 +40,79 @@ if not metrics:
     st.warning("No eligible filings found.")
     st.stop()
 changes = xbrl.changes(company)
+rules.flag_overlaps(metrics, changes)
 st.title(company["name"])
-st.caption(f"{len(changes):,} figures changed across filings. A revision alone does not establish an error.")
+material_count = sum(map(rules.material, changes))
+st.caption(f"{material_count:,} material changes · {len(changes):,} total revisions")
+st.caption("Across all filings, including notes. A revision alone does not establish an error.")
 machine, feed = st.tabs(["Time machine", "Changes"])
 with machine:
-    core = {k: m for k, m in metrics.items() if section(m["concept"]) != "Other"}
+    core = {k: m for k, m in metrics.items() if m["concept"] in rules.LINES}
     if not core:
         core = metrics
     periods = sorted({(m["end"], m["start"] or "") for m in core.values()}, reverse=True)
-    example = ("2023-01-01", "2022-01-03")
-    default = periods.index(example) if ticker == "JNJ" and example in periods else 0
-    period = st.selectbox("Fiscal period", periods, index=default, format_func=lambda p: f"{p[1]} to {p[0]}" if p[1] else p[0])
+    focus = rules.opening(changes)
+    example = (focus["end"], focus["start"] or "") if focus else periods[0]
+    default = periods.index(example)
+    period = st.selectbox("Fiscal period", periods, index=default, key=f"period-{ticker}", format_func=lambda p: f"{p[1]} to {p[0]}" if p[1] else p[0])
     selected = {k: m for k, m in core.items() if m["end"] == period[0] and
                 (m["start"] or "") in ("", period[1])}
     first = min(m["versions"][0]["filed"] for m in selected.values())
     dates = sorted(d for d in company["clocks"] if d >= first)
-    st.caption("Filing dates   /   " + "   ·   ".join(dates))
-    day = st.select_slider("Known on", dates, value=dates[0]) if len(dates) > 1 else dates[0]
+    initial = focus["original"]["filed"] if focus and period == example else first
+    st.caption(f"{len(dates)} filing dates · {dates[0]} to {dates[-1]} · Red figures changed later")
+    day = st.select_slider("Known on", dates, value=initial,
+                           key=f"day-{ticker}-{period}") if len(dates) > 1 else dates[0]
     values = xbrl.snapshot(company, selected, day)
     for group in ["Income statement", "Balance sheet", "Cash flow", "Other"]:
-        keys = [k for k in selected if k in values and section(selected[k]["concept"]) == group]
+        keys = [k for k in selected if k in values and rules.section(selected[k]["concept"]) == group]
+        keys.sort(key=lambda k: rules.LINES.get(selected[k]["concept"], ("", 99, ""))[1])
         if keys:
             st.subheader(group)
         for k in keys:
             m, row = selected[k], values[k]
             later = next((v for v in m["versions"] if v["filed"] > day), None)
             label, amount, source = st.columns([5, 3, 2])
-            label.text(m["label"])
+            label.markdown(rules.LINES.get(m["concept"], ("", 0, m["label"]))[2], help=m["label"])
             display = f'{number(row["val"])} {m["unit"]}'
             hint = f'Later revised to {number(later["val"])} in {later["form"]} on {later["filed"]}' if later else None
             amount.markdown(f":red[{display}]" if later else display, help=hint)
             source.caption(row["form"] + " · " + row["filed"])
 with feed:
-    material = st.checkbox("Only moves above 0.5% and, for USD, $1 million", True)
-    group = st.selectbox("Statement", ["All", "Income statement", "Balance sheet", "Cash flow", "Other"])
-    kind = st.radio("Period type", ["All", "Instant", "Duration"], horizontal=True)
-    rows = []
+    material = st.checkbox("Material changes only", True)
+    st.caption("USD only · More than 0.5% and $1 million in either direction. Clear the filter for other units and zero bases.")
+    left, right = st.columns(2)
+    group = left.selectbox("Statement", ["All", *rules.STATEMENTS, "Other"])
+    kind = right.selectbox("Period type", ["All", "Annual", "Quarter", "Six or nine months", "Instant", "Other duration"])
+    rows, flagged = [], []
     for m in changes:
-        if group != "All" and group != section(m["concept"]):
+        if material and not rules.material(m):
             continue
-        if kind != "All" and kind != ("Duration" if m["start"] else "Instant"):
+        if group != "All" and group != rules.section(m["concept"]):
+            continue
+        if kind != "All" and kind != rules.period_type(m):
             continue
         a, b = m["original"], m["latest"]
-        if material and (abs(m["percent"] or 0) <= .5 or
-                         (m["unit"] == "USD" and abs(b["val"] - a["val"]) <= 1000000)):
-            continue
-        item = {"Figure": m["label"], "Start": m["start"], "End": m["end"], "Unit": m["unit"],
-                "Original": a["val"], "Latest revision": b["val"],
-                "Change %": round(m["percent"], 2) if m["percent"] is not None else None,
-                "First filed": a["form"] + " " + a["filed"], "Revised": b["form"] + " " + b["filed"]}
-        if not demo:
-            item.update(OriginalEDGAR=m["original_url"], RevisedEDGAR=m["latest_url"])
-        rows.append(item)
-    st.caption(f"{len(rows):,} matching figures. Percent change is undefined for a zero starting value.")
-    st.dataframe(rows, hide_index=True, column_config={key: st.column_config.LinkColumn(display_text="EDGAR")
-                 for key in ("OriginalEDGAR", "RevisedEDGAR")})
+        target = flagged if rules.needs_review(m) else rows
+        target.append({"Figure": m["label"], "Period end": m["end"], "Change %": m["percent"],
+                     "Original": a["val"], "Latest revision": b["val"], "Unit": m["unit"],
+                     "Review": rules.review(m), "Period start": m["start"],
+                     "First filed": a["form"] + " " + a["filed"], "Original filing": m["original_url"],
+                     "Revised": b["form"] + " " + b["filed"], "Later filing": m["latest_url"],
+                     "Concept": m["concept"]})
+    st.caption(f"{len(rows) + len(flagged):,} matching figures · Ranked by absolute percentage change")
+    def table(items):
+        st.dataframe(items, hide_index=True, column_config={
+            "Figure": st.column_config.TextColumn(width="large"),
+            "Change %": st.column_config.NumberColumn(format="%.2f%%"),
+            "Original filing": st.column_config.LinkColumn(display_text="EDGAR"),
+            "Later filing": st.column_config.LinkColumn(display_text="EDGAR"),
+        })
+    if rows:
+        table(rows)
+    if flagged:
+        with st.expander(f"{len(flagged)} additional figures need review"):
+            st.caption("Exact sign flips, scale shifts and repeated quarterly values may reflect tagging differences.")
+            table(flagged)
+    if not rows and not flagged:
+        st.info("No revisions match these filters.")

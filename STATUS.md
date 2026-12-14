@@ -2,21 +2,29 @@
 
 ## Where we are (Dec 15 IST)
 
-Local product preview on top of 9bdb167. FinanceBench unchanged. The XBRL importer,
-changes table and time machine work for JNJ. Cold build exceeds the target.
-Cause labels, live comparison, RestateBench and deployment are pending.
+W1 pushed at a603116 (w1-ingest). W2 feed checked on JNJ, AAPL and AMZN.
+FinanceBench unchanged. Cold build exceeds the target. Next is W3 timeline work.
+Cause labels and filtering depend on W4.
 
 ## Codex session
 
 - Install requirements.txt and run streamlit run app/Home.py. SEC_USER_AGENT enables live data.
-  Without it the viewer uses clearly labeled fictional data.
+  Synthetic data is confined to tests.
 - JNJ FY2022, Jan 3 2022 through Jan 1 2023. SelfGraph reads show sales of $94.943B
   on Feb 16 2023 and Dec 31 2023, then $79.990B on Feb 16 2024.
   Use the 2024 filing to demonstrate the annual recast.
 - Observed 63.16 seconds for the first import and 0.14 seconds cached. 14,522 keys,
   532 with multiple versions before filtering. These are candidates, not confirmed errors.
-- Three offline tests passed. Statement groups are partial. AAPL and AMZN review pending.
-  No benchmark or paid model calls. No release tags.
+- Six offline tests passed. Statement groups are partial.
+  No benchmark or paid model calls.
+- W2 counts use USD changes strictly above both 0.5% and $1M across all years and notes.
+  JNJ 409 of 532, AAPL 259 of 431, AMZN 264 of 409. Counts are distinct revised keys.
+  Reviewed the top 20 for each ticker and checked accession and filing date order.
+  Exact sign flips, possible scale shifts and repeated quarterly values a year apart
+  appear separately for review. These heuristics cannot establish a cause.
+- Opening period uses the largest absolute material dollar move in the compact statements,
+  preferring unflagged lines. JNJ opens on FY2021 revenue. Verified a red original
+  value on initial load for each ticker using Streamlit AppTest.
 
 ## FinanceBench checkpoint (Dec 14, 22:20 IST)
 1. Done: all 8 session-2 tasks. Hybrid context, strict + best-effort for both arms, full 4-config run on 150, gate by 5-fold CV on the 130, bootstrap CIs, error taxonomy (30), grader audit (30), restatement slice (16 confirmed items, graph.diff printout), README, bge secondary row. Everything is pushed to github.com/isthatananya/restated.
