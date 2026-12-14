@@ -1,0 +1,135 @@
+[
+ {
+  "company": "Johnson & Johnson",
+  "question": "What were Johnson & Johnson's sales to customers for FY2022, as currently reported?",
+  "answer": "Johnson & Johnson's sales to customers for FY2022 were reported as 79,990 USD millions [JOHNSON_JOHNSON_2023_8K_dated-2023-08-30 p.11].\n\nFinal answer: 79,990 USD millions",
+  "facts": [
+   {
+    "metric": "Sales to customers",
+    "period": "FY ending 2022-12-31",
+    "value": 79990,
+    "unit": "USD millions",
+    "doc": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+    "page": 14,
+    "filed": "2023-07-20",
+    "older": {
+     "head": "Originally reported",
+     "value": 94943,
+     "doc": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+     "page": 11,
+     "date": "2023-01-24",
+     "delta_pct": -15.75
+    }
+   }
+  ]
+ },
+ {
+  "company": "Adobe",
+  "question": "As originally reported, what was Adobe's debt and capital lease obligations balance at the end of FY2016?",
+  "answer": "Adobe's debt and capital lease obligations balance at the end of FY2016 was $1,902,068 thousand.\n\nFinal answer: 1,902,068 USD thousands",
+  "facts": [
+   {
+    "metric": "Debt and capital lease obligations",
+    "period": "I ending 2016-12-02",
+    "value": 1902068,
+    "unit": "USD thousands",
+    "doc": "ADOBE_2016_10K",
+    "page": 61,
+    "filed": "2017-01-20",
+    "older": {
+     "head": "Later restated",
+     "value": 1892200,
+     "doc": "ADOBE_2017_10K",
+     "page": 57,
+     "date": "2018-01-22",
+     "delta_pct": -0.52
+    }
+   }
+  ]
+ },
+ {
+  "company": "Corning",
+  "question": "What was Corning's income before income taxes for FY2020, as currently reported?",
+  "answer": "Corning's income before income taxes for FY2020, as currently reported, is $634 million [CORNING_2022_10K p.58].\n\nFinal answer: 634 USD millions",
+  "facts": [
+   {
+    "metric": "Income before income taxes",
+    "period": "FY ending 2020-12-31",
+    "value": 634,
+    "unit": "USD millions",
+    "doc": "CORNING_2022_10K",
+    "page": 58,
+    "filed": "2023-02-13",
+    "older": {
+     "head": "Originally reported",
+     "value": 623,
+     "doc": "CORNING_2020_10K",
+     "page": 70,
+     "date": "2021-02-12",
+     "delta_pct": 1.77
+    }
+   }
+  ]
+ },
+ {
+  "company": "3M",
+  "question": "What was 3M's capital expenditure in FY2018?",
+  "answer": "3M's capital expenditure (CapEx) in FY2018 was reported as the \"Purchases of property, plant and equipment (PP&E)\" amounting to (1,577) USD millions.\n\nFinal answer: 1,577 USD millions",
+  "facts": [
+   {
+    "metric": "Purchases of property, plant and equipment (PP&E)",
+    "period": "FY ending 2018-12-31",
+    "value": -1577,
+    "unit": "USD millions",
+    "doc": "3M_2018_10K",
+    "page": 60,
+    "filed": "2019-02-07",
+    "older": null
+   }
+  ]
+ },
+ {
+  "company": "Costco",
+  "question": "How much were Costco's total assets at the end of FY2021?",
+  "answer": "Costco's total assets at the end of FY2021 were reported as 59,268 (USD millions) [COSTCO_2021_10K p.38].\n\nFinal answer: 59,268 USD millions",
+  "facts": [
+   {
+    "metric": "TOTAL ASSETS",
+    "period": "I ending 2021-08-29",
+    "value": 59268,
+    "unit": "USD millions",
+    "doc": "COSTCO_2021_10K",
+    "page": 38,
+    "filed": "2021-10-06",
+    "older": null
+   }
+  ]
+ },
+ {
+  "company": "Lockheed Martin",
+  "question": "What was Lockheed Martin's net working capital at the end of FY2021?",
+  "answer": "Net working capital is calculated using the formula:\n\nNet Working Capital = Total Current Assets - Total Current Liabilities\n\nFrom the context, we have:\n- Total Current Assets for FY2021 = 19,815 (USD millions) [LOCKHEEDMARTIN_2021_10K p.68]\n- Total Current Liabilities for FY2021 = 13,997 (USD millions) [LOCKHEEDMARTIN_2021_10K p.68]\n\nNow, substituting the values into the formula:\n\nNet Working Capital = 19,815 - 13,997 = 5,818 (USD millions)\n\nFinal answer: 5,818 USD millions",
+  "facts": [
+   {
+    "metric": "Total current assets",
+    "period": "I ending 2021-12-31",
+    "value": 19815,
+    "unit": "USD millions",
+    "doc": "LOCKHEEDMARTIN_2021_10K",
+    "page": 68,
+    "filed": "2022-01-25",
+    "older": null
+   },
+   {
+    "metric": "Total current liabilities",
+    "period": "I ending 2021-12-31",
+    "value": 13997,
+    "unit": "USD millions",
+    "doc": "LOCKHEEDMARTIN_2021_10K",
+    "page": 68,
+    "filed": "2022-01-25",
+    "older": null
+   }
+  ]
+ }
+]

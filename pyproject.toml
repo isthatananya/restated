@@ -27,3 +27,6 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 restated = []
+
+[project.optional-dependencies]
+app = ["streamlit>=1.50", "pymupdf"]
