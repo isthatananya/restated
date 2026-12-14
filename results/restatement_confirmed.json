@@ -1,5 +1,5 @@
 {
- "method": "60_restatement_slice.py mine -> 78 candidates (>0.5% diff, same company/printed label/period); read both pages for 28; confirmed 19 real restatements/recasts/reclassifications; kept 16 (J&J capped at 4). Remaining 50 candidates were large diffs from label collisions/extraction errors and were not used.",
+ "method": "60_restatement_slice.py mine -> 78 candidates (>0.5% diff, same company/printed label/period); read both pages for 28; confirmed 19 real restatements/recasts/reclassifications; kept 16 (J&J capped at 4). The remaining 50 were not read (mostly large diffs that look like label collisions or extraction errors) and were not used.",
  "confirmed": [
   {
    "company": "Adobe",

@@ -29,6 +29,16 @@
 
 **Pitch (3 sentences):** Vector RAG over SEC filings cannot tell which year's copy of a number it found, or whether that figure was later restated. Restated loads each 10-K/10-Q into a SelfGraph bitemporal graph in filing-date order, so a question reads the right period (`as_of`) and the right version (`known_at`), with filing and page citations, alongside the same retrieved passages. On FinanceBench (150 questions, gpt-4o-mini) it answers 14 to 17 points more questions correctly than the same-model vector baseline (CIs exclude zero), and on 16 hand-confirmed restatements it gives the as-originally-reported figure 13 times out of 16, against 4 for vector RAG.
 
+## Product app (Dec 14, 22:40 IST)
+Run from the repo root: `streamlit run app/streamlit_app.py` (needs `data/`). Both screens work: live ask and row
+selection tested in Edge. No benchmark reruns. Demo questions (precomputed; 1 to 3 hit restated figures):
+1. What were Johnson & Johnson's sales to customers for FY2022, as currently reported?
+2. As originally reported, what was Adobe's debt and capital lease obligations balance at the end of FY2016?
+3. What was Corning's income before income taxes for FY2020, as currently reported?
+4. What was 3M's capital expenditure in FY2018?
+5. How much were Costco's total assets at the end of FY2021?
+6. What was Lockheed Martin's net working capital at the end of FY2021?
+
 Source of truth for what's done, with numbers. Newest at the top.
 
 ## Session 2 decisions (Dec 14 night, approved: full 150 run, $10 total)

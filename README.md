@@ -6,6 +6,24 @@ HydraDB "Prove It" hackathon entry. Built on [SelfGraph](https://github.com/hydr
 supersede, `as_of` / `known_at`). Industry: equity research / audit on SEC 10-K and 10-Q filings.
 Benchmark: FinanceBench open sample (150 questions, Patronus AI).
 
+## Product
+
+Ask a filing question and get the figure, its page, and what the company said before it changed the number.
+
+![Ask screen: answer, fact card with the originally reported value, cited page](docs/screen_ask.png)
+
+![Restatements screen: candidates with verified badge, both source pages side by side](docs/screen_restatements.png)
+
+```bash
+uv pip install -e ".[app]"                        # after the Reproduce steps below have built data/
+python scripts/60_restatement_slice.py mine       # candidate table for the second screen
+streamlit run app/streamlit_app.py                # from the repo root
+```
+
+Six demo questions are precomputed (`app/demo_answers.json`, regenerate with `python app/demos.py`). The app answers in
+best-effort mode without the abstain gate. "Verified" candidates were read by hand; the rest are mined automatically
+and include false positives.
+
 ## Results at a glance
 
 gpt-4o-mini for both arms, same retriever and passages.
