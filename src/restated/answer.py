@@ -92,6 +92,37 @@ def facts_context(found: list[dict], company: str) -> str:
     return f"Facts for {company} from its SEC filings (via the filing graph):\n" + "\n".join(lines)
 
 
+def hybrid(g, q: dict, parsed: dict, company_names: list[str], hits: list[dict], doc_company: dict,
+           passages_ctx: str, known_at_for=None) -> dict:
+    """Restated context = graph facts for (company, metric, period) + the SAME passages the baseline gets.
+
+    Gate score (computed before any answer, never from gold):
+      - question with fact needs: fraction of needed (metric, period) facts found in the graph (0 if the
+        company is not in the graph);
+      - question with no fact needs (narrative): 1.0 if any retrieved passage comes from the asked-about
+        company's filings, else 0.0.
+    """
+    got = gather(g, parsed, company_names, known_at_for)
+    # Explicit terms (company + needed metrics): ~5 s and discriminative; the raw question took 6-30 s on 23k
+    # entities and always returned "partial" (words like "fy2016" or "ratio" never match an entity).
+    terms = [t for t in [parsed.get("company")] + [n.get("metric") for n in parsed.get("needs", [])] if t]
+    try:
+        verdict = g.check_answerable(q["question"], terms=list(dict.fromkeys(terms)) or None).verdict
+    except Exception as e:  # noqa: BLE001
+        verdict = f"error:{type(e).__name__}"
+    if parsed.get("needs"):
+        score = gate_score(verdict, got)
+    else:
+        score = float(any(doc_company.get(h["doc_name"]) == parsed.get("company") for h in hits))
+    ctx = passages_ctx
+    if got["found"]:
+        ctx = facts_context(got["found"][:40], parsed["company"]) + "\n\n---\n\nPassages:\n" + passages_ctx
+    return {"verdict": verdict, "gate_score": score, "context": ctx,
+            "found": [{k: v for k, v in f.items() if k != "props"} | {"value": f["props"]["value"],
+                       "src": f"{f['props']['doc_name']}#p{f['props']['page']}"} for f in got["found"]],
+            "missing": got["missing"]}
+
+
 def answer(llm, g, q: dict, parsed: dict, company_names: list[str], threshold: float) -> dict:
     got = gather(g, parsed, company_names)
     try:

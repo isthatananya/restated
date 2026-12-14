@@ -1,0 +1,57 @@
+{
+  "all": {
+    "n": 150,
+    "correct": 48,
+    "incorrect": 22,
+    "refused": 80,
+    "correct_pct": 32.0,
+    "incorrect_pct": 14.7,
+    "refused_pct": 53.3
+  },
+  "by_type": {
+    "domain-relevant": {
+      "n": 50,
+      "correct": 3,
+      "incorrect": 8,
+      "refused": 39,
+      "correct_pct": 6.0,
+      "incorrect_pct": 16.0,
+      "refused_pct": 78.0
+    },
+    "metrics-generated": {
+      "n": 50,
+      "correct": 26,
+      "incorrect": 3,
+      "refused": 21,
+      "correct_pct": 52.0,
+      "incorrect_pct": 6.0,
+      "refused_pct": 42.0
+    },
+    "novel-generated": {
+      "n": 50,
+      "correct": 19,
+      "incorrect": 11,
+      "refused": 20,
+      "correct_pct": 38.0,
+      "incorrect_pct": 22.0,
+      "refused_pct": 40.0
+    }
+  },
+  "p50_latency_s": 0.03,
+  "usd_per_q_answer": 0.0,
+  "right_doc_in_topk_pct": 90.0,
+  "grade_method": {
+    "rule": 105,
+    "llm": 45
+  },
+  "embeddings": "bge",
+  "llm": {
+    "model": "openai/gpt-4o-mini",
+    "calls": 0,
+    "cache_hits": 195,
+    "spent_usd_this_run": 0.0,
+    "spent_usd_total": 1.2211,
+    "stop_at_usd": 10.0,
+    "cap_usd": 10.0
+  }
+}

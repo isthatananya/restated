@@ -1,0 +1,417 @@
+{
+ "method": "60_restatement_slice.py mine -> 78 candidates (>0.5% diff, same company/printed label/period); read both pages for 28; confirmed 19 real restatements/recasts/reclassifications; kept 16 (J&J capped at 4). Remaining 50 candidates were large diffs from label collisions/extraction errors and were not used.",
+ "confirmed": [
+  {
+   "company": "Adobe",
+   "label": "Debt and capital lease obligations",
+   "metric": "LongTermDebt",
+   "period_type": "I",
+   "period_end": "2016-12-02",
+   "orig": {
+    "doc": "ADOBE_2016_10K",
+    "page": 61,
+    "value": 1902068.0,
+    "scale": "thousands",
+    "filing_date": "2017-01-20"
+   },
+   "current": {
+    "doc": "ADOBE_2017_10K",
+    "page": 57,
+    "value": 1892200.0,
+    "scale": "thousands",
+    "filing_date": "2018-01-22"
+   },
+   "rel_diff_pct": -0.52,
+   "n_filings": 2,
+   "id": "R01",
+   "confirmation": "Adobe 2017 10-K balance sheet shows 1,892,200 for FY2016 vs 1,902,068 originally"
+  },
+  {
+   "company": "Amazon",
+   "label": "Accounts payable",
+   "metric": "AccountsPayable",
+   "period_type": "FY",
+   "period_end": "2017-12-31",
+   "orig": {
+    "doc": "AMAZON_2017_10K",
+    "page": 37,
+    "value": 7175.0,
+    "scale": "millions",
+    "filing_date": "2018-02-02"
+   },
+   "current": {
+    "doc": "AMAZON_2019_10K",
+    "page": 37,
+    "value": 7100.0,
+    "scale": "millions",
+    "filing_date": "2020-01-31"
+   },
+   "rel_diff_pct": -1.05,
+   "n_filings": 2,
+   "id": "R02",
+   "confirmation": "Amazon 2019 10-K cash flow recast of 2017 (change in AP 7,175 -> 7,100)"
+  },
+  {
+   "company": "Corning",
+   "label": "Income before income taxes",
+   "metric": "IncomeBeforeTax",
+   "period_type": "FY",
+   "period_end": "2021-12-31",
+   "orig": {
+    "doc": "CORNING_2021_10K",
+    "page": 33,
+    "value": 2397.0,
+    "scale": "millions",
+    "filing_date": "2022-02-14"
+   },
+   "current": {
+    "doc": "CORNING_2022_10K",
+    "page": 58,
+    "value": 2426.0,
+    "scale": "millions",
+    "filing_date": "2023-02-13"
+   },
+   "rel_diff_pct": 1.21,
+   "n_filings": 2,
+   "id": "R03",
+   "confirmation": "Corning 2022 10-K: FY2021 income before taxes 2,426 vs 2,397 as reported"
+  },
+  {
+   "company": "Corning",
+   "label": "Income before income taxes",
+   "metric": "IncomeBeforeTax",
+   "period_type": "FY",
+   "period_end": "2020-12-31",
+   "orig": {
+    "doc": "CORNING_2020_10K",
+    "page": 70,
+    "value": 623.0,
+    "scale": "millions",
+    "filing_date": "2021-02-12"
+   },
+   "current": {
+    "doc": "CORNING_2022_10K",
+    "page": 58,
+    "value": 634.0,
+    "scale": "millions",
+    "filing_date": "2023-02-13"
+   },
+   "rel_diff_pct": 1.77,
+   "n_filings": 3,
+   "id": "R04",
+   "confirmation": "Corning 2022 10-K: FY2020 income before taxes 634 vs 623"
+  },
+  {
+   "company": "Johnson & Johnson",
+   "label": "Research and development expense",
+   "metric": "ResearchAndDevelopment",
+   "period_type": "FY",
+   "period_end": "2022-12-31",
+   "orig": {
+    "doc": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+    "page": 11,
+    "value": 14603.0,
+    "scale": "millions",
+    "filing_date": "2023-01-24"
+   },
+   "current": {
+    "doc": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+    "page": 14,
+    "value": 14135.0,
+    "scale": "millions",
+    "filing_date": "2023-07-20"
+   },
+   "rel_diff_pct": -3.2,
+   "n_filings": 3,
+   "id": "R05",
+   "confirmation": "J&J Aug-2023 8-K recast (Kenvue discontinued ops): FY2022 R&D 14,135 vs 14,603"
+  },
+  {
+   "company": "Johnson & Johnson",
+   "label": "Earnings before provision for taxes on income",
+   "metric": "OperatingIncome",
+   "period_type": "FY",
+   "period_end": "2022-12-31",
+   "orig": {
+    "doc": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+    "page": 11,
+    "value": 21725.0,
+    "scale": "millions",
+    "filing_date": "2023-01-24"
+   },
+   "current": {
+    "doc": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+    "page": 14,
+    "value": 19359.0,
+    "scale": "millions",
+    "filing_date": "2023-07-20"
+   },
+   "rel_diff_pct": -10.89,
+   "n_filings": 3,
+   "id": "R06",
+   "confirmation": "J&J recast: FY2022 pre-tax earnings 19,359 vs 21,725"
+  },
+  {
+   "company": "Johnson & Johnson",
+   "label": "Gross Profit",
+   "metric": "GrossProfit",
+   "period_type": "FY",
+   "period_end": "2022-12-31",
+   "orig": {
+    "doc": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+    "page": 11,
+    "value": 63854.0,
+    "scale": "millions",
+    "filing_date": "2023-01-24"
+   },
+   "current": {
+    "doc": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+    "page": 14,
+    "value": 55394.0,
+    "scale": "millions",
+    "filing_date": "2023-07-20"
+   },
+   "rel_diff_pct": -13.25,
+   "n_filings": 3,
+   "id": "R07",
+   "confirmation": "J&J recast: FY2022 gross profit 55,394 vs 63,854"
+  },
+  {
+   "company": "Johnson & Johnson",
+   "label": "Sales to customers",
+   "metric": "Revenue",
+   "period_type": "FY",
+   "period_end": "2022-12-31",
+   "orig": {
+    "doc": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+    "page": 11,
+    "value": 94943.0,
+    "scale": "millions",
+    "filing_date": "2023-01-24"
+   },
+   "current": {
+    "doc": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+    "page": 14,
+    "value": 79990.0,
+    "scale": "millions",
+    "filing_date": "2023-07-20"
+   },
+   "rel_diff_pct": -15.75,
+   "n_filings": 3,
+   "id": "R08",
+   "confirmation": "J&J recast: FY2022 sales 79,990 vs 94,943"
+  },
+  {
+   "company": "Verizon",
+   "label": "Other prepaid expense and other",
+   "metric": "OTHER",
+   "period_type": "I",
+   "period_end": "2021-12-31",
+   "orig": {
+    "doc": "VERIZON_2021_10K",
+    "page": 102,
+    "value": 2287.0,
+    "scale": "millions",
+    "filing_date": "2022-02-11"
+   },
+   "current": {
+    "doc": "VERIZON_2022_10K",
+    "page": 105,
+    "value": 2266.0,
+    "scale": "millions",
+    "filing_date": "2023-02-10"
+   },
+   "rel_diff_pct": -0.92,
+   "n_filings": 2,
+   "id": "R09",
+   "confirmation": "Verizon 2022 10-K: 2021 other prepaid 2,266 vs 2,287"
+  },
+  {
+   "company": "Amazon",
+   "label": "Net cash provided by (used in) investing activities",
+   "metric": "OTHER",
+   "period_type": "FY",
+   "period_end": "2017-12-31",
+   "orig": {
+    "doc": "AMAZON_2017_10K",
+    "page": 37,
+    "value": -27819.0,
+    "scale": "millions",
+    "filing_date": "2018-02-02"
+   },
+   "current": {
+    "doc": "AMAZON_2019_10K",
+    "page": 37,
+    "value": -27084.0,
+    "scale": "millions",
+    "filing_date": "2020-01-31"
+   },
+   "rel_diff_pct": 2.64,
+   "n_filings": 2,
+   "id": "R10",
+   "confirmation": "Amazon 2019 10-K: 2017 investing cash flow (27,084) vs (27,819)"
+  },
+  {
+   "company": "Amazon",
+   "label": "Sales and maturities of marketable securities",
+   "metric": "OTHER",
+   "period_type": "FY",
+   "period_end": "2017-12-31",
+   "orig": {
+    "doc": "AMAZON_2017_10K",
+    "page": 37,
+    "value": 9988.0,
+    "scale": "millions",
+    "filing_date": "2018-02-02"
+   },
+   "current": {
+    "doc": "AMAZON_2019_10K",
+    "page": 37,
+    "value": 9677.0,
+    "scale": "millions",
+    "filing_date": "2020-01-31"
+   },
+   "rel_diff_pct": -3.11,
+   "n_filings": 2,
+   "id": "R11",
+   "confirmation": "Amazon: 2017 sales/maturities of marketable securities 9,677 vs 9,988"
+  },
+  {
+   "company": "Amazon",
+   "label": "Repayments of long-term debt and other",
+   "metric": "OTHER",
+   "period_type": "FY",
+   "period_end": "2017-12-31",
+   "orig": {
+    "doc": "AMAZON_2017_10K",
+    "page": 37,
+    "value": -1372.0,
+    "scale": "millions",
+    "filing_date": "2018-02-02"
+   },
+   "current": {
+    "doc": "AMAZON_2019_10K",
+    "page": 37,
+    "value": -1301.0,
+    "scale": "millions",
+    "filing_date": "2020-01-31"
+   },
+   "rel_diff_pct": 5.17,
+   "n_filings": 2,
+   "id": "R12",
+   "confirmation": "Amazon: 2017 repayments of long-term debt (1,301) vs (1,372)"
+  },
+  {
+   "company": "Adobe",
+   "label": "Other assets",
+   "metric": "OTHER",
+   "period_type": "I",
+   "period_end": "2016-12-02",
+   "orig": {
+    "doc": "ADOBE_2016_10K",
+    "page": 61,
+    "value": 149758.0,
+    "scale": "thousands",
+    "filing_date": "2017-01-20"
+   },
+   "current": {
+    "doc": "ADOBE_2017_10K",
+    "page": 57,
+    "value": 139890.0,
+    "scale": "thousands",
+    "filing_date": "2018-01-22"
+   },
+   "rel_diff_pct": -6.59,
+   "n_filings": 2,
+   "id": "R13",
+   "confirmation": "Adobe 2017 10-K: FY2016 other assets 139,890 vs 149,758"
+  },
+  {
+   "company": "Amazon",
+   "label": "Purchases of marketable securities",
+   "metric": "OTHER",
+   "period_type": "FY",
+   "period_end": "2017-12-31",
+   "orig": {
+    "doc": "AMAZON_2017_10K",
+    "page": 37,
+    "value": -13777.0,
+    "scale": "millions",
+    "filing_date": "2018-02-02"
+   },
+   "current": {
+    "doc": "AMAZON_2019_10K",
+    "page": 37,
+    "value": -12731.0,
+    "scale": "millions",
+    "filing_date": "2020-01-31"
+   },
+   "rel_diff_pct": 7.59,
+   "n_filings": 2,
+   "id": "R14",
+   "confirmation": "Amazon: 2017 purchases of marketable securities (12,731) vs (13,777)"
+  },
+  {
+   "company": "Walmart",
+   "label": "Other investing activities",
+   "metric": "OTHER",
+   "period_type": "FY",
+   "period_end": "2018-01-31",
+   "orig": {
+    "doc": "WALMART_2018_10K",
+    "page": 62,
+    "value": -58.0,
+    "scale": "millions",
+    "filing_date": "2018-03-30"
+   },
+   "current": {
+    "doc": "WALMART_2020_10K",
+    "page": 56,
+    "value": -77.0,
+    "scale": "millions",
+    "filing_date": "2020-03-20"
+   },
+   "rel_diff_pct": -32.76,
+   "n_filings": 2,
+   "id": "R15",
+   "confirmation": "Walmart 2020 10-K: FY2018 other investing (77) vs (58)"
+  },
+  {
+   "company": "Corning",
+   "label": "Other income (expense), net",
+   "metric": "OTHER",
+   "period_type": "FY",
+   "period_end": "2021-12-31",
+   "orig": {
+    "doc": "CORNING_2021_10K",
+    "page": 65,
+    "value": 185.0,
+    "scale": "millions",
+    "filing_date": "2022-02-14"
+   },
+   "current": {
+    "doc": "CORNING_2022_10K",
+    "page": 58,
+    "value": 249.0,
+    "scale": "millions",
+    "filing_date": "2023-02-13"
+   },
+   "rel_diff_pct": 34.59,
+   "n_filings": 2,
+   "id": "R16",
+   "confirmation": "Corning 2022 10-K: FY2021 other income 249 vs 185"
+  }
+ ],
+ "rejected_after_reading": {
+  "3": "label mismatch (attributable vs total net income)",
+  "9": "MGM: current page is MD&A, different line",
+  "12": "MGM: equity statement row",
+  "30": "could not verify on page",
+  "32": "Walmart: original from equity statement",
+  "37": "Coca-Cola: extraction error (2022 10-K shows 211 for 2021)",
+  "40": "Lockheed: column confusion",
+  "11": "J&J SM&A recast, real; dropped to cap J&J at 4 items",
+  "13": "J&J COGS recast, real; dropped (cap)",
+  "14": "J&J tax recast, real; dropped (cap)"
+ }
+}

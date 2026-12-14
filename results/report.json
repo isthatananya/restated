@@ -1,0 +1,426 @@
+{
+  "all_150": {
+    "baseline_strict": {
+      "n": 150,
+      "correct": 48,
+      "correct_pct": 32.0,
+      "incorrect": 23,
+      "incorrect_pct": 15.3,
+      "refused": 79,
+      "refused_pct": 52.7,
+      "correct_ci": [
+        24.7,
+        39.3
+      ],
+      "incorrect_ci": [
+        10.0,
+        21.3
+      ],
+      "usd_per_q": 0.00065,
+      "p50_latency_s": 1.02
+    },
+    "baseline_best_effort": {
+      "n": 150,
+      "correct": 60,
+      "correct_pct": 40.0,
+      "incorrect": 55,
+      "incorrect_pct": 36.7,
+      "refused": 35,
+      "refused_pct": 23.3,
+      "correct_ci": [
+        32.0,
+        48.0
+      ],
+      "incorrect_ci": [
+        29.3,
+        44.7
+      ],
+      "usd_per_q": 0.00071,
+      "p50_latency_s": 5.12
+    },
+    "restated_strict": {
+      "n": 150,
+      "correct": 73,
+      "correct_pct": 48.7,
+      "incorrect": 36,
+      "incorrect_pct": 24.0,
+      "refused": 41,
+      "refused_pct": 27.3,
+      "correct_ci": [
+        40.7,
+        56.7
+      ],
+      "incorrect_ci": [
+        17.3,
+        31.3
+      ],
+      "usd_per_q": 0.00089,
+      "p50_latency_s": 7.92
+    },
+    "restated_best_effort": {
+      "n": 150,
+      "correct": 81,
+      "correct_pct": 54.0,
+      "incorrect": 61,
+      "incorrect_pct": 40.7,
+      "refused": 8,
+      "refused_pct": 5.3,
+      "correct_ci": [
+        46.0,
+        62.0
+      ],
+      "incorrect_ci": [
+        32.7,
+        48.7
+      ],
+      "usd_per_q": 0.00092,
+      "p50_latency_s": 8.88
+    },
+    "restated_best_effort_gate": {
+      "n": 150,
+      "correct": 54,
+      "correct_pct": 36.0,
+      "incorrect": 48,
+      "incorrect_pct": 32.0,
+      "refused": 48,
+      "refused_pct": 32.0,
+      "correct_ci": [
+        28.7,
+        44.0
+      ],
+      "incorrect_ci": [
+        24.7,
+        39.3
+      ],
+      "usd_per_q": 0.00092,
+      "p50_latency_s": 8.88
+    },
+    "baseline_bge": {
+      "n": 150,
+      "correct": 48,
+      "correct_pct": 32.0,
+      "incorrect": 22,
+      "incorrect_pct": 14.7,
+      "refused": 80,
+      "refused_pct": 53.3,
+      "correct_ci": [
+        24.7,
+        39.3
+      ],
+      "incorrect_ci": [
+        9.3,
+        20.7
+      ],
+      "usd_per_q": null,
+      "p50_latency_s": 0.03
+    },
+    "paired_diffs_pp": {
+      "restated_best_effort_gate-baseline_best_effort:incorrect": [
+        -4.7,
+        [
+          -12.7,
+          2.7
+        ]
+      ],
+      "restated_best_effort_gate-baseline_best_effort:correct": [
+        -4.0,
+        [
+          -12.7,
+          4.7
+        ]
+      ],
+      "restated_best_effort-baseline_best_effort:incorrect": [
+        4.0,
+        [
+          -2.7,
+          10.7
+        ]
+      ],
+      "restated_best_effort-baseline_best_effort:correct": [
+        14.0,
+        [
+          6.7,
+          21.3
+        ]
+      ],
+      "restated_strict-baseline_strict:incorrect": [
+        8.7,
+        [
+          2.0,
+          15.3
+        ]
+      ],
+      "restated_strict-baseline_strict:correct": [
+        16.7,
+        [
+          10.0,
+          23.3
+        ]
+      ]
+    }
+  },
+  "untouched_130": {
+    "baseline_strict": {
+      "n": 130,
+      "correct": 38,
+      "correct_pct": 29.2,
+      "incorrect": 23,
+      "incorrect_pct": 17.7,
+      "refused": 69,
+      "refused_pct": 53.1,
+      "correct_ci": [
+        21.5,
+        36.9
+      ],
+      "incorrect_ci": [
+        11.5,
+        24.6
+      ],
+      "usd_per_q": 0.00065,
+      "p50_latency_s": 1.03
+    },
+    "baseline_best_effort": {
+      "n": 130,
+      "correct": 49,
+      "correct_pct": 37.7,
+      "incorrect": 52,
+      "incorrect_pct": 40.0,
+      "refused": 29,
+      "refused_pct": 22.3,
+      "correct_ci": [
+        29.2,
+        46.2
+      ],
+      "incorrect_ci": [
+        31.5,
+        48.5
+      ],
+      "usd_per_q": 0.00071,
+      "p50_latency_s": 5.18
+    },
+    "restated_strict": {
+      "n": 130,
+      "correct": 60,
+      "correct_pct": 46.2,
+      "incorrect": 30,
+      "incorrect_pct": 23.1,
+      "refused": 40,
+      "refused_pct": 30.8,
+      "correct_ci": [
+        37.7,
+        54.6
+      ],
+      "incorrect_ci": [
+        16.2,
+        30.8
+      ],
+      "usd_per_q": 0.00089,
+      "p50_latency_s": 7.92
+    },
+    "restated_best_effort": {
+      "n": 130,
+      "correct": 67,
+      "correct_pct": 51.5,
+      "incorrect": 55,
+      "incorrect_pct": 42.3,
+      "refused": 8,
+      "refused_pct": 6.2,
+      "correct_ci": [
+        43.1,
+        60.0
+      ],
+      "incorrect_ci": [
+        33.8,
+        50.8
+      ],
+      "usd_per_q": 0.00092,
+      "p50_latency_s": 8.85
+    },
+    "restated_best_effort_gate": {
+      "n": 130,
+      "correct": 43,
+      "correct_pct": 33.1,
+      "incorrect": 42,
+      "incorrect_pct": 32.3,
+      "refused": 45,
+      "refused_pct": 34.6,
+      "correct_ci": [
+        25.4,
+        41.5
+      ],
+      "incorrect_ci": [
+        24.6,
+        40.8
+      ],
+      "usd_per_q": 0.00092,
+      "p50_latency_s": 8.85
+    },
+    "baseline_bge": {
+      "n": 130,
+      "correct": 40,
+      "correct_pct": 30.8,
+      "incorrect": 20,
+      "incorrect_pct": 15.4,
+      "refused": 70,
+      "refused_pct": 53.8,
+      "correct_ci": [
+        23.1,
+        38.5
+      ],
+      "incorrect_ci": [
+        9.2,
+        21.5
+      ],
+      "usd_per_q": null,
+      "p50_latency_s": 0.03
+    },
+    "paired_diffs_pp": {
+      "restated_best_effort_gate-baseline_best_effort:incorrect": [
+        -7.7,
+        [
+          -16.2,
+          0.8
+        ]
+      ],
+      "restated_best_effort_gate-baseline_best_effort:correct": [
+        -4.6,
+        [
+          -13.8,
+          4.6
+        ]
+      ],
+      "restated_best_effort-baseline_best_effort:incorrect": [
+        2.3,
+        [
+          -5.4,
+          9.2
+        ]
+      ],
+      "restated_best_effort-baseline_best_effort:correct": [
+        13.8,
+        [
+          6.2,
+          21.5
+        ]
+      ],
+      "restated_strict-baseline_strict:incorrect": [
+        5.4,
+        [
+          -0.8,
+          12.3
+        ]
+      ],
+      "restated_strict-baseline_strict:correct": [
+        16.9,
+        [
+          10.0,
+          23.8
+        ]
+      ]
+    }
+  },
+  "by_type": {
+    "baseline_strict": {
+      "domain-relevant": {
+        "incorrect": 8,
+        "refused": 33,
+        "correct": 9
+      },
+      "metrics-generated": {
+        "correct": 19,
+        "incorrect": 4,
+        "refused": 27
+      },
+      "novel-generated": {
+        "correct": 20,
+        "incorrect": 11,
+        "refused": 19
+      }
+    },
+    "baseline_best_effort": {
+      "domain-relevant": {
+        "incorrect": 21,
+        "refused": 12,
+        "correct": 17
+      },
+      "metrics-generated": {
+        "correct": 19,
+        "incorrect": 13,
+        "refused": 18
+      },
+      "novel-generated": {
+        "correct": 24,
+        "refused": 5,
+        "incorrect": 21
+      }
+    },
+    "restated_strict": {
+      "domain-relevant": {
+        "correct": 13,
+        "incorrect": 17,
+        "refused": 20
+      },
+      "metrics-generated": {
+        "correct": 39,
+        "refused": 5,
+        "incorrect": 6
+      },
+      "novel-generated": {
+        "correct": 21,
+        "incorrect": 13,
+        "refused": 16
+      }
+    },
+    "restated_best_effort": {
+      "domain-relevant": {
+        "incorrect": 29,
+        "refused": 3,
+        "correct": 18
+      },
+      "metrics-generated": {
+        "correct": 39,
+        "incorrect": 9,
+        "refused": 2
+      },
+      "novel-generated": {
+        "correct": 24,
+        "incorrect": 23,
+        "refused": 3
+      }
+    },
+    "restated_best_effort_gate": {
+      "domain-relevant": {
+        "incorrect": 26,
+        "refused": 16,
+        "correct": 8
+      },
+      "metrics-generated": {
+        "correct": 30,
+        "refused": 14,
+        "incorrect": 6
+      },
+      "novel-generated": {
+        "correct": 16,
+        "incorrect": 16,
+        "refused": 18
+      }
+    },
+    "baseline_bge": {
+      "domain-relevant": {
+        "refused": 39,
+        "incorrect": 8,
+        "correct": 3
+      },
+      "metrics-generated": {
+        "refused": 21,
+        "correct": 26,
+        "incorrect": 3
+      },
+      "novel-generated": {
+        "refused": 20,
+        "correct": 19,
+        "incorrect": 11
+      }
+    }
+  }
+}

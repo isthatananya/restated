@@ -12,9 +12,22 @@ Rules:
 - End with one line that starts with "Final answer:" followed by the short answer (a number with units, or a short phrase)."""
 
 
-def answer_messages(question: str, context: str) -> list[dict]:
+ANSWER_SYSTEM_BEST_EFFORT = """You are a financial analyst answering questions about SEC filings.
+Use the context provided as your evidence.
+Rules:
+- You must always give an answer. Never decline. If the context is incomplete, give your best answer from what
+  is there, and say in one short sentence what you are unsure about.
+- When you compute, show the formula and the inputs you used.
+- Cite the source of each number as [doc_name p.N] using the labels in the context.
+- Answer in the units the question asks for (e.g. USD millions, percent), rounded as the question asks.
+- End with one line that starts with "Final answer:" followed by the short answer (a number with units, or a short phrase)."""
+
+MODES = {"strict": ANSWER_SYSTEM, "best_effort": ANSWER_SYSTEM_BEST_EFFORT}
+
+
+def answer_messages(question: str, context: str, mode: str = "strict") -> list[dict]:
     return [
-        {"role": "system", "content": ANSWER_SYSTEM},
+        {"role": "system", "content": MODES[mode]},
         {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {question}"},
     ]
 

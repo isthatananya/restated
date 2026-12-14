@@ -9,7 +9,7 @@ llm:
   price_in_per_m: 0.15
   price_out_per_m: 0.60
   budget_cap_usd: 10.0
-  stop_at_usd: 6.0     # overnight rule (Dec 14): stop all LLM calls at $6 and wait for Ananya
+  stop_at_usd: 10.0    # was $6 overnight; raised to $10 total by Ananya (Dec 14, 20:40)
   cache_dir: "data/llm_cache"
   ledger: "results/spend_ledger.jsonl"
 

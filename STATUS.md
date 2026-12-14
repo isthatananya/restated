@@ -14,6 +14,28 @@
 
 Source of truth for what's done, with numbers. Newest at the top.
 
+## Session 2 decisions (Dec 14 night, approved: full 150 run, $10 total)
+16. **Hybrid context** (no page text loaded into SelfGraph): Restated = graph facts (<= 40 lines, company /
+    metric / FY label / period end / printed line item / value / [doc p.N]) + the byte-identical top-8 passage block
+    the baseline gets (`data/retrieval_api.json`, shared by both arms). Restated therefore sees slightly more tokens
+    (passages 6,000 max + facts block); disclosed in the README.
+17. **Best-effort prompt** = same rules minus refusal ("must answer; say in one sentence what you are unsure
+    about"). Strict prompt text unchanged, so baseline-strict reuses the earlier cached answers when the retrieved
+    passages are identical.
+18. **Gate score**: fact coverage if the question has fact needs; otherwise 1 if any retrieved passage is from the
+    asked-about company's filings. Threshold objective declared before results: maximize correct - incorrect on
+    the 4 training folds (ties -> lower threshold). Dev 20 get the threshold chosen on all 130.
+19. **qparse prompt** now expands standard formulas into every input (averages -> both year ends, margins,
+    DPO, ROA, quick ratio, etc.). Generic finance definitions, not specific to any item.
+20. **check_answerable with explicit terms** (company + needed metrics) instead of the raw question: 3-6 s
+    instead of 6-30 s, and it returns answerable/uncertain instead of always partial. The first full run was
+    killed at 21:37 after 45 min in the graph stage (no progress logging); restarted with per-question caching.
+21. **Restatement slice**: 78 mined candidates (>0.5%, same company / printed line / period), I read both pages
+    for 28, confirmed 19 real restatements/recasts/reclassifications, kept 16 (J&J capped at 4 of its 7 Kenvue
+    recast lines). Details and rejections: `results/restatement_confirmed.json`. Slice grading is stricter than
+    the main grader (within 0.1%, since some restatements are under 1%) and records whether an answer matches
+    the other version (stale / wrong-version answer).
+
 ## Phase log (Dec 14, IST)
 
 ### Phase 4 -- qparse, retrieval, gate: smoke test on 20 (NOT results)

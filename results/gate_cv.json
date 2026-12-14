@@ -1,0 +1,195 @@
+{
+  "objective": "max correct - incorrect on training folds; refuse if gate_score < threshold",
+  "fold_thresholds": {
+    "0": [
+      "verdict",
+      1.0
+    ],
+    "1": [
+      "verdict",
+      1.0
+    ],
+    "2": [
+      "coverage_nohedge",
+      0.3
+    ],
+    "3": [
+      "coverage_nohedge",
+      0.3
+    ],
+    "4": [
+      "coverage",
+      0.0
+    ]
+  },
+  "threshold_all130_for_dev20": [
+    "coverage_nohedge",
+    0.3
+  ],
+  "curve_130_in_sample_descriptive_only": [
+    {
+      "signal": "coverage",
+      "threshold": 0.0,
+      "correct": 67,
+      "incorrect": 55,
+      "refused": 8
+    },
+    {
+      "signal": "coverage",
+      "threshold": 0.3,
+      "correct": 51,
+      "incorrect": 39,
+      "refused": 40
+    },
+    {
+      "signal": "coverage",
+      "threshold": 0.3333333333333333,
+      "correct": 50,
+      "incorrect": 39,
+      "refused": 41
+    },
+    {
+      "signal": "coverage",
+      "threshold": 0.5,
+      "correct": 48,
+      "incorrect": 39,
+      "refused": 43
+    },
+    {
+      "signal": "coverage",
+      "threshold": 0.6666666666666666,
+      "correct": 46,
+      "incorrect": 35,
+      "refused": 49
+    },
+    {
+      "signal": "coverage",
+      "threshold": 0.75,
+      "correct": 45,
+      "incorrect": 34,
+      "refused": 51
+    },
+    {
+      "signal": "coverage",
+      "threshold": 1.0,
+      "correct": 44,
+      "incorrect": 33,
+      "refused": 53
+    },
+    {
+      "signal": "coverage",
+      "threshold": 1.01,
+      "correct": 0,
+      "incorrect": 0,
+      "refused": 130
+    },
+    {
+      "signal": "verdict",
+      "threshold": 0.0,
+      "correct": 67,
+      "incorrect": 55,
+      "refused": 8
+    },
+    {
+      "signal": "verdict",
+      "threshold": 0.3,
+      "correct": 67,
+      "incorrect": 55,
+      "refused": 8
+    },
+    {
+      "signal": "verdict",
+      "threshold": 0.6,
+      "correct": 59,
+      "incorrect": 48,
+      "refused": 23
+    },
+    {
+      "signal": "verdict",
+      "threshold": 1.0,
+      "correct": 28,
+      "incorrect": 19,
+      "refused": 83
+    },
+    {
+      "signal": "verdict",
+      "threshold": 1.01,
+      "correct": 0,
+      "incorrect": 0,
+      "refused": 130
+    },
+    {
+      "signal": "coverage_nohedge",
+      "threshold": 0.0,
+      "correct": 67,
+      "incorrect": 55,
+      "refused": 8
+    },
+    {
+      "signal": "coverage_nohedge",
+      "threshold": 0.16666666666666666,
+      "correct": 51,
+      "incorrect": 39,
+      "refused": 40
+    },
+    {
+      "signal": "coverage_nohedge",
+      "threshold": 0.25,
+      "correct": 51,
+      "incorrect": 39,
+      "refused": 40
+    },
+    {
+      "signal": "coverage_nohedge",
+      "threshold": 0.3,
+      "correct": 51,
+      "incorrect": 38,
+      "refused": 41
+    },
+    {
+      "signal": "coverage_nohedge",
+      "threshold": 0.3333333333333333,
+      "correct": 50,
+      "incorrect": 38,
+      "refused": 42
+    },
+    {
+      "signal": "coverage_nohedge",
+      "threshold": 0.5,
+      "correct": 48,
+      "incorrect": 37,
+      "refused": 45
+    },
+    {
+      "signal": "coverage_nohedge",
+      "threshold": 0.6666666666666666,
+      "correct": 43,
+      "incorrect": 31,
+      "refused": 56
+    },
+    {
+      "signal": "coverage_nohedge",
+      "threshold": 0.75,
+      "correct": 42,
+      "incorrect": 31,
+      "refused": 57
+    },
+    {
+      "signal": "coverage_nohedge",
+      "threshold": 1.0,
+      "correct": 41,
+      "incorrect": 30,
+      "refused": 59
+    },
+    {
+      "signal": "coverage_nohedge",
+      "threshold": 1.01,
+      "correct": 0,
+      "incorrect": 0,
+      "refused": 130
+    }
+  ],
+  "gate_refusals": 43,
+  "gated_items_that_were_incorrect_ungated": 13,
+  "gated_items_that_were_correct_ungated": 27
+}
