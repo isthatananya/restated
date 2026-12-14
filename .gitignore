@@ -1,0 +1,15 @@
+# secrets, data (FinanceBench is CC BY-NC: never commit it), caches
+.env
+.env.*
+!.env.example
+data/
+*.pdf
+graph.sqlite
+*.sqlite
+*.sqlite-*
+.venv/
+__pycache__/
+*.pyc
+.cache/
+results/llm_cache/
+*_cache/

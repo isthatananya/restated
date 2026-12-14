@@ -1,0 +1,45 @@
+# Restated configuration. All money in USD, all models must stay identical across arms.
+
+llm:
+  model: "openai/gpt-4o-mini"
+  temperature: 0.0
+  max_output_tokens: 1024
+  retries: 3
+  # List prices used for the cost cap; gpt-4o-mini: $0.15/M in, $0.60/M out.
+  price_in_per_m: 0.15
+  price_out_per_m: 0.60
+  budget_cap_usd: 10.0
+  stop_at_usd: 6.0     # overnight rule (Dec 14): stop all LLM calls at $6 and wait for Ananya
+  cache_dir: "data/llm_cache"
+  ledger: "results/spend_ledger.jsonl"
+
+parse:
+  statement_keywords:
+    - "consolidated statements of operations"
+    - "consolidated statement of operations"
+    - "income"
+    - "balance sheet"
+    - "financial position"
+    - "cash flows"
+    - "comprehensive income"
+  verify_evidence_pages: 3
+
+chunk:
+  tokens: 512
+  overlap: 64
+
+baseline:
+  embedding_model: "BAAI/bge-small-en-v1.5"
+  top_k: 8
+  max_context_tokens: 6000
+
+answer:
+  max_context_tokens: 6000
+  gate_threshold: 0.5   # placeholder; 50_gate_cv.py picks it on held-out folds
+
+run:
+  questions_file: "data/questions.jsonl"
+  pages_file: "data/pages.jsonl"
+  facts_file: "data/facts.jsonl"
+  graph_db: "data/graph.sqlite"
+  results_dir: "results"

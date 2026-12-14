@@ -1,0 +1,29 @@
+[project]
+name = "restated"
+version = "0.1.0"
+description = "Bitemporal SelfGraph answers on SEC filings vs vector RAG, FinanceBench-150 (HydraDB Prove It hackathon)"
+requires-python = ">=3.11"
+dependencies = [
+  "selfgraph[llm]",
+  "pdfplumber",
+  "sentence-transformers",
+  "faiss-cpu",
+  "torch",
+  "pandas",
+  "pyarrow",
+  "requests",
+  "pyyaml",
+  "openai",
+  "python-dotenv",
+  "tiktoken",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+restated = []
