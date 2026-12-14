@@ -3,15 +3,16 @@ import {useEffect,useState} from "react"
 import Ask from "./ask"
 import Link from "next/link"
 import {ArrowUpRight,ChevronDown,ArrowDownWideNarrow,Clock3} from "lucide-react"
-import {Company,revisions,at,fmt,money,period} from "./data"
+import index from "../public/data/index.json"
+import {apiUrl,Company,revisions,at,fmt,money,period} from "./data"
 
 export default function Viewer({ticker}:{ticker:string}){
  const [company,set]=useState<Company>(),[error,fail]=useState(false)
  useEffect(()=>{const ctrl=new AbortController()
- fetch("/data/"+encodeURIComponent(ticker)+".json",{signal:ctrl.signal}).then(async r=>{
-  if(!r.ok&&process.env.NEXT_PUBLIC_API_URL&&/^[A-Z][A-Z0-9.-]{0,9}$/.test(ticker)){
-   r=await fetch(process.env.NEXT_PUBLIC_API_URL+"/ticker/"+ticker,{signal:AbortSignal.any([ctrl.signal,AbortSignal.timeout(65000)])})
-  }
+ const local=index.some(m=>m.ticker===ticker)
+ if(!local&&(!apiUrl||!/^[A-Z][A-Z0-9.-]{0,9}$/.test(ticker))){fail(true);return}
+ const url=local?"/data/"+ticker+".json":apiUrl+"/ticker/"+ticker
+ fetch(url,{signal:AbortSignal.any([ctrl.signal,AbortSignal.timeout(65000)])}).then(r=>{
   if(!r.ok)throw Error()
   return r.json()
  }).then(set).catch(()=>{if(!ctrl.signal.aborted)fail(true)})

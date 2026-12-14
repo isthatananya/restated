@@ -5,6 +5,7 @@ import os
 import re
 import threading
 import time
+from uuid import uuid4
 
 import requests
 from lxml import html
@@ -32,9 +33,12 @@ def download(url, path):
             break
         time.sleep(3 * (attempt + 1))
     r.raise_for_status()
-    tmp = path.with_suffix(".tmp")
+    tmp = path.with_suffix("." + uuid4().hex + ".tmp")
     tmp.write_bytes(gzip.compress(r.content, compresslevel=1))
-    tmp.replace(path)
+    if path.exists():
+        tmp.unlink(missing_ok=True)
+    else:
+        tmp.replace(path)
     return r.content
 
 
@@ -65,7 +69,12 @@ def document(cik, accn, doc):
         for el in tree.iter("td", "th"):
             el.tail = " " + (el.tail or "")
         text = "\n".join(" ".join(line.split()) for line in tree.text_content().splitlines() if line.strip())
-        path.write_bytes(gzip.compress(text.encode(), compresslevel=1))
+        tmp = path.with_suffix("." + uuid4().hex + ".tmp")
+        tmp.write_bytes(gzip.compress(text.encode(), compresslevel=1))
+        if path.exists():
+            tmp.unlink(missing_ok=True)
+        else:
+            tmp.replace(path)
     return url, gzip.decompress(path.read_bytes()).decode()
 
 

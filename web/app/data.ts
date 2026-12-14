@@ -24,3 +24,6 @@ export function revisions(c:Company,all:boolean){
   return [{...e,rows,peak,percent,source:c.filings[e.filing]}]
  })
 }
+
+const configured=process.env.NEXT_PUBLIC_API_URL?.trim()
+export const apiUrl=configured&&/^https?:\/\//i.test(configured)?configured.replace(/\/+$/,""):""
