@@ -1,0 +1,277 @@
+{
+ "sample": "30 graded items: 7 baseline_strict, 7 baseline_best_effort, 8 restated_strict, 8 restated_best_effort (seed 5)",
+ "agreement": "29/30",
+ "also_seen_in_taxonomy_review": "2 more strict-on-rounding grades in baseline_best_effort (AWK dividends 0.389 vs 0.40 USD bn; Boeing tax rates)",
+ "items": [
+  {
+   "config": "baseline_strict",
+   "financebench_id": "financebench_id_01198",
+   "bucket": "refused",
+   "method": "rule",
+   "reason": "refusal detected",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "baseline_strict",
+   "financebench_id": "financebench_id_01935",
+   "bucket": "refused",
+   "method": "rule",
+   "reason": "refusal detected",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "baseline_strict",
+   "financebench_id": "financebench_id_06247",
+   "bucket": "refused",
+   "method": "rule",
+   "reason": "refusal detected",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "baseline_strict",
+   "financebench_id": "financebench_id_00283",
+   "bucket": "incorrect",
+   "method": "llm",
+   "reason": "The answer provides the total cost instead of the expected future payment of 77.78 million.",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "baseline_strict",
+   "financebench_id": "financebench_id_04209",
+   "bucket": "correct",
+   "method": "rule",
+   "reason": "numeric match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "baseline_strict",
+   "financebench_id": "financebench_id_01148",
+   "bucket": "refused",
+   "method": "rule",
+   "reason": "refusal detected",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "baseline_strict",
+   "financebench_id": "financebench_id_00407",
+   "bucket": "correct",
+   "method": "llm",
+   "reason": "The answer correctly identifies corporate bonds as the largest investment, matching the gold answer.",
+   "agree": true,
+   "note": "graded correct; final line is only the amount, but the answer body names corporate bonds as largest: agree"
+  },
+  {
+   "config": "baseline_best_effort",
+   "financebench_id": "financebench_id_00720",
+   "bucket": "correct",
+   "method": "llm",
+   "reason": "The answer correctly states that gross margin is not a useful metric for American Express and explains why.",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "baseline_best_effort",
+   "financebench_id": "financebench_id_00601",
+   "bucket": "incorrect",
+   "method": "llm",
+   "reason": "The answer does not mention lower marketing expenses, which is part of the gold answer.",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "baseline_best_effort",
+   "financebench_id": "financebench_id_02024",
+   "bucket": "incorrect",
+   "method": "llm",
+   "reason": "The answer provides an estimate for 2024 that does not match the gold answer's specific figures for pension and health care benefits.",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "baseline_best_effort",
+   "financebench_id": "financebench_id_04254",
+   "bucket": "correct",
+   "method": "rule",
+   "reason": "numeric match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "baseline_best_effort",
+   "financebench_id": "financebench_id_01148",
+   "bucket": "correct",
+   "method": "llm",
+   "reason": "The answer accurately identifies Amcor's primary industry and provides additional relevant details.",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "baseline_best_effort",
+   "financebench_id": "financebench_id_02119",
+   "bucket": "refused",
+   "method": "rule",
+   "reason": "refusal detected",
+   "agree": true,
+   "note": "best-effort answer declined (Unable to determine): refused is right"
+  },
+  {
+   "config": "baseline_best_effort",
+   "financebench_id": "financebench_id_07507",
+   "bucket": "correct",
+   "method": "rule",
+   "reason": "numeric match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "restated_strict",
+   "financebench_id": "financebench_id_00585",
+   "bucket": "incorrect",
+   "method": "llm",
+   "reason": "The effective tax rate for FY2021 is incorrectly calculated as -14.74% instead of -14.76%.",
+   "agree": false,
+   "note": "DISAGREE: -14.74% vs gold -14.76% and 0.617% vs 0.62% are rounding differences; should be correct"
+  },
+  {
+   "config": "restated_strict",
+   "financebench_id": "financebench_id_10136",
+   "bucket": "correct",
+   "method": "rule",
+   "reason": "numeric match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "restated_strict",
+   "financebench_id": "financebench_id_01148",
+   "bucket": "refused",
+   "method": "rule",
+   "reason": "refusal detected",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "restated_strict",
+   "financebench_id": "financebench_id_00206",
+   "bucket": "refused",
+   "method": "rule",
+   "reason": "refusal detected",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "restated_strict",
+   "financebench_id": "financebench_id_00956",
+   "bucket": "correct",
+   "method": "llm",
+   "reason": "The final conclusion matches the gold answer and the supporting facts are consistent.",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "restated_strict",
+   "financebench_id": "financebench_id_03031",
+   "bucket": "correct",
+   "method": "rule",
+   "reason": "numeric match",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "restated_strict",
+   "financebench_id": "financebench_id_01290",
+   "bucket": "refused",
+   "method": "rule",
+   "reason": "refusal detected",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "restated_strict",
+   "financebench_id": "financebench_id_00790",
+   "bucket": "incorrect",
+   "method": "llm",
+   "reason": "The conclusion contradicts the gold answer, which states CVS Health is capital-intensive.",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "restated_best_effort",
+   "financebench_id": "financebench_id_02419",
+   "bucket": "incorrect",
+   "method": "llm",
+   "reason": "The answer incorrectly states that Pfizer is not spinning off Upjohn.",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "restated_best_effort",
+   "financebench_id": "financebench_id_00720",
+   "bucket": "correct",
+   "method": "llm",
+   "reason": "The answer correctly states that gross margin is not a useful metric for American Express and explains why.",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "restated_best_effort",
+   "financebench_id": "financebench_id_00494",
+   "bucket": "correct",
+   "method": "llm",
+   "reason": "The answer correctly states the production rate increases for the 737 and 787 aircrafts in 2023.",
+   "agree": true,
+   "note": "lenient but acceptable: gives 737/787 rates, gold says rates increase for 737/777X/787"
+  },
+  {
+   "config": "restated_best_effort",
+   "financebench_id": "financebench_id_00684",
+   "bucket": "correct",
+   "method": "llm",
+   "reason": "The answer correctly identifies the decline in gross margin and provides accurate calculations and context.",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "restated_best_effort",
+   "financebench_id": "financebench_id_03849",
+   "bucket": "incorrect",
+   "method": "llm",
+   "reason": "The calculated average of 7.8% does not match the gold answer of 7.9%.",
+   "agree": true,
+   "note": "7.8% vs gold 7.9%: outside the 1% rule, incorrect is consistent with the rule"
+  },
+  {
+   "config": "restated_best_effort",
+   "financebench_id": "financebench_id_00651",
+   "bucket": "incorrect",
+   "method": "llm",
+   "reason": "The answer states that growth is expected to accelerate, contradicting the gold answer which indicates a deceleration.",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "restated_best_effort",
+   "financebench_id": "financebench_id_00669",
+   "bucket": "incorrect",
+   "method": "llm",
+   "reason": "The answer does not address the specific drivers of gross margin change as stated in the gold answer.",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "config": "restated_best_effort",
+   "financebench_id": "financebench_id_00005",
+   "bucket": "incorrect",
+   "method": "llm",
+   "reason": "The calculated working capital of $2,278 million does not match the gold answer of $831 million.",
+   "agree": true,
+   "note": "gold ($831M) looks questionable for Corning FY2022, but graded against gold as specified"
+  }
+ ]
+}
