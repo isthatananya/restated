@@ -24,6 +24,10 @@ Install requirements.txt in a Python 3.12 environment and set SEC_USER_AGENT loc
 
 Deploy the optional lookup service with `python -m modal deploy api/modal_app.py` using a Modal secret named restated-sec containing only SEC_USER_AGENT. Companyfacts persists in a Modal volume. A single container limits callers to ten requests per IP per minute. Public comparisons are restricted to saved answers. No paid model key belongs on either host.
 
+## Share cards
+
+Run `python scripts/84_cards.py` after npm ci in web and with Chrome installed. Each 1200 by 630 PNG cites the two accession numbers. The JNJ card uses FY2022 sales. Other cards use the opening statement move.
+
 ## Reading the radar
 
 Core means 41 fixed XBRL concepts, with USD movement strictly above both 0.5% and $1 million. Each accession is one event. A figure that changes twice counts once in core figures and appears in both events. Show all revisions includes smaller moves, other units and footnotes. Earlier and later issuers of XOM are processed separately. The timeline reflects filings represented in SEC companyfacts.

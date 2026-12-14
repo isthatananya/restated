@@ -2,9 +2,11 @@
 
 ## Where we are (Dec 15 IST)
 
-W10 adds optional HydraDBStore reads for the product API, with checked SQLite fallback and backend reporting. Local history and simulated outage passed. No HydraDB URI or token is configured, so remote reads remain unverified. Public site uses saved comparisons only. W14 is next.
+W14 produced 50 downloadable 1200 by 630 cards with SEC accession references. Home shares JNJ FY2022. No social posts. Next is the cited memo workflow.
 
 ## Codex session
+
+- W14 produced 50 downloadable 1200 by 630 cards with SEC accession references. Home shares JNJ FY2022. No social posts. Next is the cited memo workflow.
 
 - W10 adds optional HydraDBStore reads for the product API, with checked SQLite fallback and backend reporting. Local history and simulated outage passed. No HydraDB URI or token is configured, so remote reads remain unverified. Public site uses saved comparisons only. W14 is next.
 

@@ -21,7 +21,8 @@ export default function Landing(){return <>
  <text x="335" y="74" fill="#ff766e" fontSize="16">−$14.953B</text></svg>
  <div className="flex justify-between"><span>16 FEB 2023</span><span>16 FEB 2024</span></div><div className="why"><small>Discontinued operations</small><p>After the Kenvue separation, J&amp;J recast FY2022 sales to exclude its Consumer Health business.</p>
  <Link href="/c/JNJ">Open the revision <ArrowRight size={16}/></Link>
- <Link href="/c/JNJ?demo=sales">Move through time <ArrowRight size={16}/></Link></div></div>
+ <Link href="/c/JNJ?demo=sales">Move through time <ArrowRight size={16}/></Link>
+ <a download href="/cards/JNJ.png">Download card</a></div></div>
 </div>
 <div className="numbers">
  {[[String(index.reduce((n,m)=>n+m.events,0)),"Core revision events"],["16.7 pp","Strict accuracy gain"],["13 / 16","Original figures correct"]].map(([n,label])=><div key={label}><strong>{n}</strong><sub>{label}</sub></div>)}
