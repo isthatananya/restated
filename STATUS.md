@@ -1,16 +1,33 @@
 # STATUS -- running log
 
-## Where we are (Dec 14, 20:40 IST)
-1. Done: Phase 1 (skeleton, llm.py with $6 stop / $10 cap / disk cache / ledger, 150 questions + 84 PDFs), Phase 2 (parse, baseline on all 150, graded), Phase 3 (21,447 facts extracted, 17,148 loaded into SelfGraph SQLite, 10-fact spot-check), Phase 4 smoke test on 20. Tags v0-baseline, v1-graph pushed to github.com/isthatananya/restated.
-2. Baseline (shared vector store, text-embedding-3-small, gpt-4o-mini, n=150): **32.7% correct / 14.7% incorrect / 52.7% refused**; right doc in top-8 for 95%.
-3. PRD-faithful bge-small CPU baseline: embedding still running (~45% at 20:34, ETA ~21:45). The pre-fix process writes `results/baseline.jsonl` (gitignored). Afterwards run `python scripts/20_baseline.py bge` (reuses the saved index) for the slim `baseline_bge*` files.
-4. selfgraph bitemporal design verified on a toy restatement: as_of picks the period, supersede retires restated values, known_at needs the chronological-load map (it cannot be backdated). `data/known_at_map.json` is built.
-5. Spot-check: number on cited page 10/10, graph read-back 7/10 (duplicate labels on one page), vocabulary mapping wrong 2/10.
-6. Smoke (20 dev items, untuned threshold): Restated 5/1/14 vs baseline 10/0/10 on the same items. Restated is behind: narrative questions have no passages, and qparse under-lists formula inputs.
-7. Spend: **$0.81 total** of the $6 stop (extraction $0.48, baseline $0.32 incl. $0.27 embeddings, smoke $0.006). Ledger: `results/spend_ledger.jsonl`.
-8. Blockers: bge-small on this CPU is slow (~5 chunks/s). `check_answerable` returns `partial` on every question (no gate signal) and costs ~5 s each. Restated has not been run on all 150 (waiting for you, as asked).
-9. Next 1: load page passages (`insert.text(source_id=doc#p, facts={})`) for narrative questions, and make qparse list every (metric, period) a formula needs (prior-year balances for averages, revenue for margins).
-10. Next 2: full Restated run on 150 + `50_gate_cv.py` (5-fold, stratified), report on all 150 AND on the 130 non-dev items. Next 3: 30-item manual grader audit, then the restatement slice.
+## Where we are (Dec 14, 22:20 IST) -- submit-ready
+1. Done: all 8 session-2 tasks. Hybrid context, strict + best-effort for both arms, full 4-config run on 150, gate by 5-fold CV on the 130, bootstrap CIs, error taxonomy (30), grader audit (30), restatement slice (16 confirmed items, graph.diff printout), README, bge secondary row. Everything is pushed to github.com/isthatananya/restated.
+2. All 150, correct / incorrect / refused:
+   - baseline strict 48/23/79
+   - baseline best-effort 60/55/35
+   - Restated strict 73/36/41
+   - Restated best-effort + gate 54/48/48 (no gate: 81/61/8)
+   - bge strict 48/22/80
+3. Untouched 130:
+   - baseline strict 38/23/69
+   - baseline best-effort 49/52/29
+   - Restated strict 60/30/40
+   - Restated best-effort + gate 43/42/45
+4. Paired CIs (all 150):
+   - correct, best-effort: +14.0 pp (+6.7 to +21.3)
+   - correct, strict: +16.7 pp (+10.0 to +23.3)
+   - incorrect, gated vs baseline best-effort: -4.7 pp (-12.7 to +2.7), **not significant**
+5. Restatement slice (16 items, best-effort):
+   - as originally reported: Restated 13 correct vs baseline 4
+   - as currently reported: Restated 10 vs 4
+   - baseline is wrong or returns the other version on 19/32 questions; Restated on 6/32
+6. Wrong-year stat: only 2 of 30 sampled baseline errors. Retrieval miss (10) and wrong metric (5) dominate. The README says so plainly; the restatement slice is where version confusion matters.
+7. The gate is weak (unstable folds; 43 refusals, 27 of them were correct answers). README leads with the correct-rate gain and the slice, not with the gate. Grader audit: 29/30 agree; the grader is strict on rounding.
+8. Spend: **$1.31 total** of the $10 stop.
+9. Blockers: none. Caveat: the 6-30 s `check_answerable` on raw questions was replaced by an explicit-terms call (decision 20).
+10. Next (optional): restrict the facts block for narrative questions (Restated loses there); better gate signal; a larger slice.
+
+**Pitch (3 sentences):** Vector RAG over SEC filings cannot tell which year's copy of a number it found, or whether that figure was later restated. Restated loads each 10-K/10-Q into a SelfGraph bitemporal graph in filing-date order, so a question reads the right period (`as_of`) and the right version (`known_at`), with filing and page citations, alongside the same retrieved passages. On FinanceBench (150 questions, gpt-4o-mini) it answers 14 to 17 points more questions correctly than the same-model vector baseline (CIs exclude zero), and on 16 hand-confirmed restatements it gives the as-originally-reported figure 13 times out of 16, against 4 for vector RAG.
 
 Source of truth for what's done, with numbers. Newest at the top.
 
