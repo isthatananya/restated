@@ -1,0 +1,126 @@
+{
+ "population": "baseline_best_effort incorrect = 55; seeded sample of 30 (seed 11)",
+ "reviewer": "Claude (read question, gold, answer, citations, retrieval flags for each)",
+ "labels": {
+  "financebench_id_01198": {
+   "category": "other",
+   "note": "narrative driver question; cited a different section"
+  },
+  "financebench_id_01930": {
+   "category": "retrieval_miss",
+   "note": "real-growth page (earnings release) not retrieved; computed reported change"
+  },
+  "financebench_id_04171": {
+   "category": "retrieval_miss",
+   "note": "balance sheet page not retrieved; number not from AP line"
+  },
+  "financebench_id_01226": {
+   "category": "other",
+   "note": "narrative"
+  },
+  "financebench_id_06741": {
+   "category": "retrieval_miss",
+   "note": "statement pages with D&A not retrieved; margin computed from operating income"
+  },
+  "financebench_id_01346": {
+   "category": "other",
+   "note": "2.7pp vs gold 20%->23%: rounding, possible grader disagreement"
+  },
+  "financebench_id_01936": {
+   "category": "wrong_year",
+   "note": "asked Q2 FY2023 10-Q; answered from the FY2023 10-K (wrong period/filing)"
+  },
+  "financebench_id_00603": {
+   "category": "retrieval_miss",
+   "note": "earnings release page not retrieved"
+  },
+  "financebench_id_00601": {
+   "category": "wrong_company",
+   "note": "question omits company name; answered from Best Buy instead of Ulta"
+  },
+  "financebench_id_05718": {
+   "category": "other",
+   "note": "0.389 vs gold 0.40 (USD bn): grader disagreement, I would grade correct"
+  },
+  "financebench_id_01254": {
+   "category": "other",
+   "note": "gold page retrieved; model misread (said no dividend)"
+  },
+  "financebench_id_02416": {
+   "category": "retrieval_miss",
+   "note": "acquisition note pages not retrieved"
+  },
+  "financebench_id_02024": {
+   "category": "retrieval_miss",
+   "note": "benefit payment table not retrieved"
+  },
+  "financebench_id_03849": {
+   "category": "retrieval_miss",
+   "note": "statement pages not retrieved; used MD&A figures"
+  },
+  "financebench_id_00407": {
+   "category": "wrong_metric",
+   "note": "answered an amount instead of the security type"
+  },
+  "financebench_id_04735": {
+   "category": "calc_error",
+   "note": "wrong current-liability inputs in ratio"
+  },
+  "financebench_id_00723": {
+   "category": "other",
+   "note": "judgment question"
+  },
+  "financebench_id_00499": {
+   "category": "other",
+   "note": "judgment question"
+  },
+  "financebench_id_00394": {
+   "category": "retrieval_miss",
+   "note": "segment net income page not retrieved; answered ROE"
+  },
+  "financebench_id_01911": {
+   "category": "calc_error",
+   "note": "used positive EBIT; gold treats adjusted EBIT as negative"
+  },
+  "financebench_id_00283": {
+   "category": "wrong_metric",
+   "note": "total spin-off cost instead of remaining expected payment"
+  },
+  "financebench_id_01028": {
+   "category": "retrieval_miss",
+   "note": "segment geography page not retrieved"
+  },
+  "financebench_id_02608": {
+   "category": "wrong_year",
+   "note": "mixed figures from the FY2019 10-K for the FY2015-2017 window"
+  },
+  "financebench_id_00585": {
+   "category": "other",
+   "note": "-14.74% vs gold -14.76%: grader disagreement, I would grade correct"
+  },
+  "financebench_id_01964": {
+   "category": "wrong_metric",
+   "note": "long-term debt amount instead of customer deposits"
+  },
+  "financebench_id_00005": {
+   "category": "wrong_metric",
+   "note": "working capital from MD&A liquidity figures, not current assets minus current liabilities"
+  },
+  "financebench_id_01077": {
+   "category": "retrieval_miss",
+   "note": "acquisition note not retrieved"
+  },
+  "financebench_id_00678": {
+   "category": "wrong_metric",
+   "note": "operating margin instead of gross margin"
+  },
+  "financebench_id_06272": {
+   "category": "wrong_company",
+   "note": "dividends from American Water Works (and a COCACOLA_2021 page)"
+  },
+  "financebench_id_00080": {
+   "category": "wrong_company",
+   "note": "current assets/liabilities from 3M 10-Q"
+  }
+ }
+}

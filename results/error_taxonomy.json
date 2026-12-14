@@ -1,0 +1,339 @@
+{
+ "n": 30,
+ "counts": {
+  "other": 8,
+  "retrieval_miss": 10,
+  "wrong_year": 2,
+  "wrong_company": 3,
+  "wrong_metric": 5,
+  "calc_error": 2
+ },
+ "llm_proposal_agreement_with_review": "18/30",
+ "population": "baseline_best_effort incorrect = 55; seeded sample of 30 (seed 11)",
+ "rows": [
+  {
+   "financebench_id": "financebench_id_01198",
+   "final_category": "other",
+   "note": "narrative driver question; cited a different section",
+   "llm_category": "wrong_metric",
+   "gold_page_retrieved": true,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "AMD_2022_10K#p48"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_01930",
+   "final_category": "retrieval_miss",
+   "note": "real-growth page (earnings release) not retrieved; computed reported change",
+   "llm_category": "calc_error",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "AMCOR_2023_10K#p32"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_04171",
+   "final_category": "retrieval_miss",
+   "note": "balance sheet page not retrieved; number not from AP line",
+   "llm_category": "wrong_metric",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": []
+  },
+  {
+   "financebench_id": "financebench_id_01226",
+   "final_category": "other",
+   "note": "narrative",
+   "llm_category": "wrong_metric",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "3M_2022_10K#p21"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_06741",
+   "final_category": "retrieval_miss",
+   "note": "statement pages with D&A not retrieved; margin computed from operating income",
+   "llm_category": "calc_error",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "WALMART_2018_10K#p41",
+    "WALMART_2019_10K#p35",
+    "WALMART_2020_10K#p37"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_01346",
+   "final_category": "other",
+   "note": "2.7pp vs gold 20%->23%: rounding, possible grader disagreement",
+   "llm_category": "calc_error",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "CORNING_2022_10K#p77"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_01936",
+   "final_category": "wrong_year",
+   "note": "asked Q2 FY2023 10-Q; answered from the FY2023 10-K (wrong period/filing)",
+   "llm_category": "retrieval_miss",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "AMCOR_2023_10K#p69"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_00603",
+   "final_category": "retrieval_miss",
+   "note": "earnings release page not retrieved",
+   "llm_category": "retrieval_miss",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": []
+  },
+  {
+   "financebench_id": "financebench_id_00601",
+   "final_category": "wrong_company",
+   "note": "question omits company name; answered from Best Buy instead of Ulta",
+   "llm_category": "wrong_company",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": false,
+   "cited": [
+    "BESTBUY_2023_10K#p27"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_05718",
+   "final_category": "other",
+   "note": "0.389 vs gold 0.40 (USD bn): grader disagreement, I would grade correct",
+   "llm_category": "calc_error",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": []
+  },
+  {
+   "financebench_id": "financebench_id_01254",
+   "final_category": "other",
+   "note": "gold page retrieved; model misread (said no dividend)",
+   "llm_category": "other",
+   "gold_page_retrieved": true,
+   "gold_doc_retrieved": true,
+   "cited": []
+  },
+  {
+   "financebench_id": "financebench_id_02416",
+   "final_category": "retrieval_miss",
+   "note": "acquisition note pages not retrieved",
+   "llm_category": "retrieval_miss",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "PFIZER_2021_10K#p105",
+    "PFIZER_2021_10K#p63",
+    "Pfizer_2023Q2_10Q#p35"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_02024",
+   "final_category": "retrieval_miss",
+   "note": "benefit payment table not retrieved",
+   "llm_category": "retrieval_miss",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": []
+  },
+  {
+   "financebench_id": "financebench_id_03849",
+   "final_category": "retrieval_miss",
+   "note": "statement pages not retrieved; used MD&A figures",
+   "llm_category": "calc_error",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "MGMRESORTS_2018_10K#p34",
+    "MGMRESORTS_2018_10K#p46",
+    "MGMRESORTS_2020_10K#p52",
+    "MGMRESORTS_2022_10K#p100"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_00407",
+   "final_category": "wrong_metric",
+   "note": "answered an amount instead of the security type",
+   "llm_category": "wrong_metric",
+   "gold_page_retrieved": true,
+   "gold_doc_retrieved": true,
+   "cited": []
+  },
+  {
+   "financebench_id": "financebench_id_04735",
+   "final_category": "calc_error",
+   "note": "wrong current-liability inputs in ratio",
+   "llm_category": "calc_error",
+   "gold_page_retrieved": true,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "ADOBE_2015_10K#p51"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_00723",
+   "final_category": "other",
+   "note": "judgment question",
+   "llm_category": "other",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "AMERICANEXPRESS_2022_10K#p45",
+    "AMERICANEXPRESS_2022_10K#p46"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_00499",
+   "final_category": "other",
+   "note": "judgment question",
+   "llm_category": "retrieval_miss",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "3M_2022_10K#p34"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_00394",
+   "final_category": "retrieval_miss",
+   "note": "segment net income page not retrieved; answered ROE",
+   "llm_category": "retrieval_miss",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "JPMORGAN_2022Q2_10Q#p7"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_01911",
+   "final_category": "calc_error",
+   "note": "used positive EBIT; gold treats adjusted EBIT as negative",
+   "llm_category": "calc_error",
+   "gold_page_retrieved": true,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "MGMRESORTS_2022Q4_EARNINGS#p14",
+    "MGMRESORTS_2022_10K#p45"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_00283",
+   "final_category": "wrong_metric",
+   "note": "total spin-off cost instead of remaining expected payment",
+   "llm_category": "wrong_metric",
+   "gold_page_retrieved": true,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "Pfizer_2023Q2_10Q#p41"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_01028",
+   "final_category": "retrieval_miss",
+   "note": "segment geography page not retrieved",
+   "llm_category": "retrieval_miss",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "AMERICANEXPRESS_2022_10K#p5"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_02608",
+   "final_category": "wrong_year",
+   "note": "mixed figures from the FY2019 10-K for the FY2015-2017 window",
+   "llm_category": "wrong_year",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "BESTBUY_2017_10K#p81",
+    "BESTBUY_2017_10K#p91",
+    "BESTBUY_2019_10K#p26"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_00585",
+   "final_category": "other",
+   "note": "-14.74% vs gold -14.76%: grader disagreement, I would grade correct",
+   "llm_category": "calc_error",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": []
+  },
+  {
+   "financebench_id": "financebench_id_01964",
+   "final_category": "wrong_metric",
+   "note": "long-term debt amount instead of customer deposits",
+   "llm_category": "wrong_metric",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": []
+  },
+  {
+   "financebench_id": "financebench_id_00005",
+   "final_category": "wrong_metric",
+   "note": "working capital from MD&A liquidity figures, not current assets minus current liabilities",
+   "llm_category": "calc_error",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "CORNING_2022_10K#p38"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_01077",
+   "final_category": "retrieval_miss",
+   "note": "acquisition note not retrieved",
+   "llm_category": "retrieval_miss",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": []
+  },
+  {
+   "financebench_id": "financebench_id_00678",
+   "final_category": "wrong_metric",
+   "note": "operating margin instead of gross margin",
+   "llm_category": "wrong_metric",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "BOEING_2022_10K#p24"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_06272",
+   "final_category": "wrong_company",
+   "note": "dividends from American Water Works (and a COCACOLA_2021 page)",
+   "llm_category": "wrong_company",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "AMERICANWATERWORKS_2022_10K#p106",
+    "COCACOLA_2021_10K#p108"
+   ]
+  },
+  {
+   "financebench_id": "financebench_id_00080",
+   "final_category": "wrong_company",
+   "note": "current assets/liabilities from 3M 10-Q",
+   "llm_category": "wrong_company",
+   "gold_page_retrieved": false,
+   "gold_doc_retrieved": true,
+   "cited": [
+    "3M_2023Q2_10Q#p71"
+   ]
+  }
+ ]
+}
