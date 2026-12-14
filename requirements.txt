@@ -2,3 +2,6 @@ selfgraph @ https://github.com/hydra-db/selfgraph/archive/955879a4f6b8e70c88c21b
 requests>=2.31
 python-dotenv>=1
 streamlit>=1.50
+lxml>=5
+openai>=1.50
+pyyaml>=6

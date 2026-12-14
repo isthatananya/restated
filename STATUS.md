@@ -2,9 +2,11 @@
 
 ## Where we are (Dec 15 IST)
 
-W3 Next.js viewer tested with JNJ, AAPL and AMZN exports. Chrome checked JNJ events, FY2022 sales, slider and mobile width. The full 50-company cache is building. Next up is event evidence.
+W4 adds evidence per accession and a cause filter. JNJ 2024-02-16 now has an exact Consumer Health discontinued-operations excerpt. Audit of 20 nonempty Apple and Amazon quotes found 20 category matches, not a measure of causal accuracy. Remaining filings process in the background. W5 is next.
 
 ## Codex session
+
+- W4 adds evidence per accession and a cause filter. JNJ 2024-02-16 now has an exact Consumer Health discontinued-operations excerpt. Audit of 20 nonempty Apple and Amazon quotes found 20 category matches, not a measure of causal accuracy. Remaining filings process in the background. W5 is next.
 
 - W3 Next.js viewer tested with JNJ, AAPL and AMZN exports. Chrome checked JNJ events, FY2022 sales, slider and mobile width. The full 50-company cache is building. Next up is event evidence.
 

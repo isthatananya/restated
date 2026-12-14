@@ -18,23 +18,30 @@ function RecordView({c}:{c:Company}){
  const core=c.lines.map((l,i)=>i).filter(i=>c.tags[c.lines[i][0]].core)
  const first=c.focus??[core[0],c.filings.length-1]
  const [line,setLine]=useState(first[0]),[day,setDay]=useState(first[1])
- const list=revisions(c,all)
+ const [filter,choose]=useState("")
+ const available=revisions(c,all)
+ const causes=Array.from(new Set(available.map(e=>e.cause?.label||"Pending")))
+ const list=available.filter(e=>!filter||(e.cause?.label||"Pending")===filter)
+ const describe=(s:string)=>s.replaceAll("_"," ").replace("discontinued ops","discontinued operations")
+
  if(big)list.sort((a,b)=>Math.abs(b.peak?.delta||0)-Math.abs(a.peak?.delta||0))
  function jump(i:number,d:number){setLine(i);setDay(d);setTab("Time machine")}
  return <><small><Link href="/radar">Radar</Link> / {m.ticker} / {m.sector}</small>
  <h1>{m.name}</h1><p className="summary"><b>{m.events} revision events</b> · {m.core} core figures changed</p>
+ <div className="badges">{causes.map(key=><span key={key}>{available.filter(e=>(e.cause?.label||"Pending")===key).length} {describe(key)}</span>)}</div>
  <div className="tabs">{["Revision events","Time machine"].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</div>
  {tab==="Revision events"?<>
- <div className="controls"><label><input type="checkbox" checked={all} onChange={()=>setAll(!all)}/> Show all revisions</label>
+ <div className="controls"><label><input type="checkbox" checked={all} onChange={()=>{setAll(!all);choose("")}}/> Show all revisions</label>
+ <select aria-label="Filter by cause" value={filter} onChange={e=>choose(e.target.value)}><option value="">All causes</option>{causes.map(key=><option key={key} value={key}>{describe(key)} ({available.filter(e=>(e.cause?.label||"Pending")===key).length})</option>)}</select>
  <button onClick={()=>setBig(!big)} aria-pressed={big}><ArrowDownWideNarrow size={16}/> {big?"Largest first":"Newest first"}</button></div>
  <p>{all?"Includes notes, smaller changes and non-dollar units.":"Core figures only · More than 0.5% and $1M in either direction."} Revisions can reflect changes in presentation.</p>
  {!list.length&&<p>No matching filings. Try showing all revisions.</p>}
  {list.map(({source:s,rows,peak,percent,cause})=><details key={s.accn}>
- <summary><span className="date">{s.date} <em>{s.form}</em></span><span><b>{rows.length} {rows.length===1?"figure":"figures"} revised</b><sub>{[...new Set(rows.map(r=>r.tag.group))].join(" · ")}</sub></span>
+ <summary><span className="date">{s.date} <em>{s.form}</em></span><span><b>{rows.length} {rows.length===1?"figure":"figures"} revised</b>{cause&&<em className={cause.label}>{describe(cause.label)}</em>}<sub>{[...new Set(rows.map(r=>r.tag.group))].join(" · ")}</sub></span>
  <span className="right">{peak&&<><strong>{peak.delta>0?"+":""}{money(peak.delta)}</strong><sub>{peak.tag.label}</sub></>}</span><ChevronDown size={17}/></summary>
  <div className="inside"><a href={s.url} target="_blank" rel="noreferrer">View {s.form} on EDGAR <ArrowUpRight size={14}/></a>
  {percent&&<p>Largest percentage move · {percent.tag.label} {percent.pct!.toFixed(2)}%</p>}
- {cause&&<p>{cause.label} · {cause.quote}</p>}
+ {cause?.quote?<blockquote>{cause.quote}<p><a href={cause.url} target="_blank" rel="noreferrer">Filing evidence</a> / {cause.confidence===null?cause.source:"Model confidence "+Math.round(cause.confidence*100)+"%"} / Event-level interpretation</p></blockquote>:<p>{cause?"No clear explanation found in the selected passages.":"No classification available."}</p>}
  <div className="scroll"><table><thead><tr><th>Figure</th><th>Period</th><th>Prior filing</th><th>Revised</th><th>Move</th></tr></thead><tbody>
  {rows.map(r=><tr key={r.i}><td>{r.tag.core?<button onClick={()=>jump(r.i,r.prev)}><Clock3 size={13}/>{r.tag.label}</button>:r.tag.label}<sub>{r.review}</sub></td>
  <td>{r.line[2]&&r.line[2]+" → "}{r.line[3]}</td><td><a href={c.filings[r.prev].url} target="_blank" rel="noreferrer">{fmt(r.before,r.line[1])} ↗</a><sub>{c.filings[r.prev].date}</sub></td>

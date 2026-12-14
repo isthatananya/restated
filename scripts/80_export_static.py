@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from restated import xbrl, feed, events
+from restated import xbrl, feed, events, causes
 
 OUT = ROOT / "web/public/data"
 SECTORS = {
@@ -88,6 +88,9 @@ def project(ticker, company):
                       [[ix[v["accn"]], v["val"]] for v in m["versions"]]])
     revisions = []
     for e in history:
+        proof = ROOT / "data/edgar" / (e["accn"] + ".cause.json")
+        if proof.exists():
+            e["cause"] = causes.evidence(e["accn"])
         rows = [[ids[r["key"]], ix[r["original"]["accn"]], feed.review(r)] for r in e["rows"]]
         revisions.append(dict(filing=ix[e["accn"]], rows=rows, cause=e.get("cause")))
     meta = dict(ticker=ticker, name=company["name"], cik=company["cik"], sector=SECTORS.get(ticker,"Other"),
@@ -106,7 +109,13 @@ def save(path, obj):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("tickers", nargs="*", default=list(SECTORS))
+    parser.add_argument("--classify", action="store_true", help="Run the metered filing classifier before exporting")
     args = parser.parse_args()
+    if args.classify:
+        import subprocess
+        for t in args.tickers:
+            xbrl.load(t)
+        subprocess.run([sys.executable, str(ROOT/"scripts/81_causes.py"), *args.tickers], check=True)
     OUT.mkdir(parents=True, exist_ok=True)
     for ticker in args.tickers:
         data = project(ticker, xbrl.load(ticker))

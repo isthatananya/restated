@@ -1,7 +1,7 @@
 export type Meta={ticker:string;name:string;cik:number;sector:string;core:number;all:number;events:number;allEvents:number;latest:string;biggest:number}
 export type Filing={date:string;form:string;accn:string;url:string}
 export type Line=[string,string,string|null,string,[number,number][]]
-export type Cause={label:string;quote:string;confidence:number;url:string}
+export type Cause={label:string;quote:string;confidence:number|null;source?:string;url:string}
 export type Company={meta:Meta;filings:Filing[];tags:Record<string,{label:string;rank:number;group:string;core:boolean}>;lines:Line[];focus:[number,number]|null;events:{filing:number;cause:Cause|null;rows:[number,number,string][]}[]}
 export const money=(v:number)=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:2}).format(v)
 export const fmt=(v:number,u:string)=>(u.startsWith("USD")?"$":"")+v.toLocaleString("en-US",{maximumFractionDigits:6})+(u==="USD"?"":u==="USD/shares"?" / share":" "+u)
