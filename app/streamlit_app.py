@@ -86,6 +86,45 @@ def ask_screen(eng: Engine) -> None:
             st.image(page_png(*view), width="stretch")
 
 
+@st.cache_data
+def candidates() -> list:
+    """Mined restatement candidates, hand-confirmed ones first."""
+    key = lambda c: (c["company"], c["label"], c["period_type"], c["period_end"])
+    verified = {key(c) for c in json.load(open(RES / "restatement_confirmed.json"))["confirmed"]}
+    cands = json.load(open(DATA / "restatement_candidates.json"))
+    return sorted((c | {"verified": key(c) in verified} for c in cands), key=lambda c: not c["verified"])
+
+
+def restatements_screen() -> None:
+    cands = candidates()
+    n = {}
+    for c in cands:
+        n[c["company"]] = n.get(c["company"], 0) + c["verified"]
+    company = st.selectbox("Company", sorted(n, key=lambda k: (-n[k], k)), key="rcompany",
+                           format_func=lambda k: f"{k} ({n[k]} verified)" if n[k] else k)
+    rows = [c for c in cands if c["company"] == company]
+    st.caption("A later filing prints a different figure for the same period. \"Verified\" rows were confirmed by "
+               "reading both pages. The rest are mined automatically and include label collisions and extraction errors.")
+    table = [{"Status": "✅ verified" if c["verified"] else "mined", "Line item": c["label"],
+              "Period end": c["period_end"], "Originally": fmt(c["orig"]["value"]), "Later": fmt(c["current"]["value"]),
+              "Δ %": c["rel_diff_pct"], "Scale": c["orig"]["scale"], "First filing": c["orig"]["doc"],
+              "Later filing": c["current"]["doc"]} for c in rows]
+    ev = st.dataframe(table, hide_index=True, on_select="rerun", selection_mode="single-row", key=f"t_{company}",
+                      width="stretch", height=min(320, 38 + 35 * len(table)))
+    c = rows[ev.selection.rows[0] if ev.selection.rows else 0]
+    for col, side, title in zip(st.columns(2, gap="medium"), ("orig", "current"), ("Originally reported", "Later filing")):
+        x = c[side]
+        with col:
+            st.markdown(f"**{title}: {fmt(x['value'])}** ({x['scale']})")
+            st.caption(f"{x['doc']}, page {x['page']}, filed {x['filing_date']}")
+            st.image(page_png(x["doc"], x["page"], (x["value"],)), width="stretch")
+
+
 eng = engine()
 st.markdown("<div class='brand'>Re<span>stated</span></div>", unsafe_allow_html=True)
-ask_screen(eng)
+screen = st.segmented_control("Screen", ["Ask", "Restatements"], label_visibility="collapsed", key="screen",
+                              default="Restatements" if st.query_params.get("screen") == "restatements" else "Ask")
+if screen == "Restatements":
+    restatements_screen()
+else:
+    ask_screen(eng)
