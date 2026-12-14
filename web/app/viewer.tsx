@@ -1,5 +1,6 @@
 "use client"
 import {useEffect,useState} from "react"
+import Ask from "./ask"
 import Link from "next/link"
 import {ArrowUpRight,ChevronDown,ArrowDownWideNarrow,Clock3} from "lucide-react"
 import {Company,revisions,at,fmt,money,period} from "./data"
@@ -47,6 +48,7 @@ function RecordView({c}:{c:Company}){
  <td>{r.line[2]&&r.line[2]+" → "}{r.line[3]}</td><td><a href={c.filings[r.prev].url} target="_blank" rel="noreferrer">{fmt(r.before,r.line[1])} ↗</a><sub>{c.filings[r.prev].date}</sub></td>
  <td>{fmt(r.after,r.line[1])}</td><td>{r.pct===null?"N/A":r.pct.toFixed(2)+"%"}</td></tr>)}
  </tbody></table></div></div></details>)}</>:core.length?<Machine {...{c,core,line,day,jump,setDay}}/>:<p>No core statements available.</p>}
+ <Ask c={c} day={day}/>
  </>
 }
 

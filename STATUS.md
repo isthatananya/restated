@@ -2,9 +2,11 @@
 
 ## Where we are (Dec 15 IST)
 
-W4 adds evidence per accession and a cause filter. JNJ 2024-02-16 now has an exact Consumer Health discontinued-operations excerpt. Audit of 20 nonempty Apple and Amazon quotes found 20 category matches, not a measure of causal accuracy. Remaining filings process in the background. W5 is next.
+W5 adds six saved JNJ pairs. Four cover changes. The same two annual documents, eight sparse TF-IDF passages, model and prompt are shared. Restated also receives SelfGraph reads. The unverified sales baseline confuses discontinued operations with total sales. Next is production packaging.
 
 ## Codex session
+
+- W5 adds six saved JNJ pairs. Four cover changes. The same two annual documents, eight sparse TF-IDF passages, model and prompt are shared. Restated also receives SelfGraph reads. The unverified sales baseline confuses discontinued operations with total sales. Next is production packaging.
 
 - W4 adds evidence per accession and a cause filter. JNJ 2024-02-16 now has an exact Consumer Health discontinued-operations excerpt. Audit of 20 nonempty Apple and Amazon quotes found 20 category matches, not a measure of causal accuracy. Remaining filings process in the background. W5 is next.
 

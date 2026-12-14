@@ -22,6 +22,9 @@ with sync_playwright() as pw:
     page.get_by_text("$94,943,000,000", exact=True).wait_for()
     page.get_by_role("button", name="2024-02-16 10-K").click()
     page.get_by_text("$79,990,000,000", exact=True).wait_for()
+    page.get_by_role("button", name="sales", exact=True).click()
+    page.locator(".pair").get_by_text("2024-02-16", exact=False).first.wait_for()
+    assert "79,990,000,000" in page.locator(".pair").inner_text()
     page.set_viewport_size({"width":390,"height":844})
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     assert not errors, errors

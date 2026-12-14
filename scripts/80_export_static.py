@@ -121,7 +121,7 @@ def main():
         data = project(ticker, xbrl.load(ticker))
         save(OUT / f"{ticker}.json", data)
         print(ticker, data["meta"]["core"], flush=True)
-    files = sorted(p for p in OUT.glob("*.json") if p.stem != "index")
+    files = sorted(p for p in OUT.glob("*.json") if p.stem in SECTORS)
     save(OUT / "index.json", [json.loads(p.read_bytes())["meta"] for p in files])
     size = sum(p.stat().st_size for p in OUT.glob("*.json"))
     print(len(files), size)

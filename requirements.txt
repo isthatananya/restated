@@ -5,3 +5,5 @@ streamlit>=1.50
 lxml>=5
 openai>=1.50
 pyyaml>=6
+scikit-learn>=1.5
+tiktoken>=0.8
