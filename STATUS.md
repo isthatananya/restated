@@ -2,9 +2,11 @@
 
 ## Where we are (Dec 15 IST)
 
-W7 production checkpoint at https://restated-filings.vercel.app with 33 tickers. Vercel root web. Modal service is live with persistent SEC cache, 10 requests per minute per IP and saved comparisons only. Verified a DELL lookup, rate limiting, public routes and mobile JNJ sales flow. Full export and classification are running.
+W7 exported 50 companies and 843 core filing events in 14.86 MB. Production build and Chrome checks passed at widths 1280 and 390. Classified events precede unclear ones, largest dollar move first. JNJ opens on Kenvue. More SEC explanations are still being processed. W6 is next.
 
 ## Codex session
+
+- W7 exported 50 companies and 843 core filing events in 14.86 MB. Production build and Chrome checks passed at widths 1280 and 390. Classified events precede unclear ones, largest dollar move first. JNJ opens on Kenvue. More SEC explanations are still being processed. W6 is next.
 
 - W7 production checkpoint at https://restated-filings.vercel.app with 33 tickers. Vercel root web. Modal service is live with persistent SEC cache, 10 requests per minute per IP and saved comparisons only. Verified a DELL lookup, rate limiting, public routes and mobile JNJ sales flow. Full export and classification are running.
 

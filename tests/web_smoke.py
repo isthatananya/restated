@@ -13,7 +13,11 @@ with sync_playwright() as pw:
     page.get_by_text("Show all revisions").click()
     assert page.locator("summary").count() == 58
     page.get_by_text("Show all revisions").click()
+    assert "2024-02-16" in page.locator("summary").first.inner_text()
+    assert "Kenvue" in page.locator("details[open]").first.inner_text()
+    page.get_by_text("Largest first").click()
     page.get_by_text("Newest first").click()
+    page.locator("summary").first.click()
     page.locator("summary").first.click()
     assert page.locator("details[open] table").is_visible()
     page.get_by_text("Time machine", exact=True).click()

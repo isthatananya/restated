@@ -16,3 +16,8 @@
 .engine>div{margin:46px 0 12px}.engine>div>div{border-top:1px solid #555;padding-top:20px}.engine b{font-size:22px;font-weight:500}.engine>div>div:not(:last-child) b:after{content:"→";float:right;color:var(--accent)}.engine p{font-size:16px}
 .board{display:grid;grid-template-columns:10% 39% 12% 19% 20%;align-items:center;border-bottom:1px solid var(--line);padding:18px 0;font-variant-numeric:tabular-nums}.board>*:nth-child(n+3){text-align:right}.board sub{font-size:12px}
 @media(max-width:720px){.chapter,.engine>div{grid-template-columns:1fr;gap:25px}.chapter,.engine{padding:50px 0}.chapter p,.hero>p{font-size:16px}.numbers{gap:10px}.numbers sub{font-size:12px}.numbers strong{font-size:23px}.case{padding:18px}.hero{padding:0 0 40px}.quick{gap:12px}.board{font-size:13px;grid-template-columns:22% 19% 33% 26%}.board small{font-size:10px;letter-spacing:0}.board>*:nth-child(2){display:none}.lookup input{font-size:14px}.hero h1{font-size:clamp(43px,11vw,64px)}}
+
+.lead{display:grid;grid-template-columns:1.25fr 1fr;gap:6%;align-items:center;padding:22px 0 80px}
+.lead .hero{padding:0}.hero h1{font-size:clamp(54px,5.6vw,81px)}.case h3{font:540 26px "Inter Variable";letter-spacing:-.04em;margin:26px 0 0;color:white}.casevalue{margin:14px 0;font-size:clamp(21px,2.6vw,36px)}
+.why{border-top:1px solid var(--line);margin-top:24px;padding-top:22px}.why p{font:15px/1.55 "Inter Variable";margin-bottom:14px}.why a{display:inline-flex;align-items:center;gap:5px;color:#fafafa;font:13px "Inter Variable";margin:6px 14px 0 0}.why a:hover{color:var(--accent)}
+@media(max-width:900px){.lead{grid-template-columns:1fr;gap:40px;padding:0 0 38px}.lead .case{max-width:550px}.casevalue{font-size:28px}.hero h1{font-size:clamp(43px,9vw,74px)}}

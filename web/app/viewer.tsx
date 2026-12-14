@@ -21,7 +21,7 @@ export default function Viewer({ticker}:{ticker:string}){
 }
 function RecordView({c}:{c:Company}){
  const m=c.meta
- const [tab,setTab]=useState("Revision events"),[all,setAll]=useState(false),[big,setBig]=useState(false)
+ const [tab,setTab]=useState("Revision events"),[all,setAll]=useState(false),[big,setBig]=useState(true)
  const core=c.lines.map((l,i)=>i).filter(i=>c.tags[c.lines[i][0]].core)
  const first=c.focus??[core[0],c.filings.length-1]
  const [line,setLine]=useState(first[0]),[day,setDay]=useState(first[1])
@@ -37,7 +37,9 @@ function RecordView({c}:{c:Company}){
  const list=available.filter(e=>!filter||(e.cause?.label||"Pending")===filter)
  const describe=(s:string)=>s.replaceAll("_"," ").replace("discontinued ops","discontinued operations")
 
- if(big)list.sort((a,b)=>Math.abs(b.peak?.delta||0)-Math.abs(a.peak?.delta||0))
+ const rank=(label?:string)=>!label||label==="other/unclear"?1:0
+ list.sort((a,b)=>rank(a.cause?.label)-rank(b.cause?.label)||
+   (big?Math.abs(b.peak?.delta||0)-Math.abs(a.peak?.delta||0):b.filing-a.filing))
  function jump(i:number,d:number){setLine(i);setDay(d);setTab("Time machine")}
  return <><small><Link href="/radar">Radar</Link> / {m.ticker} / {m.sector}</small>
  <h1>{m.name}</h1><p className="summary"><b>{m.events} revision events</b> · {m.core} core figures changed</p>
@@ -48,12 +50,14 @@ function RecordView({c}:{c:Company}){
  <div className="controls"><label><input type="checkbox" checked={all} onChange={()=>{setAll(!all);choose("")}}/> Show all revisions</label>
  <select aria-label="Filter by cause" value={filter} onChange={e=>choose(e.target.value)}><option value="">All causes</option>{causes.map(key=><option key={key} value={key}>{describe(key)} ({available.filter(e=>(e.cause?.label||"Pending")===key).length})</option>)}</select>
  <button onClick={()=>setBig(!big)} aria-pressed={big}><ArrowDownWideNarrow size={16}/> {big?"Largest first":"Newest first"}</button></div>
- <p>{all?"Includes notes, smaller changes and non-dollar units.":"Core figures only · More than 0.5% and $1M in either direction."} Revisions can reflect changes in presentation.</p>
+ <p>{all?"Includes notes, smaller changes and non-dollar units.":"Core figures only · More than 0.5% and $1M in either direction."} Classified filings appear first.</p>
  {!list.length&&<p>No matching filings. Try showing all revisions.</p>}
- {list.map(({source:s,rows,peak,percent,cause})=><details key={s.accn}>
- <summary><span className="date">{s.date} <em>{s.form}</em></span><span><b>{rows.length} {rows.length===1?"figure":"figures"} revised</b>{cause&&<em className={cause.label}>{describe(cause.label)}</em>}<sub>{[...new Set(rows.map(r=>r.tag.group))].join(" · ")}</sub></span>
+ {list.map(({source:s,rows,peak,percent,cause},index)=><details key={s.accn+big+filter+all} open={index===0}>
+ <summary><span className="date">{s.date} <em>{s.form}</em></span><span className="eventLabel"><b>{rows.length} {rows.length===1?"figure":"figures"} revised</b>{cause&&<em className={cause.label}>{describe(cause.label)}</em>}<sub>{[...new Set(rows.map(r=>r.tag.group))].join(" · ")}</sub></span>
  <span className="right">{peak&&<><strong>{peak.delta>0?"+":""}{money(peak.delta)}</strong><sub>{peak.tag.label}</sub></>}</span><ChevronDown size={17}/></summary>
- <div className="inside"><a href={s.url} target="_blank" rel="noreferrer">View {s.form} on EDGAR <ArrowUpRight size={14}/></a>
+ <div className="inside">
+ {m.ticker==="JNJ"&&s.date==="2024-02-16"&&cause?.label==="discontinued_ops"&&<h3>Kenvue separation / FY2022 sales recast</h3>}
+ <a href={s.url} target="_blank" rel="noreferrer">View {s.form} on EDGAR <ArrowUpRight size={14}/></a>
  {percent&&<p>Largest percentage move · {percent.tag.label} {percent.pct!.toFixed(2)}%</p>}
  {cause?.quote?<blockquote>{cause.quote}<p><a href={cause.url} target="_blank" rel="noreferrer">Filing evidence</a> / {cause.confidence===null?cause.source:"Model confidence "+Math.round(cause.confidence*100)+"%"} / Event-level interpretation</p></blockquote>:<p>{cause?"No clear explanation found in the selected passages.":"No classification available."}</p>}
  <div className="scroll"><table><thead><tr><th>Figure</th><th>Period</th><th>Prior filing</th><th>Revised</th><th>Move</th></tr></thead><tbody>
