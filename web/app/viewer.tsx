@@ -1,0 +1,68 @@
+"use client"
+import {useEffect,useState} from "react"
+import Link from "next/link"
+import {ArrowUpRight,ChevronDown,ArrowDownWideNarrow,Clock3} from "lucide-react"
+import {Company,revisions,at,fmt,money,period} from "./data"
+
+export default function Viewer({ticker}:{ticker:string}){
+ const [company,set]=useState<Company>(),[error,fail]=useState(false)
+ useEffect(()=>{const ctrl=new AbortController()
+ fetch("/data/"+encodeURIComponent(ticker)+".json",{signal:ctrl.signal}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(set).catch(()=>{if(!ctrl.signal.aborted)fail(true)})
+ return ()=>ctrl.abort()},[ticker])
+ if(error)return <><h2>Company unavailable</h2><Link href="/radar">Browse the radar →</Link></>
+ return company?<RecordView c={company}/>:<p>Loading {ticker} filings…</p>
+}
+function RecordView({c}:{c:Company}){
+ const m=c.meta
+ const [tab,setTab]=useState("Revision events"),[all,setAll]=useState(false),[big,setBig]=useState(false)
+ const core=c.lines.map((l,i)=>i).filter(i=>c.tags[c.lines[i][0]].core)
+ const first=c.focus??[core[0],c.filings.length-1]
+ const [line,setLine]=useState(first[0]),[day,setDay]=useState(first[1])
+ const list=revisions(c,all)
+ if(big)list.sort((a,b)=>Math.abs(b.peak?.delta||0)-Math.abs(a.peak?.delta||0))
+ function jump(i:number,d:number){setLine(i);setDay(d);setTab("Time machine")}
+ return <><small><Link href="/radar">Radar</Link> / {m.ticker} / {m.sector}</small>
+ <h1>{m.name}</h1><p className="summary"><b>{m.events} revision events</b> · {m.core} core figures changed</p>
+ <div className="tabs">{["Revision events","Time machine"].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</div>
+ {tab==="Revision events"?<>
+ <div className="controls"><label><input type="checkbox" checked={all} onChange={()=>setAll(!all)}/> Show all revisions</label>
+ <button onClick={()=>setBig(!big)} aria-pressed={big}><ArrowDownWideNarrow size={16}/> {big?"Largest first":"Newest first"}</button></div>
+ <p>{all?"Includes notes, smaller changes and non-dollar units.":"Core figures only · More than 0.5% and $1M in either direction."} Revisions can reflect changes in presentation.</p>
+ {!list.length&&<p>No matching filings. Try showing all revisions.</p>}
+ {list.map(({source:s,rows,peak,percent,cause})=><details key={s.accn}>
+ <summary><span className="date">{s.date} <em>{s.form}</em></span><span><b>{rows.length} {rows.length===1?"figure":"figures"} revised</b><sub>{[...new Set(rows.map(r=>r.tag.group))].join(" · ")}</sub></span>
+ <span className="right">{peak&&<><strong>{peak.delta>0?"+":""}{money(peak.delta)}</strong><sub>{peak.tag.label}</sub></>}</span><ChevronDown size={17}/></summary>
+ <div className="inside"><a href={s.url} target="_blank" rel="noreferrer">View {s.form} on EDGAR <ArrowUpRight size={14}/></a>
+ {percent&&<p>Largest percentage move · {percent.tag.label} {percent.pct!.toFixed(2)}%</p>}
+ {cause&&<p>{cause.label} · {cause.quote}</p>}
+ <div className="scroll"><table><thead><tr><th>Figure</th><th>Period</th><th>Prior filing</th><th>Revised</th><th>Move</th></tr></thead><tbody>
+ {rows.map(r=><tr key={r.i}><td>{r.tag.core?<button onClick={()=>jump(r.i,r.prev)}><Clock3 size={13}/>{r.tag.label}</button>:r.tag.label}<sub>{r.review}</sub></td>
+ <td>{r.line[2]&&r.line[2]+" → "}{r.line[3]}</td><td><a href={c.filings[r.prev].url} target="_blank" rel="noreferrer">{fmt(r.before,r.line[1])} ↗</a><sub>{c.filings[r.prev].date}</sub></td>
+ <td>{fmt(r.after,r.line[1])}</td><td>{r.pct===null?"N/A":r.pct.toFixed(2)+"%"}</td></tr>)}
+ </tbody></table></div></div></details>)}</>:core.length?<Machine {...{c,core,line,day,jump,setDay}}/>:<p>No core statements available.</p>}
+ </>
+}
+
+function Machine({c,core,line,day,jump,setDay}:{c:Company;core:number[];line:number;day:number;jump:(i:number,d:number)=>void;setDay:(d:number)=>void}){
+ const {lines,filings,tags}=c
+ const active=lines[line], periods=[...new Set(core.map(i=>period(lines[i])))].sort().reverse()
+ const rows=core.filter(i=>lines[i][3]===active[3]&&(!lines[i][2]||lines[i][2]===active[2])).sort((i,j)=>tags[lines[i][0]].rank-tags[lines[j][0]].rank)
+ const start=Math.min(...rows.map(i=>lines[i][4][0][0]))
+ const f=filings[day]
+ return <><div className="controls"><label>Period <select value={period(active)} onChange={e=>{
+ const ids=core.filter(i=>period(lines[i])===e.target.value)
+ jump(ids[0],Math.min(...ids.map(i=>lines[i][4][0][0])))}}>
+ {periods.map(p=>{const [end,begin]=p.split("|");return <option key={p} value={p}>{begin?begin+" → ":"As of "}{end}</option>})}</select></label>
+ <a href={f.url} target="_blank" rel="noreferrer">Known on {f.date} · {f.form} ↗</a></div>
+ <div className="timeline">{filings.slice(start).map((v,i)=><button key={v.accn} aria-label={v.date+" "+v.form} title={v.date+" "+v.form} onClick={()=>setDay(i+start)} className={(v.form.startsWith("10-K")?"year ":"")+(i+start===day?"active":"")}/>)}</div>
+ <input aria-label="Filing date" type="range" min={start} max={filings.length-1} value={day} onChange={e=>setDay(Number(e.target.value))}/>
+ <div className="axis"><span>{filings[start].date}</span><span>{filings.at(-1)!.date}</span></div>
+ <p>Red figures changed later. Focus or hover for the next reported value.</p>
+ {["Income statement","Balance sheet","Cash flow"].map(group=>{
+ const items=rows.filter(i=>tags[lines[i][0]].group===group&&at(lines[i],day).now)
+ return !items.length?null:<section key={group}><h2>{group}</h2>{items.map(i=>{
+ const l=lines[i],{now,later}=at(l,day),source=filings[now![0]]
+ const tip=later?"Later changed to "+fmt(later[1],l[1])+" in "+filings[later[0]].form+" filed "+filings[later[0]].date:undefined
+ return <div className="figure" key={i}><span title={l[0]}>{tags[l[0]].label}</span><b tabIndex={later?0:undefined} data-tip={tip} aria-label={tip}>{fmt(now![1],l[1])}</b><a href={source.url} target="_blank" rel="noreferrer">{source.date} ↗</a></div>})}</section>
+ })}</>
+}

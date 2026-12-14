@@ -1,0 +1,10 @@
+import Link from "next/link"
+import "@fontsource-variable/inter/index.css"
+import "@fontsource/ibm-plex-mono/latin-400.css"
+import "./style.css"
+export const metadata={title:"Restated | The filing record",description:"See what companies reported then and what changed later."}
+export default function Layout({children}:{children:React.ReactNode}){
+ return <html lang="en"><body><header><nav><Link className="brand" href="/"><i/>Restated</Link>
+ <Link href="/radar">Radar</Link><Link href="/c/JNJ">Company</Link><Link href="/proof">Proof</Link><Link href="/method">Method</Link></nav></header>
+ <main>{children}</main><footer>Restated · SEC filings / HydraDB SelfGraph</footer></body></html>
+}

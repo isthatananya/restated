@@ -16,3 +16,9 @@ results/llm_cache/
 # written by the pre-fix bge run (contains FinanceBench question text); slim version is baseline_bge.jsonl
 results/baseline.jsonl
 results/baseline_summary.json
+node_modules/
+.next/
+.vercel/
+*.tsbuildinfo
+!web/public/data/
+!web/public/data/*.json

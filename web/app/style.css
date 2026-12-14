@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{color-scheme:dark;--bg:#101112;--panel:#18191b;--line:#303235;--sub:#acaeb2;--accent:#ff6159;--mono:"IBM Plex Mono",monospace}
+body{margin:0;background:var(--bg);color:#f4f3ef;font:15px/1.5 "Inter Variable",sans-serif;-webkit-font-smoothing:antialiased}
+nav,main,footer{width:min(1120px,90%);margin:auto}
+header,nav,.tabs{border-bottom:1px solid var(--line)}
+nav,.tabs,.controls,.axis,label,button,.timeline,.brand{display:flex;align-items:center;gap:10px}
+nav{height:76px;gap:32px;font-size:14px;border:none;color:var(--sub)}
+.brand{font-weight:700;letter-spacing:-1px;font-size:23px;color:white;margin-right:auto}
+.brand i{width:19px;height:22px;transform:skew(-15deg);background:linear-gradient(var(--accent) 28%,transparent 28% 37%,var(--accent) 37% 65%,transparent 65% 74%,var(--accent) 74%)}
+main{padding:68px 0 120px;min-height:85vh}
+footer{padding:24px 0;border-top:1px solid var(--line);color:var(--sub);font:12px var(--mono)}
+h1,h2,h3{font-weight:570;letter-spacing:-.052em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,68px);margin:20px 0 12px}h2{font-size:32px;margin:42px 0 20px}
+small,.date,.axis,em,.right strong,th{font:12px var(--mono);letter-spacing:.03em}
+small,th{text-transform:uppercase;color:var(--accent);letter-spacing:.1em}
+p,sub,.axis{color:var(--sub)}p{margin:10px 0 22px;line-height:1.65;font-size:14px}
+.summary{font-size:18px}.summary b{color:white;font-weight:500}
+a:hover,button:hover,button[aria-pressed=true],.inside a,.figure b[data-tip]{color:var(--accent)}
+.tabs{margin:40px 0 26px;gap:32px}.tabs button{padding:12px 0;border-bottom:2px solid transparent;color:var(--sub)}
+.tabs button[aria-pressed=true]{border-color:var(--accent);color:white}
+.controls,.axis{justify-content:space-between;flex-wrap:wrap;font-size:14px}
+.controls button,select,em{padding:8px 12px;border:1px solid var(--line);border-radius:5px;background:var(--panel)}
+input{accent-color:var(--accent)}input[type=checkbox]{width:16px;height:16px}
+details,.figure,.radar{border-top:1px solid var(--line)}
+summary,.figure,.radar{display:grid;grid-template-columns:23% 1fr 31% 20px;align-items:center;gap:12px;padding:22px 10px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+details[open],summary:hover,.radar:hover,.figure:hover{background:var(--panel)}
+details[open] summary svg{transform:rotate(180deg)}
+.date{font-size:14px}em{margin-left:6px;padding:3px 6px;color:var(--sub);white-space:nowrap}
+.right{text-align:right}.right strong{font-size:19px}sub{display:block;font-size:12px;line-height:1.4;bottom:0;margin-top:5px}
+.inside{padding:16px 20px 32px}.inside svg{display:inline}
+.scroll{overflow:auto}table{width:100%;text-align:left;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:14px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.timeline{height:56px;align-items:flex-end;gap:0;justify-content:space-between;margin:18px 5px 0}
+.timeline button{height:36px;flex:1;justify-content:center;max-width:16px;align-items:flex-end}
+.timeline button:before{content:"";width:3px;height:16px;background:#696a6e}
+.timeline .year:before{height:30px}.timeline .active:before,.timeline button:hover:before{height:36px;background:var(--accent)}
+input[type=range]{width:100%;cursor:pointer}
+.figure{grid-template-columns:1fr 40% 18%;padding:13px 0;cursor:auto}.figure b,.figure a{text-align:right;font:14px var(--mono);position:relative}
+.figure a{color:var(--sub);font-size:12px}
+[data-tip]:is(:focus,:hover):after{content:attr(data-tip);position:absolute;right:0;bottom:130%;background:#f0efeb;color:#141414;width:min(305px,68vw);padding:12px;z-index:2;font:13px/1.5 "Inter Variable";text-align:left;border-radius:4px}
+.radar{grid-template-columns:12% 1fr 20% 15%}.radar strong{text-align:right;font:14px var(--mono)}
+@media(max-width:720px){nav{gap:13px;font-size:12px;height:60px}.brand{font-size:18px}.brand i{display:none}main{padding-top:38px}.tabs{margin-top:20px}summary,.radar{grid-template-columns:1fr 1fr;padding:16px 2px}.right{grid-column:2;grid-row:1/3}.date{font-size:12px}summary svg{display:none}.figure{grid-template-columns:1fr auto}.figure a{grid-column:2}.figure b{font-size:12px}.figure{font-size:13px}.controls{font-size:12px}.inside{padding:12px}.summary{font-size:16px}.timeline button:before{width:2px}}

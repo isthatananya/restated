@@ -2,10 +2,11 @@
 
 ## Where we are (Dec 15 IST)
 
-W1 tagged w1-ingest. W2 groups consecutive revisions by accession. Next is W3 in Next.js.
-FinanceBench unchanged. See AGENTS.md for the updated delivery plan.
+W3 Next.js viewer tested with JNJ, AAPL and AMZN exports. Chrome checked JNJ events, FY2022 sales, slider and mobile width. The full 50-company cache is building. Next up is event evidence.
 
 ## Codex session
+
+- W3 Next.js viewer tested with JNJ, AAPL and AMZN exports. Chrome checked JNJ events, FY2022 sales, slider and mobile width. The full 50-company cache is building. Next up is event evidence.
 
 - W2 update supersedes the earlier raw counts. Default event counts and distinct
   core figure counts are JNJ 14 / 77, AAPL 11 / 56 and AMZN 21 / 88 across
