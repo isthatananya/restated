@@ -39,6 +39,9 @@ fundamentals, financial data vendors and AI builders.
 - Honest limits: the abstain gate did not significantly reduce errors; strict precision of answered questions is
   67% vs 68% (the gain comes from answering more).
 
+**Developer surface:** MCP server (`api/mcp_server.py`: get_figure, what_changed, explain_change, pit_csv) and a
+"Download CSV as known on date" button on every company page. Public read-only API on Modal (`/ask`, `/health`).
+
 **Go-to-market:** Free radar, time machine and share cards as the wedge; paid alerts when a new filing revises a
 followed figure; point-in-time API and MCP tools; data licenses. Competes with Bloomberg and FactSet point-in-time
 data and Audit Analytics on openness, figure-level diffs and price. Details: https://restated-filings.vercel.app/why

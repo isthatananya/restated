@@ -14,6 +14,9 @@
 - P3 /why page and README "Who pays". P4 README top (live link, headline table, what runs on HydraDB), RestateBench
   labelled lookup sanity check, W11 and W13 listed as future work and absent from UI, SUBMISSION.md answers every
   field; Loom link still to paste. Live routes /, /why, /proof, /method, /radar, /c/JNJ all 200.
+- P5: MCP server (4 tools, tested over stdio, JNJ FY2022 sales 94.943B known 2023-03-01 vs 79.990B known
+  2024-03-01) and point-in-time CSV download on company pages (tested in a production build, 1,920 core rows for JNJ).
+  Fresh clone retested after requirements change: make setup 29 s, make eval 34 s, all numbers reproduced.
 - Spend unchanged: $1.32 FinanceBench ledger (product ledger separate).
 
 ## Codex session
