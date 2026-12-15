@@ -279,6 +279,14 @@ python scripts/60_restatement_slice.py run && python scripts/60_restatement_slic
 - **n = 150** gives wide CIs (about ±8 pp). The slice is 16 items, hand-selected from mined candidates.
 - The grader is gpt-4o-mini, with a numeric 1% fast path. It is slightly strict on rounding (see audit).
 
+- **Product ingest speed.** A cold SelfGraph build for one company took about 63 s for JNJ (cached reads 0.14 s),
+  above the 30 s target. The live Modal lookup projects SEC companyfacts directly to stay fast.
+- **Coverage gaps stay explicit.** XOM moved to a new holding-company CIK with little history; the export joins the
+  predecessor (CIK 34088) and keeps the issuers' revisions separate. One Salesforce accession listed in companyfacts
+  returned 404 on EDGAR, so its evidence is shown as missing. Many cause labels remain unclear.
+- **Unfinished work is not shown.** The filing-signal early-warning study (26 companies, lift not estimable) and the
+  PCAOB auditor join are listed under Future work and are not in the product.
+
 ## Future work
 
 - MCP server (`get_figure`, `what_changed`, `explain_change`) over the same tested API logic, and point-in-time CSV export.
