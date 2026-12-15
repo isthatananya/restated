@@ -1,5 +1,13 @@
 # STATUS -- running log
 
+## Final (Dec 15, 14:50 IST)
+
+- Horizontal scrollbar fixed (overflow-x:clip on html/body); reproduced at 8 px on production with real scrollbars
+  in Chrome, now 0 at 1280, 1536 and 390 on /, /c/JNJ, /proof, /radar. README notes the BAC $1,817.9B units issue.
+- design/landing_reference.html is still not in the repo (not on origin/main, not on disk), so the landing still
+  follows DESIGN_HANDOFF.md; copy and spacing were not matched to the reference markup.
+- Tag v4-submission moved to this final commit.
+
 ## Design port (Dec 15, 14:35 IST)
 
 - Ported DESIGN_HANDOFF.md: lime design system site-wide, new landing (pill nav, pixel field, mesh, balls, version
