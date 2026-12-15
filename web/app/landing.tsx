@@ -31,5 +31,5 @@ export default function Landing(){return <>
 <section className="chapter"><div><small>02 / FinanceBench</small><h2>Which answer holds up?</h2><p>150 public questions. The same answer model and retrieved passages. Adding dated graph facts yielded 25 more correct answers under strict instructions.</p>
 <Link href="/proof">Read the evaluation <ArrowRight size={17}/></Link></div>
 <div className="bars"><span>CORRECT / 150 · STRICT</span>{[["Vector RAG",48],["Restated",73]].map(([name,n])=><div key={name}><div className="flex justify-between">{name} <b>{n}</b></div><div className="ascii"><b style={{width:(Number(n)/150*100)+"%"}}/></div></div>)}<span>95% CI for gain · 10.0 to 23.3 pp</span></div></section>
-<section className="engine"><small>03 / Method</small><h2>Built on HydraDB SelfGraph</h2>
+<section className="engine"><small>03 / Method</small><h2>Built on HydraDB and SelfGraph</h2>
 <div>{[["SEC filings","Match the concept, unit and exact period."],["SelfGraph","Keep each version and its filing date."],["Time machine","Read the value known on the selected date."]].map(([name,line])=><div key={name}><b>{name}</b><p>{line}</p></div>)}</div><Link href="/method">See how it works <ArrowRight size={17}/></Link></section></>}

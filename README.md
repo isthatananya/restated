@@ -1,10 +1,42 @@
 # Restated
 
+**Live: [restated-filings.vercel.app](https://restated-filings.vercel.app)** · [JNJ time machine](https://restated-filings.vercel.app/c/JNJ?demo=sales) · [Radar](https://restated-filings.vercel.app/radar) · [Proof](https://restated-filings.vercel.app/proof) · [Why](https://restated-filings.vercel.app/why)
+
 **See what a company originally reported, what changed later and which filing explains it.**
 
-[Open Restated](https://restated-filings.vercel.app) | [Trace JNJ sales](https://restated-filings.vercel.app/c/JNJ?demo=sales) | [Market radar](https://restated-filings.vercel.app/radar) | [Proof](https://restated-filings.vercel.app/proof)
+Built on HydraDB and SelfGraph for the HydraDB Prove It hackathon. 50 large caps, 843 core revision events, every
+value cited to an SEC accession.
 
-Built on HydraDB SelfGraph for the Prove It hackathon, using its SQLite store. Restated matches fiscal periods and units in SEC companyfacts. It groups changes by the later filing. The browser reconstructs each statement at the selected filing date from exported versions.
+| Headline | Result |
+|---|---|
+| FinanceBench (150 questions, strict), Restated vs vector RAG | 73 vs 48 correct, **+16.7 pp** (95% CI +10.0 to +23.3) |
+| Restatement slice, as originally reported | **13/16 vs 4/16** |
+| Restatement slice, as currently reported | 10/16 vs 4/16 |
+| Abstain gate | did not significantly reduce errors (see Limitations) |
+
+`make eval` regenerates every number above from this repo ([Reproduce](#reproduce)).
+
+### What runs on HydraDB
+
+- **Live API** (Modal, `api/`): `/ask` and `/health` read through SelfGraph's `HydraDBStore` on a HydraDB 0.5.0 node
+  inside the Modal container. Each response reports `store`; production returns `store=hydradb`. Historical reads for
+  JNJ, AAPL and AMZN match SQLite 6 of 6 (`scripts/90_verify_hydra.py`, `results/hydra_product_parity.json`).
+- **FinanceBench graph:** imported into HydraDB with original ids, `event_time`, write clocks and invalidations
+  (`make hydra`, `scripts/91_hydra_financebench.py`). Every graph read for all 150 questions (facts, missing needs,
+  answer context, coverage score) is identical to SQLite, 150 of 150, replayed from the model cache with zero model
+  calls (`results/hydra_financebench_parity.json`). `check_answerable` exceeds HydraDB 0.5.0's fixed 30 s query
+  limit on this graph, so the published FinanceBench numbers were computed on SQLiteStore and that call is not compared.
+- **Not on HydraDB:** the static site reads exported version histories; batch builds (export, cards, memos,
+  RestateBench) use SelfGraph's SQLiteStore.
+
+## Who pays
+
+Equity research (models built on recast numbers), audit and forensic teams (revisions are leads), quant funds
+(point-in-time fundamentals without look-ahead) and data vendors and AI builders (cited, versioned figures for
+copilots). Wedge: free radar, time machine and share cards; paid alerts when a new filing revises a followed figure;
+a point-in-time API and MCP tools. Incumbents (Bloomberg and FactSet point-in-time data, Audit Analytics for
+restatements) are strong and expensive and rarely show the figure-level diff with its filing. Full pitch, buyers,
+pricing sketch and why a bitemporal graph fits: [restated-filings.vercel.app/why](https://restated-filings.vercel.app/why).
 
 ## Run the product
 
@@ -190,6 +222,20 @@ Parentheses give 95% company-cluster bootstrap intervals. Paired correct-rate di
 ## Reproduce
 
 ```bash
+cp secrets.example .env   # OPENAI_API_KEY, OPENAI_BASE_URL (only needed for metered reruns)
+make setup                # Python 3.12 venv, SelfGraph pinned to 955879a
+make eval                 # every FinanceBench, slice and RestateBench number, then a check that none changed
+```
+
+`make eval` from a fresh clone (about 1 minute) recomputes gate CV, bootstrap CIs, the slice summary, RestateBench
+scores and `results/report.md` from the committed per-question outputs, and fails if any committed number changes.
+With local data (`make data graph`, about $0.50 metered) it first replays the whole FinanceBench pipeline from the
+model cache with `RESTATED_CACHE_ONLY=1`, zero model calls. `make hydra` replays the graph reads on HydraDB (Docker).
+FinanceBench text and PDFs are CC BY-NC, downloaded by `make data`, never committed.
+
+Step by step, as `make data graph eval` runs it:
+
+```bash
 uv venv --python 3.12 && uv pip install -e . "selfgraph[llm] @ git+https://github.com/hydra-db/selfgraph@955879a4f6b8e70c88c21b46302fe44f98877b69"
 cp secrets.example .env   # OPENAI_API_KEY, OPENAI_BASE_URL (OpenAI-compatible router)
 python scripts/00_download.py          # FinanceBench questions + the 84 referenced PDFs (not redistributed here)
@@ -235,10 +281,12 @@ python scripts/60_restatement_slice.py run && python scripts/60_restatement_slic
 
 ## Future work
 
+- MCP server (`get_figure`, `what_changed`, `explain_change`) over the same tested API logic, and point-in-time CSV export.
+- PCAOB Form AP join (auditor per filing) for neutral audit context.
 - Early-warning score from filing signals (late notices, annual amendments, auditor changes, Item 9A language). Too few correction labels to estimate lift, so it is not in the product.
 
 ## Credits
 
 - FinanceBench (Islam et al., 2023, Patronus AI), open sample, CC BY-NC 4.0. Data is downloaded by
   `scripts/00_download.py` and is not redistributed in this repository.
-- SelfGraph / HydraDB.
+- HydraDB and SelfGraph.

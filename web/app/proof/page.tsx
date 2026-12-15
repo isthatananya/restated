@@ -1,7 +1,7 @@
 import Benchmark from "../benchmark"
 export default function Proof(){return <article>
 <small>03 / Evidence</small><h1>Which version was right?</h1>
-<p>Built on HydraDB SelfGraph.</p>
+<p>Built on HydraDB and SelfGraph. All 150 FinanceBench questions' graph reads replay identically on HydraDB and SQLite; the numbers below were computed on SQLite.</p>
 <p>On FinanceBench’s 150 public questions, Restated answered 73 correctly under strict instructions. Vector retrieval answered 48. The paired gain was 16.7 percentage points, with a 95% bootstrap interval of 10.0 to 23.3 points.</p>
 <h2>FinanceBench</h2>
 <p>Both systems used GPT-4o-mini and the same eight retrieved passages. Restated also received SelfGraph facts. Twenty questions were used during development.</p>
