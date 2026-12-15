@@ -1,8 +1,20 @@
 # STATUS -- running log
 
-## Where we are (Dec 15 IST)
+## Where we are (Dec 15, 13:20 IST): first version submit-ready
 
-Handoff checkpoint prepared on December 15 at about 12:25 IST. Read HANDOFF.md. Production build and live JNJ smoke checks passed. W11, W13 and W15 remain unfinished. Deadline check arrived after the deadline.
+- P1 HydraDB: FinanceBench graph imported into HydraDB with original clocks; the Codex replay had hung on
+  check_answerable (HydraDB 0.5.0 30 s query limit). Replayed every other graph read for all 150 questions from the
+  model cache (zero calls): 150 of 150 identical to SQLite (results/hydra_financebench_parity.json). Live Modal
+  /health reports store=hydradb; product parity 6 of 6. Codex's uncommitted work committed after build and tests
+  passed (one test updated: SQLite fallback now only when RESTATED_ALLOW_SQLITE_FALLBACK=1).
+- P2 Makefile: setup, data, graph, eval, slice, report, hydra, app. Fresh clone with only .env: make setup 43 s,
+  make eval 52 s, "every committed number reproduced". Full cache-only replay of all 4 configs: 0 model calls,
+  identical counts. Decision: a fresh clone has no CC BY-NC data or model cache, so make eval rescoring runs from
+  committed per-question outputs and the model replay tier runs only when data/ exists.
+- P3 /why page and README "Who pays". P4 README top (live link, headline table, what runs on HydraDB), RestateBench
+  labelled lookup sanity check, W11 and W13 listed as future work and absent from UI, SUBMISSION.md answers every
+  field; Loom link still to paste. Live routes /, /why, /proof, /method, /radar, /c/JNJ all 200.
+- Spend unchanged: $1.32 FinanceBench ledger (product ledger separate).
 
 ## Codex session
 
