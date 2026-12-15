@@ -43,8 +43,23 @@ function RecordView({c}:{c:Company}){
  list.sort((a,b)=>rank(a.cause?.label)-rank(b.cause?.label)||
    (big?Math.abs(b.peak?.delta||0)-Math.abs(a.peak?.delta||0):b.filing-a.filing))
  function jump(i:number,d:number){setLine(i);setDay(d);setTab("Time machine")}
+ function pitCsv(){
+  const at=c.filings[day].date,q=(x:unknown)=>{const t=String(x??"");return /[",\n]/.test(t)?'"'+t.replaceAll('"','""')+'"':t}
+  const rows:(string|number|null)[][]=[["ticker","concept","label","statement","unit","period_start","period_end","value","form","filed","accession","originally_reported","original_accession"]]
+  for(const [tag,unit,start,end,versions] of c.lines){
+   const info=c.tags[tag]
+   const known=versions.filter(([i])=>c.filings[i].date<=at)
+   if(!info.core||!known.length)continue
+   const [i,v]=known[known.length-1],f=c.filings[i]
+   rows.push([m.ticker,tag,info.label,info.group,unit,start??"",end,v,f.form,f.date,f.accn,known[0][1],c.filings[known[0][0]].accn])
+  }
+  const a=document.createElement("a")
+  a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(q).join(",")).join("\n")+"\n"],{type:"text/csv"}))
+  a.download=m.ticker+"_as_known_"+at+".csv";a.click()
+ }
  return <><small><Link href="/radar">Radar</Link> / {m.ticker} / {m.sector}</small>
  {index.some(x=>x.ticker===m.ticker)&&<a download href={"/cards/"+m.ticker+".png"} className="block text-xs text-neutral-400 mt-2 sm:float-right">Download share card</a>}
+ <button onClick={pitCsv} className="block text-xs text-neutral-400 mt-2 sm:float-right sm:mr-4" title="Every core figure as known on the selected filing date">Download CSV as known {c.filings[day].date}</button>
  <h1>{m.name}</h1><p className="summary"><b>{m.events} revision events</b> · {m.core} core figures changed</p>
  {m.ticker==="XOM"&&<p>Includes Exxon Mobil Corp and ExxonMobil Holdings. Revisions are calculated within each issuer separately.</p>}
  <div className="badges">{causes.map(key=><span key={key}>{available.filter(e=>(e.cause?.label||"Pending")===key).length} {describe(key)}</span>)}</div>

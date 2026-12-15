@@ -29,6 +29,18 @@ value cited to an SEC accession.
 - **Not on HydraDB:** the static site reads exported version histories; batch builds (export, cards, memos,
   RestateBench) use SelfGraph's SQLiteStore.
 
+## MCP server and point-in-time CSV
+
+```json
+{"mcpServers": {"restated": {"command": "python", "args": ["<repo>/api/mcp_server.py"]}}}
+```
+
+Tools: `get_figure(ticker, question, known_at)` reads through the same SelfGraph store as the live API (HydraDB, or
+SQLite with `RESTATED_STORE=sqlite`); `what_changed(ticker, since)`, `explain_change(ticker, accession)` and
+`pit_csv(ticker, known_at)` read the exported version histories. Tested over stdio: JNJ FY2022 sales known on
+2023-03-01 is 94,943,000,000 and on 2024-03-01 is 79,990,000,000. Each company page also has **Download CSV as
+known on the selected date**: every core figure with its filing, accession and originally reported value.
+
 ## Who pays
 
 Equity research (models built on recast numbers), audit and forensic teams (revisions are leads), quant funds
@@ -289,7 +301,7 @@ python scripts/60_restatement_slice.py run && python scripts/60_restatement_slic
 
 ## Future work
 
-- MCP server (`get_figure`, `what_changed`, `explain_change`) over the same tested API logic, and point-in-time CSV export.
+- Hosted MCP endpoint (the server runs locally over stdio today) and new-filing revision alerts.
 - PCAOB Form AP join (auditor per filing) for neutral audit context.
 - Early-warning score from filing signals (late notices, annual amendments, auditor changes, Item 9A language). Too few correction labels to estimate lift, so it is not in the product.
 

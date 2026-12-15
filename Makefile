@@ -7,6 +7,7 @@
 #   make slice   restatement slice run and the graph.diff example                       (needs make graph)
 #   make report  regenerate results/report.md and report.json only
 #   make hydra   replay every FinanceBench graph read on HydraDB and compare with SQLite (needs Docker)
+#   make mcp     MCP server over stdio (get_figure, what_changed, explain_change, pit_csv)
 #   make app     the Next.js product (web/) on http://localhost:3000
 #
 # make eval has two tiers.
@@ -21,7 +22,7 @@ CACHE_ONLY ?= 1
 export PYTHONPATH := src
 export PYTHONUTF8 := 1
 
-.PHONY: setup data graph eval eval-replay eval-rescore slice report hydra app check
+.PHONY: setup data graph eval eval-replay eval-rescore slice report hydra mcp app check
 
 setup:
 	uv venv --python 3.12 .venv
@@ -69,6 +70,9 @@ report:
 
 hydra:
 	RESTATED_CACHE_ONLY=1 $(PY) scripts/91_hydra_financebench.py
+
+mcp:
+	$(PY) api/mcp_server.py
 
 app:
 	cd web && npm ci && npm run dev
