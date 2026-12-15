@@ -1,20 +1,67 @@
 # Restated
 
-**Live: [restated-filings.vercel.app](https://restated-filings.vercel.app)** · [JNJ time machine](https://restated-filings.vercel.app/c/JNJ?demo=sales) · [Radar](https://restated-filings.vercel.app/radar) · [Proof](https://restated-filings.vercel.app/proof) · [Why](https://restated-filings.vercel.app/why)
+**Every number has a past.**
 
-**See what a company originally reported, what changed later and which filing explains it.**
+RAG finds the number that looks right. Restated finds the number that was right, on any date.
+
+[Live app](https://restated-filings.vercel.app) · [Proof](https://restated-filings.vercel.app/proof) · [Method](https://restated-filings.vercel.app/method) · Loom (link coming)
+
+![Restated landing page](docs/img/hero.png)
 
 Built on HydraDB and SelfGraph for the HydraDB Prove It hackathon. 50 large caps, 843 core revision events, every
 value cited to an SEC accession.
 
-| Headline | Result |
-|---|---|
-| FinanceBench (150 questions, strict), Restated vs vector RAG | 73 vs 48 correct, **+16.7 pp** (95% CI +10.0 to +23.3) |
-| Restatement slice, as originally reported | **13/16 vs 4/16** |
-| Restatement slice, as currently reported | 10/16 vs 4/16 |
-| Abstain gate | did not significantly reduce errors (see Limitations) |
+## Results at a glance
 
-`make eval` regenerates every number above from this repo ([Reproduce](#reproduce)).
+| Measure | Vector RAG | Restated |
+|---|---|---|
+| FinanceBench strict, correct / incorrect / refused (of 150) | 48 / 23 / 79 | **73** / 36 / 41 |
+| FinanceBench best-effort, correct / incorrect / refused (of 150) | 60 / 55 / 35 | **81** / 61 / 8 |
+| Restatement slice, as originally reported | 4/16 | **13/16** |
+| Restatement slice, as currently reported | 4/16 | **10/16** |
+| HydraDB replay, FinanceBench graph reads identical to SQLite | | **150/150** |
+
+Strict mode: 16.7 percentage points more correct (paired 95% CI 10.0 to 23.3). Restated answers more often (109 vs 71)
+at about the same precision (67% vs 68% of answered questions), so it also makes more errors. The abstain gate did not
+significantly reduce errors (see [Limitations](#limitations)). `make eval` regenerates every number from this repo.
+
+![FinanceBench strict: correct, incorrect, refused](docs/img/fig_financebench.png)
+
+![Restatement slice: as originally and as currently reported](docs/img/fig_slice.png)
+
+## Product
+
+**Revision events.** Every later filing that changed a core figure, with the filing's own explanation. J&J's
+February 2024 10-K recast FY2022 after the Kenvue separation:
+
+![J&J revision events with the Kenvue quote](docs/img/product_events.png)
+
+**Time machine.** Pick a period, drag the date, and each figure shows the version known then, linked to its filing:
+
+![J&J FY2022 income statement as known on 16 Feb 2023](docs/img/product_timemachine.png)
+
+**Radar.** 50 large caps ranked by revision events, with core and total figure counts:
+
+![Radar of 50 companies](docs/img/product_radar.png)
+
+## How it works
+
+Every reported figure has two dates: the fiscal period it describes (`as_of`) and the day investors could see it
+(`known_at`). Restated loads each SEC filing into a SelfGraph bitemporal graph in filing-date order. A figure is an
+edge from a company metric to a value with `event_time` set to the period end. When a later filing reports the same
+period with a different value, SelfGraph supersedes the old edge instead of deleting it, so history is kept and any
+date can be replayed.
+
+```
+                         known_at (when investors could see it)
+                         2023-02-16 10-K           2024-02-16 10-K
+                              │                         │
+as_of FY2022 (period end) ────●  $94.943B ──superseded──●  $79.990B
+                              │  (kept in history)      │  (current)
+
+read(as_of=FY2022, known_at=2023-03-01)  ->  $94.943B   as originally reported
+read(as_of=FY2022, known_at=today)       ->  $79.990B   as currently reported
+```
 
 ### What runs on HydraDB
 
@@ -77,17 +124,6 @@ Run `python scripts/84_cards.py` after npm ci in web and with Chrome installed. 
 Core means 41 fixed XBRL concepts, with USD movement strictly above both 0.5% and $1 million. Each accession is one event. A figure that changes twice counts once in core figures and appears in both events. Show all revisions includes smaller moves, other units and footnotes. Earlier and later issuers of XOM are processed separately. The timeline reflects filings represented in SEC companyfacts.
 
 A change can come from accounting presentation, a corporate separation, tagging inconsistency or a correction. An event label is evidence about the filing, not a conclusion about every figure. Missing evidence stays pending or unclear. A convenience review of ten Apple and ten Amazon quotes found 20 of 20 supported the category (18 reclassifications, two accounting changes). This is a quote check, not a cause-accuracy estimate. See [review](results/event_evidence_audit.csv).
-
-## Results at a glance
-
-gpt-4o-mini for both arms, same retriever and passages.
-
-- **Restated figures** (16 hand-confirmed items, best-effort): Restated gets **13/16 vs 4/16** right "as originally
-  reported" and **10/16 vs 4/16** "as currently reported", against vector RAG.
-- **FinanceBench, 150 questions, strict mode:** Restated beats vector RAG by **+16.7 pp** correct (95% CI +10.0 to
-  +23.3). It answers about 1.5x as often (109 vs 71 questions) at about the same precision (67% vs 68% of answered
-  questions correct). The gain comes from statement-number questions (19 to 39 correct).
-- The abstain gate did **not** significantly reduce errors ([Limitations](#limitations)).
 
 ## The problem
 
