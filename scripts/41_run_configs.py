@@ -13,6 +13,7 @@ the row needed (stable across cache hits); latency is the first-run wall time of
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from collections import Counter
@@ -65,14 +66,19 @@ def main() -> None:
     print("retrieval done", flush=True)
 
     # 2. qparse (LLM, threaded).
-    with SyncSelfGraph(store=SQLiteStore(str(DATA / "graph.sqlite"))) as g:
+    from selfgraph.stores._local import LocalHydraDBStore
+    use_hydra=os.getenv("RESTATED_STORE")=="hydradb"
+    store=LocalHydraDBStore(str(DATA/"hydradb-financebench"),start=True) if use_hydra else SQLiteStore(str(DATA/"graph.sqlite"))
+    recorded={name:{r["financebench_id"]:r for r in map(json.loads,(ROOT/"results"/(name+".jsonl")).read_text().splitlines())}
+              for name,_,_ in CONFIGS}
+    with SyncSelfGraph(store=store) as g:
         companies = sorted(e.name for e in g.entities.iterate(type="Company"))
         with ThreadPoolExecutor(max_workers=8) as ex:
             parsed = dict(zip([q["financebench_id"] for q in qs],
                               ex.map(lambda q: parse_question(llm, q["question"], companies), qs)))
         print("qparse done", flush=True)
         # 3. Graph reads + gate score (sequential: one SQLite connection).
-        hcache = DATA / "hybrid_cache.json"
+        hcache = DATA / ("hybrid_hydradb.json" if use_hydra else "hybrid_cache.json")
         hyb = json.load(open(hcache)) if hcache.exists() else {}
         for i, q in enumerate(qs):
             if q["financebench_id"] in hyb:
@@ -112,7 +118,8 @@ def main() -> None:
             lat += h["t_graph"]
             row |= {"parsed": pq, "gate_score": h["gate_score"], "verdict": h["verdict"],
                     "found": h["found"], "missing": h["missing"]}
-        row |= {"answer_usd": cost, "latency_s": round(lat, 3)}
+        row |= {"answer_usd": cost, "latency_s": recorded[name][qid]["latency_s"],
+                "cache_replay_s":round(lat,3), "graph_store":"hydradb" if use_hydra else "sqlite"}
         return row
 
     jobs = [(q, c) for c in CONFIGS for q in qs]

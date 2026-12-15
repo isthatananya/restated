@@ -106,7 +106,7 @@ def resolve(q):
             continue
         if q.end and end!=str(q.end) or q.start and start!=str(q.start):
             continue
-        if not q.end and year and (start or end)[:4]!=year.group():
+        if not q.end and year and end[:4]!=year.group() and not (start and end[:7]==str(int(year.group())+1)+"-01"):
             continue
         known=[v for v in versions if c["filings"][v[0]]["date"]<=cutoff]
         if not known:
@@ -122,7 +122,10 @@ def resolve(q):
 @app.post("/ask")
 def ask(q:Question):
     c,line,known=resolve(q)
-    value,store=product_store.read(c["meta"]["ticker"],line,c["filings"],str(q.known_at or date.today()))
+    try:
+        value,store=product_store.read(c["meta"]["ticker"],line,c["filings"],str(q.known_at or date.today()))
+    except Exception:
+        raise HTTPException(503,"Live graph unavailable; exported statements remain available") from None
     return dict(observation=value,store=store,ticker=c["meta"]["ticker"],concept=line[0],unit=line[1],start=line[2],end=line[3],
                 history=[dict(c["filings"][i],value=value) for i,value in known])
 
@@ -134,3 +137,10 @@ def compare(q:Question):
             if pair["question"]==q.question:
                 return pair
     raise HTTPException(404,"Only saved comparisons are public")
+
+
+@app.get("/health")
+def health():
+    result=ask(Question(ticker="JNJ",question="revenue 2022",known_at=date(2023,2,17)))
+    return dict(status="ok",store=result["store"],selfgraph=True,
+                check=dict(ticker="JNJ",end=result["end"],value=result["observation"]["value"]))

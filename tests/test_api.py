@@ -24,9 +24,13 @@ class TestPublicApi(unittest.TestCase):
         self.assertEqual(data.json()["history"][0]["value"],94_943_000_000)
         self.assertEqual(len(data.json()["history"]),1)
 
-    def test_unreachable_remote_falls_back(self):
-        with patch.dict(os.environ, HYDRADB_URI="test"), patch.object(main.product_store,"HydraDBStore",side_effect=ConnectionError()) as remote:
+    def test_unreachable_remote_falls_back_only_when_allowed(self):
+        with patch.dict(os.environ, HYDRADB_URI="test"), patch.object(main.product_store,"HydraDBStore",side_effect=ConnectionError()):
+            r=self.http.post("/ask",json=dict(ticker="JNJ",question="FY2022 sales",known_at="2024-02-16"))
+        self.assertEqual(r.status_code,503)  # no silent fallback: the reported store is always the one that answered
+        with patch.dict(os.environ, HYDRADB_URI="test", RESTATED_ALLOW_SQLITE_FALLBACK="1"), \
+                patch.object(main.product_store,"HydraDBStore",side_effect=ConnectionError()) as remote:
             data=self.http.post("/ask",json=dict(ticker="JNJ",question="FY2022 sales",known_at="2024-02-16")).json()
         remote.assert_called_once()
-        self.assertEqual(data["store"],"SQLiteStore")
+        self.assertEqual(data["store"],"sqlite")
         self.assertEqual(data["observation"]["value"],79_990_000_000)

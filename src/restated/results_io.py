@@ -23,4 +23,6 @@ def write_results(name: str, rows: list[dict]) -> None:
 
 
 def read_full(name: str) -> list[dict]:
-    return [json.loads(line) for line in open(ROOT / "data" / "results_full" / name)]
+    """Full rows when the local dataset run exists, else the committed rows (enough for every rescoring step)."""
+    p = ROOT / "data" / "results_full" / name
+    return [json.loads(line) for line in open(p if p.exists() else ROOT / "results" / name)]

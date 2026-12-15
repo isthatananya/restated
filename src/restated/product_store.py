@@ -7,14 +7,18 @@ from uuid import uuid4
 
 from selfgraph import HydraDBStore, SQLiteStore, SyncSelfGraph
 from selfgraph._serde import now
+from selfgraph.stores._local import LocalHydraDBStore
 
 from .xbrl import ROOT, SCHEMA
 
-CACHE=ROOT/"data/product"
+from pathlib import Path
+CACHE=Path(os.getenv("RESTATED_PRODUCT_CACHE",str(ROOT/"data/product")))
 LOCK=Lock()
 
 
 def backend(remote, path):
+    if remote and not os.getenv("HYDRADB_URI"):
+        return LocalHydraDBStore(os.getenv("RESTATED_GRAPH_DIR",str(ROOT/"data/hydradb")), start=True)
     if remote:
         return HydraDBStore(os.environ["HYDRADB_URI"],auth=os.getenv("HYDRADB_TOKEN"),
                             database=os.getenv("HYDRADB_DATABASE"),connection_timeout=5)
@@ -27,14 +31,14 @@ def read(ticker, line, filings, cutoff):
     source=json.dumps([ticker,line[:4],series],sort_keys=True)
     with LOCK:
         CACHE.mkdir(exist_ok=True,parents=True)
-        remote=bool(os.getenv("HYDRADB_URI"))
-        if remote:
-            try:
-                return query(source,line,series,cutoff,True),"HydraDBStore"
-            except Exception:
-                # No driver exception or connection secrets in API responses.
-                pass
-        return query(source,line,series,cutoff,False),"SQLiteStore"
+        remote=os.getenv("RESTATED_STORE","hydradb") != "sqlite"
+        try:
+            return query(source,line,series,cutoff,remote),"hydradb" if remote else "sqlite"
+        except Exception:
+            if not remote or os.getenv("RESTATED_ALLOW_SQLITE_FALLBACK")!="1":
+                raise
+            return query(source,line,series,cutoff,False),"sqlite"
+
 
 
 def query(source,line,series,cutoff,remote):

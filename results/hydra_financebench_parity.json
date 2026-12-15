@@ -1,0 +1,28 @@
+{
+  "store": "hydradb",
+  "questions": 150,
+  "identical": 150,
+  "differences": [],
+  "llm": {
+    "model": "openai/gpt-4o-mini",
+    "calls": 0,
+    "cache_hits": 150,
+    "spent_usd_this_run": 0.0,
+    "spent_usd_total": 1.3189,
+    "stop_at_usd": 10.0,
+    "cap_usd": 10.0
+  },
+  "compared": [
+    "graph facts found (values, filings, pages)",
+    "missing needs",
+    "full answer context",
+    "coverage gate score"
+  ],
+  "check_answerable": {
+    "result": "StoreError: HydraDB query failed: {neo4j_code: Neo.ClientError.Transaction.Terminated} {message: query_out_neighbors_scan exceeded query timeout after 29999 ms; limit is 29",
+    "seconds": 39.9,
+    "note": "not compared: exceeds HydraDB 0.5.0 30 s query limit"
+  },
+  "companies": 31,
+  "migration": "SelfGraph typed store API; original ids, event_time, created_at and invalidation clocks preserved."
+}

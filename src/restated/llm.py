@@ -48,6 +48,8 @@ class LLMClient:
         load_dotenv(ROOT / ".env")
         base_url = os.environ.get("OPENAI_BASE_URL")
         api_key = os.environ.get("OPENAI_API_KEY")
+        if os.getenv("RESTATED_CACHE_ONLY")=="1":
+            base_url,api_key=base_url or "http://127.0.0.1:9",api_key or "cache-only"
         if not base_url or not api_key:
             raise RuntimeError("OPENAI_BASE_URL / OPENAI_API_KEY missing; copy secrets.example to .env")
         self.client = OpenAI(base_url=base_url, api_key=api_key, timeout=180.0, max_retries=0)
@@ -113,6 +115,8 @@ class LLMClient:
             with open(key) as f:
                 return json.load(f)["text"]
 
+        if os.getenv("RESTATED_CACHE_ONLY")=="1":
+            raise RuntimeError(f"Missing cached model response: {key.name}")
         est_in = sum(len(m.get("content") or "") for m in messages) / 3.5
         est = self._cost(int(est_in), max_tokens)
         with self._lock:
@@ -156,6 +160,8 @@ class LLMClient:
 
     def embed(self, texts: list[str], model: str, price_per_m: float, tag: str = "embed") -> list[list[float]]:
         """Embeddings through the same router, metered in the same ledger (no disk cache: callers store vectors)."""
+        if os.getenv("RESTATED_CACHE_ONLY")=="1":
+            raise RuntimeError("Embedding cache unavailable in cache-only mode")
         est = self._cost(0, 0) + sum(len(t) for t in texts) / 3.5 / 1e6 * price_per_m
         with self._lock:
             if self.total_spent + est > self.stop_at:

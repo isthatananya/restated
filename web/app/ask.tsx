@@ -14,6 +14,20 @@ export default function Ask({c,day}:{c:Company;day:number}){
   const saved=demos.find(d=>d.question===q)
   answer(saved)
   if(saved)return
+  const api=process.env.NEXT_PUBLIC_API_URL
+  if(api){
+   show("Reading the filing graph...")
+   try{
+    const r=await fetch(api+"/ask",{method:"POST",headers:{"Content-Type":"application/json"},
+     body:JSON.stringify({ticker:c.meta.ticker,question:q,known_at:c.filings[day].date}),signal:AbortSignal.timeout(45000)})
+    if(r.ok){
+     const v=await r.json(),o=v.observation
+     show("HydraDB graph lookup / "+c.tags[v.concept]?.label+" / "+v.end+" / "+fmt(o.value,v.unit)+" / "+o.form+" filed "+o.date+" / store="+v.store)
+     return
+    }
+    if(r.status===429){show("Live lookup limit reached. Try again in one minute; the time machine remains available.");return}
+   }catch{}
+  }
   const text=q.toLowerCase().replace(/sales/g,"revenue")
   const found=c.lines.filter(l=>c.tags[l[0]].core&&text.includes(c.tags[l[0]].label.toLowerCase())&&at(l,day).now)
   .sort((a,b)=>c.tags[b[0]].label.length-c.tags[a[0]].label.length||b[3].localeCompare(a[3]))

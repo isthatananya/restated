@@ -6,8 +6,12 @@ Restated shows which financial figures changed, when investors could first see e
 
 - Public repo is isthatananya/restated on main. Preserve pushed history. Commit and push each workstream immediately with author and committer isthatananya only. Use short plain messages, lightweight tags and no attribution trailers or agent credits in commits, tags or PRs.
 - Update STATUS.md under Where we are and record decisions each time. Check tracked files for secrets, PDFs, SQLite and caches before pushing. Never commit private data, tokens or .env. Only publish the requested derived static datasets, benchmarks and assets.
-- December 15, 2026 IST. At 07:00 test main and production, revert broken features with git revert, then rebuild and check deployment. Deployable and pushed by 07:30 for the 09:00 deadline. Use job handles or done files.
-- Do not rerun FinanceBench or change its numbers. Keep all limitations including the nonsignificant gate result. Do not tune on scored items. Audit samples and report uncertainty. Do not invent results, causes or URLs.
+- December 15, 2026 IST submission plan overrides earlier deadlines and the frozen-evaluation instruction. Submit by 14:00, form editable until 16:00. At 14:45 stop feature work and verify main, production and STATUS.
+- P1 by 13:30: actual HydraDBStore with SelfGraph for product and API; verify JNJ/AAPL/AMZN against SQLite and replay FinanceBench graph reads using cached model responses. Report every difference.
+- P2 by 13:30: make setup/data/graph/eval/slice/report/app. Cache-only eval reruns both FinanceBench arms, all configs and gate CV, restatement slice and RestateBench, regenerates report; test a fresh clone with only .env.
+- P3 by 13:45: /why and README with buyers, pain, distribution wedge, pricing hypothesis and competitors.
+- P4: honest benchmark wording, RestateBench as lookup sanity check, hide unfinished W11, README and exact form answers in SUBMISSION.md. Public repo, live app, Loom (maximum five minutes) and social-post link required.
+- P5 only after P1-P4: MCP get_figure/what_changed/explain_change and point-in-time CSV. Commit and push each priority. Keep limitations including the nonsignificant gate result. Do not tune on scored items or invent results.
 - Read SEC_USER_AGENT from the environment. Cache SEC responses and stay below ten requests per second. Keep provider secrets server side. Use the configured OpenAI-compatible router, openai/gpt-4o-mini at temperature zero, cache calls and ask before exceeding $10 total. Ask before unrelated publication, posting or deleting outside this repo.
 - No em dashes or plus signs as prose connectors. Use dark surfaces, one red accent, generous spacing, mono section labels and sans headings. No synthetic controls in production. Keep Streamlit under app/ for compatibility only.
 

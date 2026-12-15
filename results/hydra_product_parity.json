@@ -1,0 +1,67 @@
+{
+  "store": "hydradb",
+  "checks": 6,
+  "equal": 6,
+  "rows": [
+    {
+      "live_equal": true,
+      "ticker": "JNJ",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "end": "2023-01-01",
+      "known_at": "2023-02-16",
+      "equal": true,
+      "value": 94943000000,
+      "accn": "0000200406-23-000016"
+    },
+    {
+      "live_equal": true,
+      "ticker": "JNJ",
+      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "end": "2023-01-01",
+      "known_at": "2024-02-16",
+      "equal": true,
+      "value": 79990000000,
+      "accn": "0000200406-24-000013"
+    },
+    {
+      "live_equal": true,
+      "ticker": "AAPL",
+      "concept": "Liabilities",
+      "end": "2009-09-26",
+      "known_at": "2009-10-27",
+      "equal": true,
+      "value": 26019000000,
+      "accn": "0001193125-09-214859"
+    },
+    {
+      "live_equal": true,
+      "ticker": "AAPL",
+      "concept": "Liabilities",
+      "end": "2009-09-26",
+      "known_at": "2010-01-25",
+      "equal": true,
+      "value": 15861000000,
+      "accn": "0001193125-10-012085"
+    },
+    {
+      "live_equal": true,
+      "ticker": "AMZN",
+      "concept": "OperatingExpenses",
+      "end": "2009-09-30",
+      "known_at": "2009-10-23",
+      "equal": true,
+      "value": 2901000000,
+      "accn": "0001193125-09-212134"
+    },
+    {
+      "live_equal": true,
+      "ticker": "AMZN",
+      "concept": "OperatingExpenses",
+      "end": "2009-09-30",
+      "known_at": "2010-10-22",
+      "equal": true,
+      "value": 14336000000,
+      "accn": "0001193125-10-233883"
+    }
+  ]
+}

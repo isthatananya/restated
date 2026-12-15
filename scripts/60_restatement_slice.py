@@ -192,5 +192,17 @@ def diff() -> None:
     print(text)
 
 
+def rescore() -> None:
+    """Recompute the slice summary from the committed per-question verdicts (no model or graph calls)."""
+    out = [json.loads(line) for line in open(RES / "restatement_slice_results.jsonl")]
+    summ = defaultdict(lambda: defaultdict(int))
+    for o in out:
+        summ[f"{o['arm']}/{o['prompt']}/{o['mode']}"][o["verdict"]] += 1
+    summ = {k: dict(sorted(v.items())) for k, v in sorted(summ.items())}
+    prev = json.load(open(RES / "restatement_slice_summary.json"))
+    assert {k: dict(sorted(v.items())) for k, v in prev["by_config"].items()} == summ, "slice summary changed"
+    print(json.dumps(summ, indent=1))
+
+
 if __name__ == "__main__":
-    {"mine": mine, "run": run, "diff": diff}[sys.argv[1]]()
+    {"mine": mine, "run": run, "diff": diff, "rescore": rescore}[sys.argv[1]]()
