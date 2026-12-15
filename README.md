@@ -4,7 +4,7 @@
 
 [Open Restated](https://restated-filings.vercel.app) | [Trace JNJ sales](https://restated-filings.vercel.app/c/JNJ?demo=sales) | [Market radar](https://restated-filings.vercel.app/radar) | [Proof](https://restated-filings.vercel.app/proof)
 
-Built on HydraDB SelfGraph for the Prove It hackathon. Restated matches fiscal periods and units in SEC companyfacts. It groups changes by the later filing. The browser reconstructs each statement at the selected filing date from exported versions. The default storage for the build is SQLite. Live point-in-time queries choose HydraDBStore when HYDRADB_URI and server credentials are configured. Set HYDRADB_TOKEN and optionally HYDRADB_DATABASE on the backend only. The service falls back to SQLiteStore and returns the actual store with each observation. The current deployment uses SQLite.
+Built on HydraDB SelfGraph for the Prove It hackathon, using its SQLite store. Restated matches fiscal periods and units in SEC companyfacts. It groups changes by the later filing. The browser reconstructs each statement at the selected filing date from exported versions.
 
 ## Run the product
 
@@ -33,19 +33,6 @@ Run `python scripts/84_cards.py` after npm ci in web and with Chrome installed. 
 Core means 41 fixed XBRL concepts, with USD movement strictly above both 0.5% and $1 million. Each accession is one event. A figure that changes twice counts once in core figures and appears in both events. Show all revisions includes smaller moves, other units and footnotes. Earlier and later issuers of XOM are processed separately. The timeline reflects filings represented in SEC companyfacts.
 
 A change can come from accounting presentation, a corporate separation, tagging inconsistency or a correction. An event label is evidence about the filing, not a conclusion about every figure. Missing evidence stays pending or unclear. A convenience review of ten Apple and ten Amazon quotes found 20 of 20 supported the category (18 reclassifications, two accounting changes). This is a quote check, not a cause-accuracy estimate. See [review](results/event_evidence_audit.csv).
-
-## RestateBench
-
-A structured lookup diagnostic on 188 questions across 47 companies. Both arms receive the same GPT-4o-mini prompt and eight sparse TF-IDF passages over the same two primary filings. Restated additionally receives a graph fact addressed by the exact concept, period and requested version. **The graph and the answer key share XBRL as their source.** This tests version selection under favorable conditions. It does not test question parsing or generalize to open-ended financial analysis.
-
-| Outcome | Vector RAG | Restated |
-|---|---|---|
-| Correct | 27/188 (8.51 to 20.74%) | 187/188 (98.40 to 100%) |
-| Incorrect | 106/188 (48.40 to 64.36%) | 1/188 (0 to 1.60%) |
-| Refused | 55/188 (20.74 to 37.77%) | 0/188 (0 to 0%) |
-| Other version, included in incorrect | 9/94 (4.26 to 17.02%) | 0/94 (0 to 0%) |
-
-Parentheses give 95% company-cluster bootstrap intervals. Paired correct-rate difference 85.11 percentage points (78.72 to 90.96). The one graph-assisted miss was PepsiCo original long-term debt. Zero observed events give a degenerate bootstrap interval, not evidence of zero risk. See [questions, outputs and datasheet](bench/README.md). The separate PDF-based FinanceBench evaluation follows.
 
 ## Results at a glance
 
@@ -185,6 +172,21 @@ I hand-checked 30 graded rows across the four configs (`results/grader_audit.jso
 disagreement, plus two more seen during the taxonomy review, is the same pattern: the grader marks rounding-level
 differences incorrect (Boeing tax rate -14.74% vs gold -14.76%; 0.389 vs 0.40 USD bn). These are left as graded.
 
+## RestateBench (lookup sanity check)
+
+Graph and answer key share the same SEC source.
+
+A structured lookup diagnostic on 188 questions across 47 companies. Both arms receive the same GPT-4o-mini prompt and eight sparse TF-IDF passages over the same two primary filings. Restated additionally receives a graph fact addressed by the exact concept, period and requested version. This tests version selection under favorable conditions. It does not test question parsing or generalize to open-ended financial analysis.
+
+| Outcome | Vector RAG | Restated |
+|---|---|---|
+| Correct | 27/188 (8.51 to 20.74%) | 187/188 (98.40 to 100%) |
+| Incorrect | 106/188 (48.40 to 64.36%) | 1/188 (0 to 1.60%) |
+| Refused | 55/188 (20.74 to 37.77%) | 0/188 (0 to 0%) |
+| Other version, included in incorrect | 9/94 (4.26 to 17.02%) | 0/94 (0 to 0%) |
+
+Parentheses give 95% company-cluster bootstrap intervals. Paired correct-rate difference 85.11 percentage points (78.72 to 90.96). The one graph-assisted miss was PepsiCo original long-term debt. Zero observed events give a degenerate bootstrap interval, not evidence of zero risk. See [questions, outputs and datasheet](bench/README.md). It is separate from the PDF-based FinanceBench evaluation above.
+
 ## Reproduce
 
 ```bash
@@ -230,6 +232,10 @@ python scripts/60_restatement_slice.py run && python scripts/60_restatement_slic
   map stands in for "as of filing date".
 - **n = 150** gives wide CIs (about ±8 pp). The slice is 16 items, hand-selected from mined candidates.
 - The grader is gpt-4o-mini, with a numeric 1% fast path. It is slightly strict on rounding (see audit).
+
+## Future work
+
+- Early-warning score from filing signals (late notices, annual amendments, auditor changes, Item 9A language). Too few correction labels to estimate lift, so it is not in the product.
 
 ## Credits
 

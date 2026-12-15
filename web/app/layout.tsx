@@ -7,5 +7,5 @@ export const metadata={metadataBase:new URL("https://restated-filings.vercel.app
 export default function Layout({children}:{children:React.ReactNode}){
  return <html lang="en"><body><header><nav><Link className="brand" href="/"><i/>Restated</Link>
  <Link href="/radar">Radar</Link><Link href="/c/JNJ">Company</Link><Link href="/proof">Proof</Link><Link href="/method">Method</Link></nav></header>
- <main>{children}</main><footer>Restated · SEC filings / HydraDB SelfGraph</footer></body></html>
+ <main>{children}</main><footer>Restated · SEC filings · Built on HydraDB SelfGraph</footer></body></html>
 }

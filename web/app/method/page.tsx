@@ -1,4 +1,5 @@
 export default function Method(){return <article><small>04 / Method</small><h1>One period, two clocks.</h1>
+<p>Built on HydraDB SelfGraph.</p>
 <p>Take Adobe’s debt and capital lease obligations on December 2, 2016. The 2016 annual filing showed 1,902,068 in the source table’s units. The 2017 report showed 1,892,200 for the same date.</p>
 <h2>What the graph changed</h2><pre className="scroll">graph.diff · Adobe · 2016-12-02{"\n"}− 1,902,068    2016 10-K   p.61{"\n"}+ 1,892,200    2017 10-K   p.57</pre>
 <p><a href="https://github.com/isthatananya/restated/blob/main/results/restatement_diff_example.txt">Inspect the recorded graph.diff ↗</a></p>

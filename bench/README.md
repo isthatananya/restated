@@ -1,4 +1,6 @@
-# RestateBench
+# RestateBench (lookup sanity check)
+
+Graph and answer key share the same SEC source.
 
 RestateBench measures whether a system can select an explicitly identified version of a reported USD amount. It is a constructed retrieval diagnostic, distinct from FinanceBench.
 

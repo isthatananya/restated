@@ -2,7 +2,7 @@
 
 ## Where we are (Dec 15 IST)
 
-W12 generated 50 deterministic forensic memos. Every displayed value is checked against a point-in-time graph read and an SEC accession. The export audit matched 240 amounts and found zero uncited. W11 is next.
+Handoff checkpoint prepared on December 15 at about 12:25 IST. Read HANDOFF.md. Production build and live JNJ smoke checks passed. W11, W13 and W15 remain unfinished. Deadline check arrived after the deadline.
 
 ## Codex session
 
