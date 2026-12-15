@@ -22,3 +22,4 @@ node_modules/
 *.tsbuildinfo
 !web/public/data/
 !web/public/data/*.json
+*.egg-info/
