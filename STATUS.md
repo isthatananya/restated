@@ -1,5 +1,14 @@
 # STATUS -- running log
 
+## Design port (Dec 15, 14:35 IST)
+
+- Ported DESIGN_HANDOFF.md: lime design system site-wide, new landing (pill nav, pixel field, mesh, balls, version
+  card, ticker tape, 7 sections, 4-column footer, cursor, scroll progress, reveal on scroll, reduced motion).
+  design/landing_reference.html was not supplied (not in the repo or Downloads), so the build follows the handoff
+  spec rather than that markup. Radar tiles and tape rank by revision events, not dollar moves: BAC's largest move
+  reads $1,817.9B, a likely scale artifact. Production checked at 1280 and 390: no console errors, no overflow,
+  all routes 200 in the new palette.
+
 ## Where we are (Dec 15, 13:20 IST): first version submit-ready
 
 - P1 HydraDB: FinanceBench graph imported into HydraDB with original clocks; the Codex replay had hung on
