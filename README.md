@@ -296,6 +296,9 @@ python scripts/60_restatement_slice.py run && python scripts/60_restatement_slic
 - **Coverage gaps stay explicit.** XOM moved to a new holding-company CIK with little history; the export joins the
   predecessor (CIK 34088) and keeps the issuers' revisions separate. One Salesforce accession listed in companyfacts
   returned 404 on EDGAR, so its evidence is shown as missing. Many cause labels remain unclear.
+- **Units errors in the source data.** Bank of America's largest core move in the export reads $1,817.9B, which looks
+  like a units or scale error in the tagged data rather than a real revision. The landing page therefore ranks companies
+  by revision-event count, not dollar size, and magnitudes should be checked against the linked filing.
 - **Unfinished work is not shown.** The filing-signal early-warning study (26 companies, lift not estimable) and the
   PCAOB auditor join are listed under Future work and are not in the product.
 

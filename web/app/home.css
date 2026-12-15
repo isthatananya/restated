@@ -83,3 +83,4 @@ footer.foot{width:min(1180px,90%);margin:140px auto 0;padding:60px 0 30px;border
 .home em,.foot em{font:inherit;letter-spacing:inherit;padding:0;border:0;background:none;margin:0;white-space:normal;border-radius:0}
 .h1 em{display:inline;color:var(--accent)}.tape em{color:#525252;margin-left:6px}.term em{color:#737373}
 .foot a.wordmark{color:#fafafa}
+html,body{overflow-x:clip;max-width:100%}
